@@ -59,7 +59,7 @@ type CustomXmlPart struct {
 //   bool  
 func (instance *CustomXmlPart) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CustomXmlPart_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CustomXmlPart_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -133,7 +133,7 @@ func (instance *CustomXmlPart) SetSchemaData(value []byte)  error {
 //   string  
 func (instance *CustomXmlPart) GetID()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CustomXmlPart_GetID"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CustomXmlPart_GetID"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -149,7 +149,7 @@ func (instance *CustomXmlPart) GetID()  (string,  error)  {
 //   void  
 func (instance *CustomXmlPart) SetID(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("CustomXmlPart_SetID"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CustomXmlPart_SetID"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -183,7 +183,7 @@ type CustomXmlPartCollection struct {
 //   bool  
 func (instance *CustomXmlPartCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CustomXmlPartCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CustomXmlPartCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -200,7 +200,7 @@ func (instance *CustomXmlPartCollection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *CustomXmlPartCollection) Add(data []byte, schemadata []byte)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZOV(C.CString("CustomXmlPartCollection_Add"), instance.ptr, unsafe.Pointer(&data[0]), C.int( len(data)), unsafe.Pointer(&schemadata[0]), C.int( len(schemadata)))
+	CGoReturnPtr := C.CellsGoFunctoinZZOW(C.CString("CustomXmlPartCollection_Add"), instance.ptr, unsafe.Pointer(&data[0]), C.int( len(data)), unsafe.Pointer(&schemadata[0]), C.int( len(schemadata)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -250,7 +250,7 @@ func (instance *CustomXmlPartCollection) SelectByID(id string)  (*CustomXmlPart,
 //   int32  
 func (instance *CustomXmlPartCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("CustomXmlPartCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CustomXmlPartCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -285,7 +285,7 @@ type SmartTag struct {
 //   bool  
 func (instance *SmartTag) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTag_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SmartTag_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -299,7 +299,7 @@ func (instance *SmartTag) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *SmartTag) GetDeleted()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTag_GetDeleted"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SmartTag_GetDeleted"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -315,7 +315,7 @@ func (instance *SmartTag) GetDeleted()  (bool,  error)  {
 //   void  
 func (instance *SmartTag) SetDeleted(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SmartTag_SetDeleted"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTag_SetDeleted"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -328,7 +328,7 @@ func (instance *SmartTag) SetDeleted(value bool)  error {
 //   SmartTagPropertyCollection  
 func (instance *SmartTag) GetProperties()  (*SmartTagPropertyCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SmartTag_GetProperties"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SmartTag_GetProperties"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -351,7 +351,7 @@ func (instance *SmartTag) SetProperties(value *SmartTagPropertyCollection)  erro
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SmartTag_SetProperties"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("SmartTag_SetProperties"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -364,7 +364,7 @@ func (instance *SmartTag) SetProperties(value *SmartTagPropertyCollection)  erro
 //   string  
 func (instance *SmartTag) GetUri()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SmartTag_GetUri"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SmartTag_GetUri"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -378,7 +378,7 @@ func (instance *SmartTag) GetUri()  (string,  error)  {
 //   string  
 func (instance *SmartTag) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SmartTag_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SmartTag_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -429,7 +429,7 @@ type SmartTagCollection struct {
 //   bool  
 func (instance *SmartTagCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTagCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SmartTagCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -443,7 +443,7 @@ func (instance *SmartTagCollection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *SmartTagCollection) GetRow()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SmartTagCollection_GetRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SmartTagCollection_GetRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -457,7 +457,7 @@ func (instance *SmartTagCollection) GetRow()  (int32,  error)  {
 //   int32  
 func (instance *SmartTagCollection) GetColumn()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SmartTagCollection_GetColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SmartTagCollection_GetColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -492,7 +492,7 @@ func (instance *SmartTagCollection) Get(index int32)  (*SmartTag,  error)  {
 //   int32  
 func (instance *SmartTagCollection) Add(uri string, name string)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZJI(C.CString("SmartTagCollection_Add"), instance.ptr, C.CString(uri), C.CString(name))
+	CGoReturnPtr := C.CellsGoFunctoinZZJJ(C.CString("SmartTagCollection_Add"), instance.ptr, C.CString(uri), C.CString(name))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -506,7 +506,7 @@ func (instance *SmartTagCollection) Add(uri string, name string)  (int32,  error
 //   int32  
 func (instance *SmartTagCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SmartTagCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SmartTagCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -538,7 +538,7 @@ type SmartTagOptions struct {
 // Default constructor.
 func NewSmartTagOptions() ( *SmartTagOptions, error) {
 	smarttagoptions := &SmartTagOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_SmartTagOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_SmartTagOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		smarttagoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(smarttagoptions, DeleteSmartTagOptions)
@@ -555,7 +555,7 @@ func NewSmartTagOptions() ( *SmartTagOptions, error) {
 //   bool  
 func (instance *SmartTagOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTagOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SmartTagOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -569,7 +569,7 @@ func (instance *SmartTagOptions) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *SmartTagOptions) GetEmbedSmartTags()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTagOptions_GetEmbedSmartTags"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SmartTagOptions_GetEmbedSmartTags"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -585,7 +585,7 @@ func (instance *SmartTagOptions) GetEmbedSmartTags()  (bool,  error)  {
 //   void  
 func (instance *SmartTagOptions) SetEmbedSmartTags(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SmartTagOptions_SetEmbedSmartTags"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTagOptions_SetEmbedSmartTags"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -598,7 +598,7 @@ func (instance *SmartTagOptions) SetEmbedSmartTags(value bool)  error {
 //   int32  
 func (instance *SmartTagOptions) GetShowType()  (SmartTagShowType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SmartTagOptions_GetShowType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SmartTagOptions_GetShowType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -617,7 +617,7 @@ func (instance *SmartTagOptions) GetShowType()  (SmartTagShowType,  error)  {
 //   void  
 func (instance *SmartTagOptions) SetShowType(value SmartTagShowType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SmartTagOptions_SetShowType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SmartTagOptions_SetShowType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -651,7 +651,7 @@ type SmartTagProperty struct {
 //   bool  
 func (instance *SmartTagProperty) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTagProperty_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SmartTagProperty_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -665,7 +665,7 @@ func (instance *SmartTagProperty) IsNull()  (bool,  error)  {
 //   string  
 func (instance *SmartTagProperty) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SmartTagProperty_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SmartTagProperty_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -681,7 +681,7 @@ func (instance *SmartTagProperty) GetName()  (string,  error)  {
 //   void  
 func (instance *SmartTagProperty) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("SmartTagProperty_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SmartTagProperty_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -694,7 +694,7 @@ func (instance *SmartTagProperty) SetName(value string)  error {
 //   string  
 func (instance *SmartTagProperty) GetValue()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SmartTagProperty_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SmartTagProperty_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -710,7 +710,7 @@ func (instance *SmartTagProperty) GetValue()  (string,  error)  {
 //   void  
 func (instance *SmartTagProperty) SetValue(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("SmartTagProperty_SetValue"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SmartTagProperty_SetValue"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -741,7 +741,7 @@ type SmartTagPropertyCollection struct {
 // Default constructor.
 func NewSmartTagPropertyCollection() ( *SmartTagPropertyCollection, error) {
 	smarttagpropertycollection := &SmartTagPropertyCollection{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_SmartTagPropertyCollection"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_SmartTagPropertyCollection"),)
 	if CGoReturnPtr.error_no == 0 {
 		smarttagpropertycollection.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(smarttagpropertycollection, DeleteSmartTagPropertyCollection)
@@ -758,7 +758,7 @@ func NewSmartTagPropertyCollection() ( *SmartTagPropertyCollection, error) {
 //   bool  
 func (instance *SmartTagPropertyCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTagPropertyCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SmartTagPropertyCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -811,7 +811,7 @@ func (instance *SmartTagPropertyCollection) Get_String(name string)  (*SmartTagP
 //   int32  
 func (instance *SmartTagPropertyCollection) Add(name string, value string)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZJI(C.CString("SmartTagPropertyCollection_Add"), instance.ptr, C.CString(name), C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZJJ(C.CString("SmartTagPropertyCollection_Add"), instance.ptr, C.CString(name), C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -825,7 +825,7 @@ func (instance *SmartTagPropertyCollection) Add(name string, value string)  (int
 //   int32  
 func (instance *SmartTagPropertyCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SmartTagPropertyCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SmartTagPropertyCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -860,7 +860,7 @@ type SmartTagSetting struct {
 //   bool  
 func (instance *SmartTagSetting) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SmartTagSetting_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SmartTagSetting_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -928,7 +928,7 @@ func (instance *SmartTagSetting) Get_Int(index int32)  (*SmartTagCollection,  er
 //   SmartTagCollection  
 func (instance *SmartTagSetting) Get_Int_Int(row int32, column int32)  (*SmartTagCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZBG(C.CString("SmartTagSetting_Get_Integer_Integer"), instance.ptr, C.int(row), C.int(column))
+	CGoReturnPtr := C.CellsGoFunctoinZZBH(C.CString("SmartTagSetting_Get_Integer_Integer"), instance.ptr, C.int(row), C.int(column))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -962,7 +962,7 @@ func (instance *SmartTagSetting) Get_String(cellname string)  (*SmartTagCollecti
 //   int32  
 func (instance *SmartTagSetting) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SmartTagSetting_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SmartTagSetting_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err

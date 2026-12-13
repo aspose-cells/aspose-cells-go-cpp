@@ -95,7 +95,7 @@ func main() {
 	if err != nil {
 		println(err)
 	}
-	Version()
+	GetVersion()
 	AddCustomProperty()
 	AddDataToExcel()
 	AddHyperlinkToImage()

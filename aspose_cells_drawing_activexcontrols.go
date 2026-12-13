@@ -653,7 +653,7 @@ func NewActiveXControl(src *ActiveXControlBase) ( *ActiveXControl, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_ActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_ActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		activexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(activexcontrol, DeleteActiveXControl)
@@ -670,7 +670,7 @@ func NewActiveXControl(src *ActiveXControlBase) ( *ActiveXControl, error) {
 //   bool  
 func (instance *ActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -684,7 +684,7 @@ func (instance *ActiveXControl) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *ActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -700,7 +700,7 @@ func (instance *ActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *ActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -713,7 +713,7 @@ func (instance *ActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *ActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -729,7 +729,7 @@ func (instance *ActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *ActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -742,7 +742,7 @@ func (instance *ActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *ActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -758,7 +758,7 @@ func (instance *ActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *ActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -771,7 +771,7 @@ func (instance *ActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *ActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -790,7 +790,7 @@ func (instance *ActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 //   void  
 func (instance *ActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -803,7 +803,7 @@ func (instance *ActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 //   Font  
 func (instance *ActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -819,7 +819,7 @@ func (instance *ActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *ActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -838,7 +838,7 @@ func (instance *ActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 //   void  
 func (instance *ActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -866,7 +866,7 @@ func (instance *ActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *ActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -882,7 +882,7 @@ func (instance *ActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *ActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -895,7 +895,7 @@ func (instance *ActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *ActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -941,7 +941,7 @@ func (instance *ActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *ActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -960,7 +960,7 @@ func (instance *ActiveXControl) GetMousePointer()  (ControlMousePointerType,  er
 //   void  
 func (instance *ActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -973,7 +973,7 @@ func (instance *ActiveXControl) SetMousePointer(value ControlMousePointerType)  
 //   string  
 func (instance *ActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -989,7 +989,7 @@ func (instance *ActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *ActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1002,7 +1002,7 @@ func (instance *ActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *ActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1018,7 +1018,7 @@ func (instance *ActiveXControl) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *ActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1031,7 +1031,7 @@ func (instance *ActiveXControl) SetListFillRange(value string)  error {
 //   int32  
 func (instance *ActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1106,7 +1106,7 @@ func (instance *ActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *ActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1122,7 +1122,7 @@ func (instance *ActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *ActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1135,7 +1135,7 @@ func (instance *ActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *ActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1151,7 +1151,7 @@ func (instance *ActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *ActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1164,7 +1164,7 @@ func (instance *ActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *ActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1180,7 +1180,7 @@ func (instance *ActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *ActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1193,7 +1193,7 @@ func (instance *ActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *ActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1209,7 +1209,7 @@ func (instance *ActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *ActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1248,7 +1248,7 @@ type ActiveXControlBase struct {
 //   bool  
 func (instance *ActiveXControlBase) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControlBase_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControlBase_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1262,7 +1262,7 @@ func (instance *ActiveXControlBase) IsNull()  (bool,  error)  {
 //   Workbook  
 func (instance *ActiveXControlBase) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ActiveXControlBase_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ActiveXControlBase_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1308,7 +1308,7 @@ func (instance *ActiveXControlBase) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *ActiveXControlBase) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControlBase_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ActiveXControlBase_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1327,7 +1327,7 @@ func (instance *ActiveXControlBase) GetMousePointer()  (ControlMousePointerType,
 //   void  
 func (instance *ActiveXControlBase) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ActiveXControlBase_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControlBase_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1340,7 +1340,7 @@ func (instance *ActiveXControlBase) SetMousePointer(value ControlMousePointerTyp
 //   string  
 func (instance *ActiveXControlBase) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ActiveXControlBase_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ActiveXControlBase_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1356,7 +1356,7 @@ func (instance *ActiveXControlBase) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *ActiveXControlBase) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ActiveXControlBase_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ActiveXControlBase_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1369,7 +1369,7 @@ func (instance *ActiveXControlBase) SetLinkedCell(value string)  error {
 //   string  
 func (instance *ActiveXControlBase) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ActiveXControlBase_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ActiveXControlBase_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1385,7 +1385,7 @@ func (instance *ActiveXControlBase) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *ActiveXControlBase) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ActiveXControlBase_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ActiveXControlBase_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1398,7 +1398,7 @@ func (instance *ActiveXControlBase) SetListFillRange(value string)  error {
 //   int32  
 func (instance *ActiveXControlBase) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ActiveXControlBase_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ActiveXControlBase_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1473,7 +1473,7 @@ func (instance *ActiveXControlBase) SetHeight(value float64)  error {
 //   int32  
 func (instance *ActiveXControlBase) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ActiveXControlBase_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControlBase_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1489,7 +1489,7 @@ func (instance *ActiveXControlBase) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *ActiveXControlBase) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ActiveXControlBase_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ActiveXControlBase_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1502,7 +1502,7 @@ func (instance *ActiveXControlBase) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *ActiveXControlBase) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ActiveXControlBase_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControlBase_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1518,7 +1518,7 @@ func (instance *ActiveXControlBase) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *ActiveXControlBase) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ActiveXControlBase_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ActiveXControlBase_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1531,7 +1531,7 @@ func (instance *ActiveXControlBase) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *ActiveXControlBase) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControlBase_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControlBase_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1547,7 +1547,7 @@ func (instance *ActiveXControlBase) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *ActiveXControlBase) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControlBase_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControlBase_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1560,7 +1560,7 @@ func (instance *ActiveXControlBase) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *ActiveXControlBase) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControlBase_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ActiveXControlBase_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1576,7 +1576,7 @@ func (instance *ActiveXControlBase) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *ActiveXControlBase) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ActiveXControlBase_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ActiveXControlBase_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1629,7 +1629,7 @@ func NewCheckBoxActiveXControl(src *ActiveXControl) ( *CheckBoxActiveXControl, e
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_CheckBoxActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_CheckBoxActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		checkboxactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(checkboxactivexcontrol, DeleteCheckBoxActiveXControl)
@@ -1646,7 +1646,7 @@ func NewCheckBoxActiveXControl(src *ActiveXControl) ( *CheckBoxActiveXControl, e
 //   bool  
 func (instance *CheckBoxActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CheckBoxActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1660,7 +1660,7 @@ func (instance *CheckBoxActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *CheckBoxActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1677,7 +1677,7 @@ func (instance *CheckBoxActiveXControl) GetType()  (ControlType,  error)  {
 //   string  
 func (instance *CheckBoxActiveXControl) GetGroupName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CheckBoxActiveXControl_GetGroupName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_GetGroupName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1693,7 +1693,7 @@ func (instance *CheckBoxActiveXControl) GetGroupName()  (string,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetGroupName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("CheckBoxActiveXControl_SetGroupName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CheckBoxActiveXControl_SetGroupName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1706,7 +1706,7 @@ func (instance *CheckBoxActiveXControl) SetGroupName(value string)  error {
 //   int32  
 func (instance *CheckBoxActiveXControl) GetAlignment()  (ControlCaptionAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_GetAlignment"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetAlignment"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1725,7 +1725,7 @@ func (instance *CheckBoxActiveXControl) GetAlignment()  (ControlCaptionAlignment
 //   void  
 func (instance *CheckBoxActiveXControl) SetAlignment(value ControlCaptionAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_SetAlignment"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_SetAlignment"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1738,7 +1738,7 @@ func (instance *CheckBoxActiveXControl) SetAlignment(value ControlCaptionAlignme
 //   bool  
 func (instance *CheckBoxActiveXControl) IsWordWrapped()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_IsWordWrapped"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CheckBoxActiveXControl_IsWordWrapped"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1754,7 +1754,7 @@ func (instance *CheckBoxActiveXControl) IsWordWrapped()  (bool,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetIsWordWrapped(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1767,7 +1767,7 @@ func (instance *CheckBoxActiveXControl) SetIsWordWrapped(value bool)  error {
 //   string  
 func (instance *CheckBoxActiveXControl) GetCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CheckBoxActiveXControl_GetCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_GetCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1783,7 +1783,7 @@ func (instance *CheckBoxActiveXControl) GetCaption()  (string,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetCaption(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("CheckBoxActiveXControl_SetCaption"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CheckBoxActiveXControl_SetCaption"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1796,7 +1796,7 @@ func (instance *CheckBoxActiveXControl) SetCaption(value string)  error {
 //   int32  
 func (instance *CheckBoxActiveXControl) GetPicturePosition()  (ControlPicturePositionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_GetPicturePosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetPicturePosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1815,7 +1815,7 @@ func (instance *CheckBoxActiveXControl) GetPicturePosition()  (ControlPicturePos
 //   void  
 func (instance *CheckBoxActiveXControl) SetPicturePosition(value ControlPicturePositionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1828,7 +1828,7 @@ func (instance *CheckBoxActiveXControl) SetPicturePosition(value ControlPictureP
 //   int32  
 func (instance *CheckBoxActiveXControl) GetSpecialEffect()  (ControlSpecialEffectType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_GetSpecialEffect"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetSpecialEffect"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1847,7 +1847,7 @@ func (instance *CheckBoxActiveXControl) GetSpecialEffect()  (ControlSpecialEffec
 //   void  
 func (instance *CheckBoxActiveXControl) SetSpecialEffect(value ControlSpecialEffectType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1919,7 +1919,7 @@ func (instance *CheckBoxActiveXControl) SetAccelerator(value byte)  error {
 //   int32  
 func (instance *CheckBoxActiveXControl) GetValue()  (CheckValueType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1938,7 +1938,7 @@ func (instance *CheckBoxActiveXControl) GetValue()  (CheckValueType,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetValue(value CheckValueType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_SetValue"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_SetValue"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1951,7 +1951,7 @@ func (instance *CheckBoxActiveXControl) SetValue(value CheckValueType)  error {
 //   bool  
 func (instance *CheckBoxActiveXControl) IsTripleState()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_IsTripleState"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CheckBoxActiveXControl_IsTripleState"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1967,7 +1967,7 @@ func (instance *CheckBoxActiveXControl) IsTripleState()  (bool,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetIsTripleState(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_SetIsTripleState"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_SetIsTripleState"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1980,7 +1980,7 @@ func (instance *CheckBoxActiveXControl) SetIsTripleState(value bool)  error {
 //   bool  
 func (instance *CheckBoxActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CheckBoxActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1996,7 +1996,7 @@ func (instance *CheckBoxActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2009,7 +2009,7 @@ func (instance *CheckBoxActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *CheckBoxActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CheckBoxActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2025,7 +2025,7 @@ func (instance *CheckBoxActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2038,7 +2038,7 @@ func (instance *CheckBoxActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *CheckBoxActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CheckBoxActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2054,7 +2054,7 @@ func (instance *CheckBoxActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2067,7 +2067,7 @@ func (instance *CheckBoxActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *CheckBoxActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2086,7 +2086,7 @@ func (instance *CheckBoxActiveXControl) GetIMEMode()  (InputMethodEditorMode,  e
 //   void  
 func (instance *CheckBoxActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2099,7 +2099,7 @@ func (instance *CheckBoxActiveXControl) SetIMEMode(value InputMethodEditorMode) 
 //   Font  
 func (instance *CheckBoxActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("CheckBoxActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2115,7 +2115,7 @@ func (instance *CheckBoxActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *CheckBoxActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2134,7 +2134,7 @@ func (instance *CheckBoxActiveXControl) GetTextAlign()  (TextAlignmentType,  err
 //   void  
 func (instance *CheckBoxActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2162,7 +2162,7 @@ func (instance *CheckBoxActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *CheckBoxActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CheckBoxActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2178,7 +2178,7 @@ func (instance *CheckBoxActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2191,7 +2191,7 @@ func (instance *CheckBoxActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *CheckBoxActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("CheckBoxActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2237,7 +2237,7 @@ func (instance *CheckBoxActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *CheckBoxActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CheckBoxActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2256,7 +2256,7 @@ func (instance *CheckBoxActiveXControl) GetMousePointer()  (ControlMousePointerT
 //   void  
 func (instance *CheckBoxActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CheckBoxActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2269,7 +2269,7 @@ func (instance *CheckBoxActiveXControl) SetMousePointer(value ControlMousePointe
 //   string  
 func (instance *CheckBoxActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CheckBoxActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2285,7 +2285,7 @@ func (instance *CheckBoxActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("CheckBoxActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CheckBoxActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2298,7 +2298,7 @@ func (instance *CheckBoxActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *CheckBoxActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CheckBoxActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CheckBoxActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2314,7 +2314,7 @@ func (instance *CheckBoxActiveXControl) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("CheckBoxActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CheckBoxActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2385,7 +2385,7 @@ func (instance *CheckBoxActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *CheckBoxActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("CheckBoxActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2401,7 +2401,7 @@ func (instance *CheckBoxActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("CheckBoxActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("CheckBoxActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2414,7 +2414,7 @@ func (instance *CheckBoxActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *CheckBoxActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("CheckBoxActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2430,7 +2430,7 @@ func (instance *CheckBoxActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("CheckBoxActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("CheckBoxActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2443,7 +2443,7 @@ func (instance *CheckBoxActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *CheckBoxActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CheckBoxActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2459,7 +2459,7 @@ func (instance *CheckBoxActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2472,7 +2472,7 @@ func (instance *CheckBoxActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *CheckBoxActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CheckBoxActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2488,7 +2488,7 @@ func (instance *CheckBoxActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *CheckBoxActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CheckBoxActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CheckBoxActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2536,7 +2536,7 @@ func NewComboBoxActiveXControl(src *ActiveXControl) ( *ComboBoxActiveXControl, e
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_ComboBoxActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_ComboBoxActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		comboboxactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(comboboxactivexcontrol, DeleteComboBoxActiveXControl)
@@ -2553,7 +2553,7 @@ func NewComboBoxActiveXControl(src *ActiveXControl) ( *ComboBoxActiveXControl, e
 //   bool  
 func (instance *ComboBoxActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2567,7 +2567,7 @@ func (instance *ComboBoxActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2584,7 +2584,7 @@ func (instance *ComboBoxActiveXControl) GetType()  (ControlType,  error)  {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetMaxLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_GetMaxLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_GetMaxLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2600,7 +2600,7 @@ func (instance *ComboBoxActiveXControl) GetMaxLength()  (int32,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetMaxLength(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ComboBoxActiveXControl_SetMaxLength"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_SetMaxLength"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2643,7 +2643,7 @@ func (instance *ComboBoxActiveXControl) SetListWidth(value float64)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetBoundColumn()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_GetBoundColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_GetBoundColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2660,7 +2660,7 @@ func (instance *ComboBoxActiveXControl) GetBoundColumn()  (int32,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetBoundColumn(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ComboBoxActiveXControl_SetBoundColumn"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_SetBoundColumn"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2673,7 +2673,7 @@ func (instance *ComboBoxActiveXControl) SetBoundColumn(value int32)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetTextColumn()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_GetTextColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_GetTextColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2689,7 +2689,7 @@ func (instance *ComboBoxActiveXControl) GetTextColumn()  (int32,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetTextColumn(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ComboBoxActiveXControl_SetTextColumn"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_SetTextColumn"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2702,7 +2702,7 @@ func (instance *ComboBoxActiveXControl) SetTextColumn(value int32)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetColumnCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_GetColumnCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_GetColumnCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2718,7 +2718,7 @@ func (instance *ComboBoxActiveXControl) GetColumnCount()  (int32,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetColumnCount(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ComboBoxActiveXControl_SetColumnCount"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_SetColumnCount"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2731,7 +2731,7 @@ func (instance *ComboBoxActiveXControl) SetColumnCount(value int32)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetListRows()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_GetListRows"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_GetListRows"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2747,7 +2747,7 @@ func (instance *ComboBoxActiveXControl) GetListRows()  (int32,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetListRows(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ComboBoxActiveXControl_SetListRows"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_SetListRows"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2760,7 +2760,7 @@ func (instance *ComboBoxActiveXControl) SetListRows(value int32)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetMatchEntry()  (ControlMatchEntryType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetMatchEntry"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetMatchEntry"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2779,7 +2779,7 @@ func (instance *ComboBoxActiveXControl) GetMatchEntry()  (ControlMatchEntryType,
 //   void  
 func (instance *ComboBoxActiveXControl) SetMatchEntry(value ControlMatchEntryType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_SetMatchEntry"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_SetMatchEntry"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2792,7 +2792,7 @@ func (instance *ComboBoxActiveXControl) SetMatchEntry(value ControlMatchEntryTyp
 //   int32  
 func (instance *ComboBoxActiveXControl) GetDropButtonStyle()  (DropButtonStyle,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetDropButtonStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetDropButtonStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2811,7 +2811,7 @@ func (instance *ComboBoxActiveXControl) GetDropButtonStyle()  (DropButtonStyle, 
 //   void  
 func (instance *ComboBoxActiveXControl) SetDropButtonStyle(value DropButtonStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_SetDropButtonStyle"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_SetDropButtonStyle"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2824,7 +2824,7 @@ func (instance *ComboBoxActiveXControl) SetDropButtonStyle(value DropButtonStyle
 //   int32  
 func (instance *ComboBoxActiveXControl) GetShowDropButtonTypeWhen()  (ShowDropButtonType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetShowDropButtonTypeWhen"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetShowDropButtonTypeWhen"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2843,7 +2843,7 @@ func (instance *ComboBoxActiveXControl) GetShowDropButtonTypeWhen()  (ShowDropBu
 //   void  
 func (instance *ComboBoxActiveXControl) SetShowDropButtonTypeWhen(value ShowDropButtonType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_SetShowDropButtonTypeWhen"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_SetShowDropButtonTypeWhen"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2856,7 +2856,7 @@ func (instance *ComboBoxActiveXControl) SetShowDropButtonTypeWhen(value ShowDrop
 //   int32  
 func (instance *ComboBoxActiveXControl) GetListStyle()  (ControlListStyle,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetListStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetListStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2875,7 +2875,7 @@ func (instance *ComboBoxActiveXControl) GetListStyle()  (ControlListStyle,  erro
 //   void  
 func (instance *ComboBoxActiveXControl) SetListStyle(value ControlListStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_SetListStyle"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_SetListStyle"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2888,7 +2888,7 @@ func (instance *ComboBoxActiveXControl) SetListStyle(value ControlListStyle)  er
 //   int32  
 func (instance *ComboBoxActiveXControl) GetBorderStyle()  (ControlBorderType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetBorderStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetBorderStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2907,7 +2907,7 @@ func (instance *ComboBoxActiveXControl) GetBorderStyle()  (ControlBorderType,  e
 //   void  
 func (instance *ComboBoxActiveXControl) SetBorderStyle(value ControlBorderType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2920,7 +2920,7 @@ func (instance *ComboBoxActiveXControl) SetBorderStyle(value ControlBorderType) 
 //   int32  
 func (instance *ComboBoxActiveXControl) GetBorderOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_GetBorderOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_GetBorderOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2936,7 +2936,7 @@ func (instance *ComboBoxActiveXControl) GetBorderOleColor()  (int32,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetBorderOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ComboBoxActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2949,7 +2949,7 @@ func (instance *ComboBoxActiveXControl) SetBorderOleColor(value int32)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetSpecialEffect()  (ControlSpecialEffectType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetSpecialEffect"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetSpecialEffect"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2968,7 +2968,7 @@ func (instance *ComboBoxActiveXControl) GetSpecialEffect()  (ControlSpecialEffec
 //   void  
 func (instance *ComboBoxActiveXControl) SetSpecialEffect(value ControlSpecialEffectType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2981,7 +2981,7 @@ func (instance *ComboBoxActiveXControl) SetSpecialEffect(value ControlSpecialEff
 //   bool  
 func (instance *ComboBoxActiveXControl) IsEditable()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_IsEditable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_IsEditable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2997,7 +2997,7 @@ func (instance *ComboBoxActiveXControl) IsEditable()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetIsEditable(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetIsEditable"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetIsEditable"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3010,7 +3010,7 @@ func (instance *ComboBoxActiveXControl) SetIsEditable(value bool)  error {
 //   bool  
 func (instance *ComboBoxActiveXControl) GetShowColumnHeads()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_GetShowColumnHeads"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_GetShowColumnHeads"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3026,7 +3026,7 @@ func (instance *ComboBoxActiveXControl) GetShowColumnHeads()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetShowColumnHeads(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetShowColumnHeads"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetShowColumnHeads"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3039,7 +3039,7 @@ func (instance *ComboBoxActiveXControl) SetShowColumnHeads(value bool)  error {
 //   bool  
 func (instance *ComboBoxActiveXControl) IsDragBehaviorEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_IsDragBehaviorEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_IsDragBehaviorEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3055,7 +3055,7 @@ func (instance *ComboBoxActiveXControl) IsDragBehaviorEnabled()  (bool,  error) 
 //   void  
 func (instance *ComboBoxActiveXControl) SetIsDragBehaviorEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetIsDragBehaviorEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetIsDragBehaviorEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3070,7 +3070,7 @@ func (instance *ComboBoxActiveXControl) SetIsDragBehaviorEnabled(value bool)  er
 //   bool  
 func (instance *ComboBoxActiveXControl) GetEnterFieldBehavior()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_GetEnterFieldBehavior"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_GetEnterFieldBehavior"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3088,7 +3088,7 @@ func (instance *ComboBoxActiveXControl) GetEnterFieldBehavior()  (bool,  error) 
 //   void  
 func (instance *ComboBoxActiveXControl) SetEnterFieldBehavior(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetEnterFieldBehavior"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetEnterFieldBehavior"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3101,7 +3101,7 @@ func (instance *ComboBoxActiveXControl) SetEnterFieldBehavior(value bool)  error
 //   bool  
 func (instance *ComboBoxActiveXControl) GetSelectionMargin()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_GetSelectionMargin"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_GetSelectionMargin"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3117,7 +3117,7 @@ func (instance *ComboBoxActiveXControl) GetSelectionMargin()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetSelectionMargin(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetSelectionMargin"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetSelectionMargin"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3130,7 +3130,7 @@ func (instance *ComboBoxActiveXControl) SetSelectionMargin(value bool)  error {
 //   string  
 func (instance *ComboBoxActiveXControl) GetValue()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ComboBoxActiveXControl_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3146,7 +3146,7 @@ func (instance *ComboBoxActiveXControl) GetValue()  (string,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetValue(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ComboBoxActiveXControl_SetValue"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ComboBoxActiveXControl_SetValue"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3159,7 +3159,7 @@ func (instance *ComboBoxActiveXControl) SetValue(value string)  error {
 //   bool  
 func (instance *ComboBoxActiveXControl) GetHideSelection()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_GetHideSelection"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_GetHideSelection"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3175,7 +3175,7 @@ func (instance *ComboBoxActiveXControl) GetHideSelection()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetHideSelection(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetHideSelection"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetHideSelection"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3219,7 +3219,7 @@ func (instance *ComboBoxActiveXControl) SetColumnWidths(value float64)  error {
 //   bool  
 func (instance *ComboBoxActiveXControl) IsAutoWordSelected()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_IsAutoWordSelected"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_IsAutoWordSelected"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3237,7 +3237,7 @@ func (instance *ComboBoxActiveXControl) IsAutoWordSelected()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetIsAutoWordSelected(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetIsAutoWordSelected"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetIsAutoWordSelected"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3250,7 +3250,7 @@ func (instance *ComboBoxActiveXControl) SetIsAutoWordSelected(value bool)  error
 //   bool  
 func (instance *ComboBoxActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3266,7 +3266,7 @@ func (instance *ComboBoxActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3279,7 +3279,7 @@ func (instance *ComboBoxActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *ComboBoxActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3295,7 +3295,7 @@ func (instance *ComboBoxActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3308,7 +3308,7 @@ func (instance *ComboBoxActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *ComboBoxActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3324,7 +3324,7 @@ func (instance *ComboBoxActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3337,7 +3337,7 @@ func (instance *ComboBoxActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3356,7 +3356,7 @@ func (instance *ComboBoxActiveXControl) GetIMEMode()  (InputMethodEditorMode,  e
 //   void  
 func (instance *ComboBoxActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3369,7 +3369,7 @@ func (instance *ComboBoxActiveXControl) SetIMEMode(value InputMethodEditorMode) 
 //   Font  
 func (instance *ComboBoxActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ComboBoxActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3385,7 +3385,7 @@ func (instance *ComboBoxActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3404,7 +3404,7 @@ func (instance *ComboBoxActiveXControl) GetTextAlign()  (TextAlignmentType,  err
 //   void  
 func (instance *ComboBoxActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3432,7 +3432,7 @@ func (instance *ComboBoxActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *ComboBoxActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3448,7 +3448,7 @@ func (instance *ComboBoxActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3461,7 +3461,7 @@ func (instance *ComboBoxActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *ComboBoxActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ComboBoxActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3507,7 +3507,7 @@ func (instance *ComboBoxActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ComboBoxActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3526,7 +3526,7 @@ func (instance *ComboBoxActiveXControl) GetMousePointer()  (ControlMousePointerT
 //   void  
 func (instance *ComboBoxActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ComboBoxActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3539,7 +3539,7 @@ func (instance *ComboBoxActiveXControl) SetMousePointer(value ControlMousePointe
 //   string  
 func (instance *ComboBoxActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ComboBoxActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3555,7 +3555,7 @@ func (instance *ComboBoxActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ComboBoxActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ComboBoxActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3568,7 +3568,7 @@ func (instance *ComboBoxActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *ComboBoxActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ComboBoxActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ComboBoxActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3584,7 +3584,7 @@ func (instance *ComboBoxActiveXControl) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ComboBoxActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ComboBoxActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3655,7 +3655,7 @@ func (instance *ComboBoxActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3671,7 +3671,7 @@ func (instance *ComboBoxActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ComboBoxActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3684,7 +3684,7 @@ func (instance *ComboBoxActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *ComboBoxActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3700,7 +3700,7 @@ func (instance *ComboBoxActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ComboBoxActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ComboBoxActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3713,7 +3713,7 @@ func (instance *ComboBoxActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *ComboBoxActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3729,7 +3729,7 @@ func (instance *ComboBoxActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3742,7 +3742,7 @@ func (instance *ComboBoxActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *ComboBoxActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ComboBoxActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3758,7 +3758,7 @@ func (instance *ComboBoxActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *ComboBoxActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ComboBoxActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ComboBoxActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3806,7 +3806,7 @@ func NewCommandButtonActiveXControl(src *ActiveXControl) ( *CommandButtonActiveX
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_CommandButtonActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_CommandButtonActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		commandbuttonactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(commandbuttonactivexcontrol, DeleteCommandButtonActiveXControl)
@@ -3823,7 +3823,7 @@ func NewCommandButtonActiveXControl(src *ActiveXControl) ( *CommandButtonActiveX
 //   bool  
 func (instance *CommandButtonActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CommandButtonActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3837,7 +3837,7 @@ func (instance *CommandButtonActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *CommandButtonActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CommandButtonActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CommandButtonActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3854,7 +3854,7 @@ func (instance *CommandButtonActiveXControl) GetType()  (ControlType,  error)  {
 //   string  
 func (instance *CommandButtonActiveXControl) GetCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CommandButtonActiveXControl_GetCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CommandButtonActiveXControl_GetCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3870,7 +3870,7 @@ func (instance *CommandButtonActiveXControl) GetCaption()  (string,  error)  {
 //   void  
 func (instance *CommandButtonActiveXControl) SetCaption(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("CommandButtonActiveXControl_SetCaption"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CommandButtonActiveXControl_SetCaption"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3883,7 +3883,7 @@ func (instance *CommandButtonActiveXControl) SetCaption(value string)  error {
 //   int32  
 func (instance *CommandButtonActiveXControl) GetPicturePosition()  (ControlPicturePositionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CommandButtonActiveXControl_GetPicturePosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CommandButtonActiveXControl_GetPicturePosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3902,7 +3902,7 @@ func (instance *CommandButtonActiveXControl) GetPicturePosition()  (ControlPictu
 //   void  
 func (instance *CommandButtonActiveXControl) SetPicturePosition(value ControlPicturePositionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CommandButtonActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CommandButtonActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3974,7 +3974,7 @@ func (instance *CommandButtonActiveXControl) SetAccelerator(value byte)  error {
 //   bool  
 func (instance *CommandButtonActiveXControl) GetTakeFocusOnClick()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_GetTakeFocusOnClick"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CommandButtonActiveXControl_GetTakeFocusOnClick"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3990,7 +3990,7 @@ func (instance *CommandButtonActiveXControl) GetTakeFocusOnClick()  (bool,  erro
 //   void  
 func (instance *CommandButtonActiveXControl) SetTakeFocusOnClick(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_SetTakeFocusOnClick"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_SetTakeFocusOnClick"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4003,7 +4003,7 @@ func (instance *CommandButtonActiveXControl) SetTakeFocusOnClick(value bool)  er
 //   bool  
 func (instance *CommandButtonActiveXControl) IsWordWrapped()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_IsWordWrapped"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CommandButtonActiveXControl_IsWordWrapped"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4019,7 +4019,7 @@ func (instance *CommandButtonActiveXControl) IsWordWrapped()  (bool,  error)  {
 //   void  
 func (instance *CommandButtonActiveXControl) SetIsWordWrapped(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4032,7 +4032,7 @@ func (instance *CommandButtonActiveXControl) SetIsWordWrapped(value bool)  error
 //   bool  
 func (instance *CommandButtonActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CommandButtonActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4048,7 +4048,7 @@ func (instance *CommandButtonActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *CommandButtonActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4061,7 +4061,7 @@ func (instance *CommandButtonActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *CommandButtonActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CommandButtonActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4077,7 +4077,7 @@ func (instance *CommandButtonActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *CommandButtonActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4090,7 +4090,7 @@ func (instance *CommandButtonActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *CommandButtonActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CommandButtonActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4106,7 +4106,7 @@ func (instance *CommandButtonActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *CommandButtonActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4119,7 +4119,7 @@ func (instance *CommandButtonActiveXControl) SetIsTransparent(value bool)  error
 //   int32  
 func (instance *CommandButtonActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CommandButtonActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CommandButtonActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4138,7 +4138,7 @@ func (instance *CommandButtonActiveXControl) GetIMEMode()  (InputMethodEditorMod
 //   void  
 func (instance *CommandButtonActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CommandButtonActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CommandButtonActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4151,7 +4151,7 @@ func (instance *CommandButtonActiveXControl) SetIMEMode(value InputMethodEditorM
 //   Font  
 func (instance *CommandButtonActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CommandButtonActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("CommandButtonActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4167,7 +4167,7 @@ func (instance *CommandButtonActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *CommandButtonActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CommandButtonActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CommandButtonActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4186,7 +4186,7 @@ func (instance *CommandButtonActiveXControl) GetTextAlign()  (TextAlignmentType,
 //   void  
 func (instance *CommandButtonActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CommandButtonActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CommandButtonActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4214,7 +4214,7 @@ func (instance *CommandButtonActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *CommandButtonActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CommandButtonActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4230,7 +4230,7 @@ func (instance *CommandButtonActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *CommandButtonActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4243,7 +4243,7 @@ func (instance *CommandButtonActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *CommandButtonActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CommandButtonActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("CommandButtonActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4289,7 +4289,7 @@ func (instance *CommandButtonActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *CommandButtonActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CommandButtonActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CommandButtonActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4308,7 +4308,7 @@ func (instance *CommandButtonActiveXControl) GetMousePointer()  (ControlMousePoi
 //   void  
 func (instance *CommandButtonActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CommandButtonActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CommandButtonActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4321,7 +4321,7 @@ func (instance *CommandButtonActiveXControl) SetMousePointer(value ControlMouseP
 //   string  
 func (instance *CommandButtonActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CommandButtonActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CommandButtonActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4337,7 +4337,7 @@ func (instance *CommandButtonActiveXControl) GetLinkedCell()  (string,  error)  
 //   void  
 func (instance *CommandButtonActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("CommandButtonActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CommandButtonActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4350,7 +4350,7 @@ func (instance *CommandButtonActiveXControl) SetLinkedCell(value string)  error 
 //   string  
 func (instance *CommandButtonActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CommandButtonActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("CommandButtonActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4366,7 +4366,7 @@ func (instance *CommandButtonActiveXControl) GetListFillRange()  (string,  error
 //   void  
 func (instance *CommandButtonActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("CommandButtonActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("CommandButtonActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4437,7 +4437,7 @@ func (instance *CommandButtonActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *CommandButtonActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("CommandButtonActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4453,7 +4453,7 @@ func (instance *CommandButtonActiveXControl) GetForeOleColor()  (int32,  error) 
 //   void  
 func (instance *CommandButtonActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("CommandButtonActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("CommandButtonActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4466,7 +4466,7 @@ func (instance *CommandButtonActiveXControl) SetForeOleColor(value int32)  error
 //   int32  
 func (instance *CommandButtonActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("CommandButtonActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4482,7 +4482,7 @@ func (instance *CommandButtonActiveXControl) GetBackOleColor()  (int32,  error) 
 //   void  
 func (instance *CommandButtonActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("CommandButtonActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("CommandButtonActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4495,7 +4495,7 @@ func (instance *CommandButtonActiveXControl) SetBackOleColor(value int32)  error
 //   bool  
 func (instance *CommandButtonActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CommandButtonActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4511,7 +4511,7 @@ func (instance *CommandButtonActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *CommandButtonActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4524,7 +4524,7 @@ func (instance *CommandButtonActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *CommandButtonActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CommandButtonActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4540,7 +4540,7 @@ func (instance *CommandButtonActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *CommandButtonActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("CommandButtonActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CommandButtonActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4588,7 +4588,7 @@ func NewImageActiveXControl(src *ActiveXControl) ( *ImageActiveXControl, error) 
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_ImageActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_ImageActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		imageactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(imageactivexcontrol, DeleteImageActiveXControl)
@@ -4605,7 +4605,7 @@ func NewImageActiveXControl(src *ActiveXControl) ( *ImageActiveXControl, error) 
 //   bool  
 func (instance *ImageActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ImageActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4619,7 +4619,7 @@ func (instance *ImageActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *ImageActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4636,7 +4636,7 @@ func (instance *ImageActiveXControl) GetType()  (ControlType,  error)  {
 //   bool  
 func (instance *ImageActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ImageActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4652,7 +4652,7 @@ func (instance *ImageActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4665,7 +4665,7 @@ func (instance *ImageActiveXControl) SetIsAutoSize(value bool)  error {
 //   int32  
 func (instance *ImageActiveXControl) GetBorderOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ImageActiveXControl_GetBorderOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_GetBorderOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4681,7 +4681,7 @@ func (instance *ImageActiveXControl) GetBorderOleColor()  (int32,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetBorderOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ImageActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ImageActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4694,7 +4694,7 @@ func (instance *ImageActiveXControl) SetBorderOleColor(value int32)  error {
 //   int32  
 func (instance *ImageActiveXControl) GetBorderStyle()  (ControlBorderType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_GetBorderStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetBorderStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4713,7 +4713,7 @@ func (instance *ImageActiveXControl) GetBorderStyle()  (ControlBorderType,  erro
 //   void  
 func (instance *ImageActiveXControl) SetBorderStyle(value ControlBorderType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ImageActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4726,7 +4726,7 @@ func (instance *ImageActiveXControl) SetBorderStyle(value ControlBorderType)  er
 //   int32  
 func (instance *ImageActiveXControl) GetPictureSizeMode()  (ControlPictureSizeMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_GetPictureSizeMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetPictureSizeMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4745,7 +4745,7 @@ func (instance *ImageActiveXControl) GetPictureSizeMode()  (ControlPictureSizeMo
 //   void  
 func (instance *ImageActiveXControl) SetPictureSizeMode(value ControlPictureSizeMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ImageActiveXControl_SetPictureSizeMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_SetPictureSizeMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4758,7 +4758,7 @@ func (instance *ImageActiveXControl) SetPictureSizeMode(value ControlPictureSize
 //   int32  
 func (instance *ImageActiveXControl) GetSpecialEffect()  (ControlSpecialEffectType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_GetSpecialEffect"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetSpecialEffect"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4777,7 +4777,7 @@ func (instance *ImageActiveXControl) GetSpecialEffect()  (ControlSpecialEffectTy
 //   void  
 func (instance *ImageActiveXControl) SetSpecialEffect(value ControlSpecialEffectType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ImageActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4820,7 +4820,7 @@ func (instance *ImageActiveXControl) SetPicture(value []byte)  error {
 //   int32  
 func (instance *ImageActiveXControl) GetPictureAlignment()  (ControlPictureAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_GetPictureAlignment"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetPictureAlignment"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4839,7 +4839,7 @@ func (instance *ImageActiveXControl) GetPictureAlignment()  (ControlPictureAlign
 //   void  
 func (instance *ImageActiveXControl) SetPictureAlignment(value ControlPictureAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ImageActiveXControl_SetPictureAlignment"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_SetPictureAlignment"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4852,7 +4852,7 @@ func (instance *ImageActiveXControl) SetPictureAlignment(value ControlPictureAli
 //   bool  
 func (instance *ImageActiveXControl) IsTiled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_IsTiled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ImageActiveXControl_IsTiled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4868,7 +4868,7 @@ func (instance *ImageActiveXControl) IsTiled()  (bool,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetIsTiled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_SetIsTiled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_SetIsTiled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4881,7 +4881,7 @@ func (instance *ImageActiveXControl) SetIsTiled(value bool)  error {
 //   bool  
 func (instance *ImageActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ImageActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4897,7 +4897,7 @@ func (instance *ImageActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4910,7 +4910,7 @@ func (instance *ImageActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *ImageActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ImageActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4926,7 +4926,7 @@ func (instance *ImageActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4939,7 +4939,7 @@ func (instance *ImageActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *ImageActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ImageActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4955,7 +4955,7 @@ func (instance *ImageActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4968,7 +4968,7 @@ func (instance *ImageActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *ImageActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4987,7 +4987,7 @@ func (instance *ImageActiveXControl) GetIMEMode()  (InputMethodEditorMode,  erro
 //   void  
 func (instance *ImageActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ImageActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5000,7 +5000,7 @@ func (instance *ImageActiveXControl) SetIMEMode(value InputMethodEditorMode)  er
 //   Font  
 func (instance *ImageActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ImageActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5016,7 +5016,7 @@ func (instance *ImageActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *ImageActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5035,7 +5035,7 @@ func (instance *ImageActiveXControl) GetTextAlign()  (TextAlignmentType,  error)
 //   void  
 func (instance *ImageActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ImageActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5063,7 +5063,7 @@ func (instance *ImageActiveXControl) GetData()  ([]byte,  error)  {
 //   Workbook  
 func (instance *ImageActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ImageActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5109,7 +5109,7 @@ func (instance *ImageActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *ImageActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ImageActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5128,7 +5128,7 @@ func (instance *ImageActiveXControl) GetMousePointer()  (ControlMousePointerType
 //   void  
 func (instance *ImageActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ImageActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ImageActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5141,7 +5141,7 @@ func (instance *ImageActiveXControl) SetMousePointer(value ControlMousePointerTy
 //   string  
 func (instance *ImageActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ImageActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ImageActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5157,7 +5157,7 @@ func (instance *ImageActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ImageActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ImageActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5170,7 +5170,7 @@ func (instance *ImageActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *ImageActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ImageActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ImageActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5186,7 +5186,7 @@ func (instance *ImageActiveXControl) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ImageActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ImageActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5257,7 +5257,7 @@ func (instance *ImageActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *ImageActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ImageActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5273,7 +5273,7 @@ func (instance *ImageActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ImageActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ImageActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5286,7 +5286,7 @@ func (instance *ImageActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *ImageActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ImageActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5302,7 +5302,7 @@ func (instance *ImageActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ImageActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ImageActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5315,7 +5315,7 @@ func (instance *ImageActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *ImageActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ImageActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5331,7 +5331,7 @@ func (instance *ImageActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5344,7 +5344,7 @@ func (instance *ImageActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *ImageActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ImageActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5360,7 +5360,7 @@ func (instance *ImageActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *ImageActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ImageActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ImageActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5408,7 +5408,7 @@ func NewLabelActiveXControl(src *ActiveXControl) ( *LabelActiveXControl, error) 
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_LabelActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_LabelActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		labelactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(labelactivexcontrol, DeleteLabelActiveXControl)
@@ -5425,7 +5425,7 @@ func NewLabelActiveXControl(src *ActiveXControl) ( *LabelActiveXControl, error) 
 //   bool  
 func (instance *LabelActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("LabelActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5439,7 +5439,7 @@ func (instance *LabelActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *LabelActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LabelActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5456,7 +5456,7 @@ func (instance *LabelActiveXControl) GetType()  (ControlType,  error)  {
 //   string  
 func (instance *LabelActiveXControl) GetCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("LabelActiveXControl_GetCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LabelActiveXControl_GetCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5472,7 +5472,7 @@ func (instance *LabelActiveXControl) GetCaption()  (string,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetCaption(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("LabelActiveXControl_SetCaption"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("LabelActiveXControl_SetCaption"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5485,7 +5485,7 @@ func (instance *LabelActiveXControl) SetCaption(value string)  error {
 //   int32  
 func (instance *LabelActiveXControl) GetPicturePosition()  (ControlPicturePositionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_GetPicturePosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LabelActiveXControl_GetPicturePosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5504,7 +5504,7 @@ func (instance *LabelActiveXControl) GetPicturePosition()  (ControlPicturePositi
 //   void  
 func (instance *LabelActiveXControl) SetPicturePosition(value ControlPicturePositionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LabelActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5517,7 +5517,7 @@ func (instance *LabelActiveXControl) SetPicturePosition(value ControlPicturePosi
 //   int32  
 func (instance *LabelActiveXControl) GetBorderOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("LabelActiveXControl_GetBorderOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_GetBorderOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5533,7 +5533,7 @@ func (instance *LabelActiveXControl) GetBorderOleColor()  (int32,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetBorderOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("LabelActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("LabelActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5546,7 +5546,7 @@ func (instance *LabelActiveXControl) SetBorderOleColor(value int32)  error {
 //   int32  
 func (instance *LabelActiveXControl) GetBorderStyle()  (ControlBorderType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_GetBorderStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LabelActiveXControl_GetBorderStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5565,7 +5565,7 @@ func (instance *LabelActiveXControl) GetBorderStyle()  (ControlBorderType,  erro
 //   void  
 func (instance *LabelActiveXControl) SetBorderStyle(value ControlBorderType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LabelActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5578,7 +5578,7 @@ func (instance *LabelActiveXControl) SetBorderStyle(value ControlBorderType)  er
 //   int32  
 func (instance *LabelActiveXControl) GetSpecialEffect()  (ControlSpecialEffectType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_GetSpecialEffect"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LabelActiveXControl_GetSpecialEffect"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5597,7 +5597,7 @@ func (instance *LabelActiveXControl) GetSpecialEffect()  (ControlSpecialEffectTy
 //   void  
 func (instance *LabelActiveXControl) SetSpecialEffect(value ControlSpecialEffectType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LabelActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5669,7 +5669,7 @@ func (instance *LabelActiveXControl) SetAccelerator(value byte)  error {
 //   bool  
 func (instance *LabelActiveXControl) IsWordWrapped()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_IsWordWrapped"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("LabelActiveXControl_IsWordWrapped"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5685,7 +5685,7 @@ func (instance *LabelActiveXControl) IsWordWrapped()  (bool,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetIsWordWrapped(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5698,7 +5698,7 @@ func (instance *LabelActiveXControl) SetIsWordWrapped(value bool)  error {
 //   bool  
 func (instance *LabelActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("LabelActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5714,7 +5714,7 @@ func (instance *LabelActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5727,7 +5727,7 @@ func (instance *LabelActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *LabelActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("LabelActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5743,7 +5743,7 @@ func (instance *LabelActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5756,7 +5756,7 @@ func (instance *LabelActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *LabelActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("LabelActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5772,7 +5772,7 @@ func (instance *LabelActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5785,7 +5785,7 @@ func (instance *LabelActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *LabelActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LabelActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5804,7 +5804,7 @@ func (instance *LabelActiveXControl) GetIMEMode()  (InputMethodEditorMode,  erro
 //   void  
 func (instance *LabelActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LabelActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5817,7 +5817,7 @@ func (instance *LabelActiveXControl) SetIMEMode(value InputMethodEditorMode)  er
 //   Font  
 func (instance *LabelActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LabelActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("LabelActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5833,7 +5833,7 @@ func (instance *LabelActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *LabelActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LabelActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5852,7 +5852,7 @@ func (instance *LabelActiveXControl) GetTextAlign()  (TextAlignmentType,  error)
 //   void  
 func (instance *LabelActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LabelActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5880,7 +5880,7 @@ func (instance *LabelActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *LabelActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("LabelActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5896,7 +5896,7 @@ func (instance *LabelActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5909,7 +5909,7 @@ func (instance *LabelActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *LabelActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LabelActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("LabelActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5955,7 +5955,7 @@ func (instance *LabelActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *LabelActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LabelActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5974,7 +5974,7 @@ func (instance *LabelActiveXControl) GetMousePointer()  (ControlMousePointerType
 //   void  
 func (instance *LabelActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LabelActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LabelActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5987,7 +5987,7 @@ func (instance *LabelActiveXControl) SetMousePointer(value ControlMousePointerTy
 //   string  
 func (instance *LabelActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("LabelActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LabelActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6003,7 +6003,7 @@ func (instance *LabelActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("LabelActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("LabelActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6016,7 +6016,7 @@ func (instance *LabelActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *LabelActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("LabelActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LabelActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6032,7 +6032,7 @@ func (instance *LabelActiveXControl) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("LabelActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("LabelActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6103,7 +6103,7 @@ func (instance *LabelActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *LabelActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("LabelActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6119,7 +6119,7 @@ func (instance *LabelActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("LabelActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("LabelActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6132,7 +6132,7 @@ func (instance *LabelActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *LabelActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("LabelActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6148,7 +6148,7 @@ func (instance *LabelActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("LabelActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("LabelActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6161,7 +6161,7 @@ func (instance *LabelActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *LabelActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("LabelActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6177,7 +6177,7 @@ func (instance *LabelActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6190,7 +6190,7 @@ func (instance *LabelActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *LabelActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("LabelActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6206,7 +6206,7 @@ func (instance *LabelActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *LabelActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LabelActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LabelActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6254,7 +6254,7 @@ func NewListBoxActiveXControl(src *ActiveXControl) ( *ListBoxActiveXControl, err
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_ListBoxActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_ListBoxActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		listboxactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(listboxactivexcontrol, DeleteListBoxActiveXControl)
@@ -6271,7 +6271,7 @@ func NewListBoxActiveXControl(src *ActiveXControl) ( *ListBoxActiveXControl, err
 //   bool  
 func (instance *ListBoxActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListBoxActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6285,7 +6285,7 @@ func (instance *ListBoxActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *ListBoxActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6302,7 +6302,7 @@ func (instance *ListBoxActiveXControl) GetType()  (ControlType,  error)  {
 //   int32  
 func (instance *ListBoxActiveXControl) GetScrollBars()  (ControlScrollBarType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetScrollBars"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetScrollBars"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6321,7 +6321,7 @@ func (instance *ListBoxActiveXControl) GetScrollBars()  (ControlScrollBarType,  
 //   void  
 func (instance *ListBoxActiveXControl) SetScrollBars(value ControlScrollBarType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_SetScrollBars"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_SetScrollBars"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6364,7 +6364,7 @@ func (instance *ListBoxActiveXControl) SetListWidth(value float64)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetBoundColumn()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_GetBoundColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_GetBoundColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6381,7 +6381,7 @@ func (instance *ListBoxActiveXControl) GetBoundColumn()  (int32,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetBoundColumn(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListBoxActiveXControl_SetBoundColumn"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_SetBoundColumn"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6394,7 +6394,7 @@ func (instance *ListBoxActiveXControl) SetBoundColumn(value int32)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetTextColumn()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_GetTextColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_GetTextColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6410,7 +6410,7 @@ func (instance *ListBoxActiveXControl) GetTextColumn()  (int32,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetTextColumn(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListBoxActiveXControl_SetTextColumn"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_SetTextColumn"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6423,7 +6423,7 @@ func (instance *ListBoxActiveXControl) SetTextColumn(value int32)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetColumnCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_GetColumnCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_GetColumnCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6439,7 +6439,7 @@ func (instance *ListBoxActiveXControl) GetColumnCount()  (int32,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetColumnCount(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListBoxActiveXControl_SetColumnCount"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_SetColumnCount"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6452,7 +6452,7 @@ func (instance *ListBoxActiveXControl) SetColumnCount(value int32)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetMatchEntry()  (ControlMatchEntryType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetMatchEntry"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetMatchEntry"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6471,7 +6471,7 @@ func (instance *ListBoxActiveXControl) GetMatchEntry()  (ControlMatchEntryType, 
 //   void  
 func (instance *ListBoxActiveXControl) SetMatchEntry(value ControlMatchEntryType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_SetMatchEntry"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_SetMatchEntry"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6484,7 +6484,7 @@ func (instance *ListBoxActiveXControl) SetMatchEntry(value ControlMatchEntryType
 //   int32  
 func (instance *ListBoxActiveXControl) GetListStyle()  (ControlListStyle,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetListStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetListStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6503,7 +6503,7 @@ func (instance *ListBoxActiveXControl) GetListStyle()  (ControlListStyle,  error
 //   void  
 func (instance *ListBoxActiveXControl) SetListStyle(value ControlListStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_SetListStyle"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_SetListStyle"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6516,7 +6516,7 @@ func (instance *ListBoxActiveXControl) SetListStyle(value ControlListStyle)  err
 //   int32  
 func (instance *ListBoxActiveXControl) GetSelectionType()  (SelectionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetSelectionType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetSelectionType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6535,7 +6535,7 @@ func (instance *ListBoxActiveXControl) GetSelectionType()  (SelectionType,  erro
 //   void  
 func (instance *ListBoxActiveXControl) SetSelectionType(value SelectionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_SetSelectionType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_SetSelectionType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6548,7 +6548,7 @@ func (instance *ListBoxActiveXControl) SetSelectionType(value SelectionType)  er
 //   string  
 func (instance *ListBoxActiveXControl) GetValue()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListBoxActiveXControl_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6564,7 +6564,7 @@ func (instance *ListBoxActiveXControl) GetValue()  (string,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetValue(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListBoxActiveXControl_SetValue"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListBoxActiveXControl_SetValue"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6577,7 +6577,7 @@ func (instance *ListBoxActiveXControl) SetValue(value string)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetBorderStyle()  (ControlBorderType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetBorderStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetBorderStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6596,7 +6596,7 @@ func (instance *ListBoxActiveXControl) GetBorderStyle()  (ControlBorderType,  er
 //   void  
 func (instance *ListBoxActiveXControl) SetBorderStyle(value ControlBorderType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6609,7 +6609,7 @@ func (instance *ListBoxActiveXControl) SetBorderStyle(value ControlBorderType)  
 //   int32  
 func (instance *ListBoxActiveXControl) GetBorderOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_GetBorderOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_GetBorderOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6625,7 +6625,7 @@ func (instance *ListBoxActiveXControl) GetBorderOleColor()  (int32,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetBorderOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListBoxActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6638,7 +6638,7 @@ func (instance *ListBoxActiveXControl) SetBorderOleColor(value int32)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetSpecialEffect()  (ControlSpecialEffectType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetSpecialEffect"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetSpecialEffect"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6657,7 +6657,7 @@ func (instance *ListBoxActiveXControl) GetSpecialEffect()  (ControlSpecialEffect
 //   void  
 func (instance *ListBoxActiveXControl) SetSpecialEffect(value ControlSpecialEffectType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6670,7 +6670,7 @@ func (instance *ListBoxActiveXControl) SetSpecialEffect(value ControlSpecialEffe
 //   bool  
 func (instance *ListBoxActiveXControl) GetShowColumnHeads()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_GetShowColumnHeads"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListBoxActiveXControl_GetShowColumnHeads"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6686,7 +6686,7 @@ func (instance *ListBoxActiveXControl) GetShowColumnHeads()  (bool,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetShowColumnHeads(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_SetShowColumnHeads"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_SetShowColumnHeads"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6699,7 +6699,7 @@ func (instance *ListBoxActiveXControl) SetShowColumnHeads(value bool)  error {
 //   bool  
 func (instance *ListBoxActiveXControl) GetIntegralHeight()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_GetIntegralHeight"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListBoxActiveXControl_GetIntegralHeight"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6715,7 +6715,7 @@ func (instance *ListBoxActiveXControl) GetIntegralHeight()  (bool,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetIntegralHeight(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_SetIntegralHeight"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_SetIntegralHeight"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6757,7 +6757,7 @@ func (instance *ListBoxActiveXControl) SetColumnWidths(value float64)  error {
 //   bool  
 func (instance *ListBoxActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListBoxActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6773,7 +6773,7 @@ func (instance *ListBoxActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6786,7 +6786,7 @@ func (instance *ListBoxActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *ListBoxActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListBoxActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6802,7 +6802,7 @@ func (instance *ListBoxActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6815,7 +6815,7 @@ func (instance *ListBoxActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *ListBoxActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListBoxActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6831,7 +6831,7 @@ func (instance *ListBoxActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6844,7 +6844,7 @@ func (instance *ListBoxActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6863,7 +6863,7 @@ func (instance *ListBoxActiveXControl) GetIMEMode()  (InputMethodEditorMode,  er
 //   void  
 func (instance *ListBoxActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6876,7 +6876,7 @@ func (instance *ListBoxActiveXControl) SetIMEMode(value InputMethodEditorMode)  
 //   Font  
 func (instance *ListBoxActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListBoxActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6892,7 +6892,7 @@ func (instance *ListBoxActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *ListBoxActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6911,7 +6911,7 @@ func (instance *ListBoxActiveXControl) GetTextAlign()  (TextAlignmentType,  erro
 //   void  
 func (instance *ListBoxActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6939,7 +6939,7 @@ func (instance *ListBoxActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *ListBoxActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListBoxActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6955,7 +6955,7 @@ func (instance *ListBoxActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6968,7 +6968,7 @@ func (instance *ListBoxActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *ListBoxActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListBoxActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7014,7 +7014,7 @@ func (instance *ListBoxActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListBoxActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7033,7 +7033,7 @@ func (instance *ListBoxActiveXControl) GetMousePointer()  (ControlMousePointerTy
 //   void  
 func (instance *ListBoxActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListBoxActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7046,7 +7046,7 @@ func (instance *ListBoxActiveXControl) SetMousePointer(value ControlMousePointer
 //   string  
 func (instance *ListBoxActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListBoxActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7062,7 +7062,7 @@ func (instance *ListBoxActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListBoxActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListBoxActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7075,7 +7075,7 @@ func (instance *ListBoxActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *ListBoxActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListBoxActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListBoxActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7091,7 +7091,7 @@ func (instance *ListBoxActiveXControl) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListBoxActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListBoxActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7162,7 +7162,7 @@ func (instance *ListBoxActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7178,7 +7178,7 @@ func (instance *ListBoxActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListBoxActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7191,7 +7191,7 @@ func (instance *ListBoxActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *ListBoxActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7207,7 +7207,7 @@ func (instance *ListBoxActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListBoxActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListBoxActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7220,7 +7220,7 @@ func (instance *ListBoxActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *ListBoxActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListBoxActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7236,7 +7236,7 @@ func (instance *ListBoxActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7249,7 +7249,7 @@ func (instance *ListBoxActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *ListBoxActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListBoxActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7265,7 +7265,7 @@ func (instance *ListBoxActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *ListBoxActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListBoxActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListBoxActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7313,7 +7313,7 @@ func NewRadioButtonActiveXControl(src *ToggleButtonActiveXControl) ( *RadioButto
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RadioButtonActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RadioButtonActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		radiobuttonactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(radiobuttonactivexcontrol, DeleteRadioButtonActiveXControl)
@@ -7330,7 +7330,7 @@ func NewRadioButtonActiveXControl(src *ToggleButtonActiveXControl) ( *RadioButto
 //   bool  
 func (instance *RadioButtonActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadioButtonActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7344,7 +7344,7 @@ func (instance *RadioButtonActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RadioButtonActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7361,7 +7361,7 @@ func (instance *RadioButtonActiveXControl) GetType()  (ControlType,  error)  {
 //   string  
 func (instance *RadioButtonActiveXControl) GetGroupName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadioButtonActiveXControl_GetGroupName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_GetGroupName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7377,7 +7377,7 @@ func (instance *RadioButtonActiveXControl) GetGroupName()  (string,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetGroupName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("RadioButtonActiveXControl_SetGroupName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadioButtonActiveXControl_SetGroupName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7390,7 +7390,7 @@ func (instance *RadioButtonActiveXControl) SetGroupName(value string)  error {
 //   int32  
 func (instance *RadioButtonActiveXControl) GetAlignment()  (ControlCaptionAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_GetAlignment"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetAlignment"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7409,7 +7409,7 @@ func (instance *RadioButtonActiveXControl) GetAlignment()  (ControlCaptionAlignm
 //   void  
 func (instance *RadioButtonActiveXControl) SetAlignment(value ControlCaptionAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_SetAlignment"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_SetAlignment"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7422,7 +7422,7 @@ func (instance *RadioButtonActiveXControl) SetAlignment(value ControlCaptionAlig
 //   bool  
 func (instance *RadioButtonActiveXControl) IsWordWrapped()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_IsWordWrapped"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadioButtonActiveXControl_IsWordWrapped"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7438,7 +7438,7 @@ func (instance *RadioButtonActiveXControl) IsWordWrapped()  (bool,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetIsWordWrapped(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7451,7 +7451,7 @@ func (instance *RadioButtonActiveXControl) SetIsWordWrapped(value bool)  error {
 //   bool  
 func (instance *RadioButtonActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadioButtonActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7467,7 +7467,7 @@ func (instance *RadioButtonActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7480,7 +7480,7 @@ func (instance *RadioButtonActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *RadioButtonActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadioButtonActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7496,7 +7496,7 @@ func (instance *RadioButtonActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7509,7 +7509,7 @@ func (instance *RadioButtonActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *RadioButtonActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadioButtonActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7525,7 +7525,7 @@ func (instance *RadioButtonActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7538,7 +7538,7 @@ func (instance *RadioButtonActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *RadioButtonActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7557,7 +7557,7 @@ func (instance *RadioButtonActiveXControl) GetIMEMode()  (InputMethodEditorMode,
 //   void  
 func (instance *RadioButtonActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7570,7 +7570,7 @@ func (instance *RadioButtonActiveXControl) SetIMEMode(value InputMethodEditorMod
 //   Font  
 func (instance *RadioButtonActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RadioButtonActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7586,7 +7586,7 @@ func (instance *RadioButtonActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *RadioButtonActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7605,7 +7605,7 @@ func (instance *RadioButtonActiveXControl) GetTextAlign()  (TextAlignmentType,  
 //   void  
 func (instance *RadioButtonActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7633,7 +7633,7 @@ func (instance *RadioButtonActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *RadioButtonActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadioButtonActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7649,7 +7649,7 @@ func (instance *RadioButtonActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7662,7 +7662,7 @@ func (instance *RadioButtonActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *RadioButtonActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RadioButtonActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7708,7 +7708,7 @@ func (instance *RadioButtonActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *RadioButtonActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7727,7 +7727,7 @@ func (instance *RadioButtonActiveXControl) GetMousePointer()  (ControlMousePoint
 //   void  
 func (instance *RadioButtonActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7740,7 +7740,7 @@ func (instance *RadioButtonActiveXControl) SetMousePointer(value ControlMousePoi
 //   string  
 func (instance *RadioButtonActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadioButtonActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7756,7 +7756,7 @@ func (instance *RadioButtonActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("RadioButtonActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadioButtonActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7769,7 +7769,7 @@ func (instance *RadioButtonActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *RadioButtonActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadioButtonActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7785,7 +7785,7 @@ func (instance *RadioButtonActiveXControl) GetListFillRange()  (string,  error) 
 //   void  
 func (instance *RadioButtonActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("RadioButtonActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadioButtonActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7856,7 +7856,7 @@ func (instance *RadioButtonActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *RadioButtonActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RadioButtonActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7872,7 +7872,7 @@ func (instance *RadioButtonActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("RadioButtonActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RadioButtonActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7885,7 +7885,7 @@ func (instance *RadioButtonActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *RadioButtonActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RadioButtonActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7901,7 +7901,7 @@ func (instance *RadioButtonActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("RadioButtonActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RadioButtonActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7914,7 +7914,7 @@ func (instance *RadioButtonActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *RadioButtonActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadioButtonActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7930,7 +7930,7 @@ func (instance *RadioButtonActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7943,7 +7943,7 @@ func (instance *RadioButtonActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *RadioButtonActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadioButtonActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7959,7 +7959,7 @@ func (instance *RadioButtonActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7972,7 +7972,7 @@ func (instance *RadioButtonActiveXControl) SetShadow(value bool)  error {
 //   string  
 func (instance *RadioButtonActiveXControl) GetCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadioButtonActiveXControl_GetCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_GetCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7988,7 +7988,7 @@ func (instance *RadioButtonActiveXControl) GetCaption()  (string,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetCaption(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("RadioButtonActiveXControl_SetCaption"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadioButtonActiveXControl_SetCaption"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8001,7 +8001,7 @@ func (instance *RadioButtonActiveXControl) SetCaption(value string)  error {
 //   int32  
 func (instance *RadioButtonActiveXControl) GetPicturePosition()  (ControlPicturePositionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_GetPicturePosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetPicturePosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8020,7 +8020,7 @@ func (instance *RadioButtonActiveXControl) GetPicturePosition()  (ControlPicture
 //   void  
 func (instance *RadioButtonActiveXControl) SetPicturePosition(value ControlPicturePositionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8033,7 +8033,7 @@ func (instance *RadioButtonActiveXControl) SetPicturePosition(value ControlPictu
 //   int32  
 func (instance *RadioButtonActiveXControl) GetSpecialEffect()  (ControlSpecialEffectType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_GetSpecialEffect"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetSpecialEffect"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8052,7 +8052,7 @@ func (instance *RadioButtonActiveXControl) GetSpecialEffect()  (ControlSpecialEf
 //   void  
 func (instance *RadioButtonActiveXControl) SetSpecialEffect(value ControlSpecialEffectType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8124,7 +8124,7 @@ func (instance *RadioButtonActiveXControl) SetAccelerator(value byte)  error {
 //   int32  
 func (instance *RadioButtonActiveXControl) GetValue()  (CheckValueType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadioButtonActiveXControl_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8143,7 +8143,7 @@ func (instance *RadioButtonActiveXControl) GetValue()  (CheckValueType,  error) 
 //   void  
 func (instance *RadioButtonActiveXControl) SetValue(value CheckValueType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadioButtonActiveXControl_SetValue"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadioButtonActiveXControl_SetValue"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8156,7 +8156,7 @@ func (instance *RadioButtonActiveXControl) SetValue(value CheckValueType)  error
 //   bool  
 func (instance *RadioButtonActiveXControl) IsTripleState()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_IsTripleState"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadioButtonActiveXControl_IsTripleState"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8172,7 +8172,7 @@ func (instance *RadioButtonActiveXControl) IsTripleState()  (bool,  error)  {
 //   void  
 func (instance *RadioButtonActiveXControl) SetIsTripleState(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadioButtonActiveXControl_SetIsTripleState"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadioButtonActiveXControl_SetIsTripleState"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8225,7 +8225,7 @@ func NewScrollBarActiveXControl(src *SpinButtonActiveXControl) ( *ScrollBarActiv
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_ScrollBarActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_ScrollBarActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		scrollbaractivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(scrollbaractivexcontrol, DeleteScrollBarActiveXControl)
@@ -8242,7 +8242,7 @@ func NewScrollBarActiveXControl(src *SpinButtonActiveXControl) ( *ScrollBarActiv
 //   bool  
 func (instance *ScrollBarActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ScrollBarActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8256,7 +8256,7 @@ func (instance *ScrollBarActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ScrollBarActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ScrollBarActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8273,7 +8273,7 @@ func (instance *ScrollBarActiveXControl) GetType()  (ControlType,  error)  {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetLargeChange()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_GetLargeChange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_GetLargeChange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8289,7 +8289,7 @@ func (instance *ScrollBarActiveXControl) GetLargeChange()  (int32,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetLargeChange(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ScrollBarActiveXControl_SetLargeChange"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_SetLargeChange"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8302,7 +8302,7 @@ func (instance *ScrollBarActiveXControl) SetLargeChange(value int32)  error {
 //   bool  
 func (instance *ScrollBarActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ScrollBarActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8318,7 +8318,7 @@ func (instance *ScrollBarActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8331,7 +8331,7 @@ func (instance *ScrollBarActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *ScrollBarActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ScrollBarActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8347,7 +8347,7 @@ func (instance *ScrollBarActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8360,7 +8360,7 @@ func (instance *ScrollBarActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *ScrollBarActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ScrollBarActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8376,7 +8376,7 @@ func (instance *ScrollBarActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8389,7 +8389,7 @@ func (instance *ScrollBarActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ScrollBarActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ScrollBarActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8408,7 +8408,7 @@ func (instance *ScrollBarActiveXControl) GetIMEMode()  (InputMethodEditorMode,  
 //   void  
 func (instance *ScrollBarActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ScrollBarActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ScrollBarActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8421,7 +8421,7 @@ func (instance *ScrollBarActiveXControl) SetIMEMode(value InputMethodEditorMode)
 //   Font  
 func (instance *ScrollBarActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ScrollBarActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ScrollBarActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8437,7 +8437,7 @@ func (instance *ScrollBarActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ScrollBarActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ScrollBarActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8456,7 +8456,7 @@ func (instance *ScrollBarActiveXControl) GetTextAlign()  (TextAlignmentType,  er
 //   void  
 func (instance *ScrollBarActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ScrollBarActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ScrollBarActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8484,7 +8484,7 @@ func (instance *ScrollBarActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *ScrollBarActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ScrollBarActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8500,7 +8500,7 @@ func (instance *ScrollBarActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8513,7 +8513,7 @@ func (instance *ScrollBarActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *ScrollBarActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ScrollBarActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ScrollBarActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8559,7 +8559,7 @@ func (instance *ScrollBarActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ScrollBarActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ScrollBarActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8578,7 +8578,7 @@ func (instance *ScrollBarActiveXControl) GetMousePointer()  (ControlMousePointer
 //   void  
 func (instance *ScrollBarActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ScrollBarActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ScrollBarActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8591,7 +8591,7 @@ func (instance *ScrollBarActiveXControl) SetMousePointer(value ControlMousePoint
 //   string  
 func (instance *ScrollBarActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ScrollBarActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ScrollBarActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8607,7 +8607,7 @@ func (instance *ScrollBarActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ScrollBarActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ScrollBarActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8620,7 +8620,7 @@ func (instance *ScrollBarActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *ScrollBarActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ScrollBarActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ScrollBarActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8636,7 +8636,7 @@ func (instance *ScrollBarActiveXControl) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ScrollBarActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ScrollBarActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8707,7 +8707,7 @@ func (instance *ScrollBarActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8723,7 +8723,7 @@ func (instance *ScrollBarActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ScrollBarActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8736,7 +8736,7 @@ func (instance *ScrollBarActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8752,7 +8752,7 @@ func (instance *ScrollBarActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ScrollBarActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8765,7 +8765,7 @@ func (instance *ScrollBarActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *ScrollBarActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ScrollBarActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8781,7 +8781,7 @@ func (instance *ScrollBarActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8794,7 +8794,7 @@ func (instance *ScrollBarActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *ScrollBarActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ScrollBarActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8810,7 +8810,7 @@ func (instance *ScrollBarActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ScrollBarActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8823,7 +8823,7 @@ func (instance *ScrollBarActiveXControl) SetShadow(value bool)  error {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetMin()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_GetMin"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_GetMin"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8839,7 +8839,7 @@ func (instance *ScrollBarActiveXControl) GetMin()  (int32,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetMin(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ScrollBarActiveXControl_SetMin"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_SetMin"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8852,7 +8852,7 @@ func (instance *ScrollBarActiveXControl) SetMin(value int32)  error {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetMax()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_GetMax"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_GetMax"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8868,7 +8868,7 @@ func (instance *ScrollBarActiveXControl) GetMax()  (int32,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetMax(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ScrollBarActiveXControl_SetMax"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_SetMax"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8881,7 +8881,7 @@ func (instance *ScrollBarActiveXControl) SetMax(value int32)  error {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetPosition()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_GetPosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_GetPosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8897,7 +8897,7 @@ func (instance *ScrollBarActiveXControl) GetPosition()  (int32,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetPosition(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ScrollBarActiveXControl_SetPosition"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_SetPosition"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8910,7 +8910,7 @@ func (instance *ScrollBarActiveXControl) SetPosition(value int32)  error {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetSmallChange()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_GetSmallChange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ScrollBarActiveXControl_GetSmallChange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8926,7 +8926,7 @@ func (instance *ScrollBarActiveXControl) GetSmallChange()  (int32,  error)  {
 //   void  
 func (instance *ScrollBarActiveXControl) SetSmallChange(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ScrollBarActiveXControl_SetSmallChange"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ScrollBarActiveXControl_SetSmallChange"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8939,7 +8939,7 @@ func (instance *ScrollBarActiveXControl) SetSmallChange(value int32)  error {
 //   int32  
 func (instance *ScrollBarActiveXControl) GetOrientation()  (ControlScrollOrientation,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ScrollBarActiveXControl_GetOrientation"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ScrollBarActiveXControl_GetOrientation"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8958,7 +8958,7 @@ func (instance *ScrollBarActiveXControl) GetOrientation()  (ControlScrollOrienta
 //   void  
 func (instance *ScrollBarActiveXControl) SetOrientation(value ControlScrollOrientation)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ScrollBarActiveXControl_SetOrientation"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ScrollBarActiveXControl_SetOrientation"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9011,7 +9011,7 @@ func NewSpinButtonActiveXControl(src *ActiveXControl) ( *SpinButtonActiveXContro
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_SpinButtonActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_SpinButtonActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		spinbuttonactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(spinbuttonactivexcontrol, DeleteSpinButtonActiveXControl)
@@ -9028,7 +9028,7 @@ func NewSpinButtonActiveXControl(src *ActiveXControl) ( *SpinButtonActiveXContro
 //   bool  
 func (instance *SpinButtonActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SpinButtonActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9042,7 +9042,7 @@ func (instance *SpinButtonActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SpinButtonActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SpinButtonActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9059,7 +9059,7 @@ func (instance *SpinButtonActiveXControl) GetType()  (ControlType,  error)  {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetMin()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_GetMin"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_GetMin"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9075,7 +9075,7 @@ func (instance *SpinButtonActiveXControl) GetMin()  (int32,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetMin(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SpinButtonActiveXControl_SetMin"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_SetMin"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9088,7 +9088,7 @@ func (instance *SpinButtonActiveXControl) SetMin(value int32)  error {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetMax()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_GetMax"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_GetMax"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9104,7 +9104,7 @@ func (instance *SpinButtonActiveXControl) GetMax()  (int32,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetMax(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SpinButtonActiveXControl_SetMax"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_SetMax"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9117,7 +9117,7 @@ func (instance *SpinButtonActiveXControl) SetMax(value int32)  error {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetPosition()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_GetPosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_GetPosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9133,7 +9133,7 @@ func (instance *SpinButtonActiveXControl) GetPosition()  (int32,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetPosition(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SpinButtonActiveXControl_SetPosition"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_SetPosition"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9146,7 +9146,7 @@ func (instance *SpinButtonActiveXControl) SetPosition(value int32)  error {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetSmallChange()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_GetSmallChange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_GetSmallChange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9162,7 +9162,7 @@ func (instance *SpinButtonActiveXControl) GetSmallChange()  (int32,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetSmallChange(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SpinButtonActiveXControl_SetSmallChange"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_SetSmallChange"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9175,7 +9175,7 @@ func (instance *SpinButtonActiveXControl) SetSmallChange(value int32)  error {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetOrientation()  (ControlScrollOrientation,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SpinButtonActiveXControl_GetOrientation"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SpinButtonActiveXControl_GetOrientation"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9194,7 +9194,7 @@ func (instance *SpinButtonActiveXControl) GetOrientation()  (ControlScrollOrient
 //   void  
 func (instance *SpinButtonActiveXControl) SetOrientation(value ControlScrollOrientation)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SpinButtonActiveXControl_SetOrientation"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SpinButtonActiveXControl_SetOrientation"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9207,7 +9207,7 @@ func (instance *SpinButtonActiveXControl) SetOrientation(value ControlScrollOrie
 //   bool  
 func (instance *SpinButtonActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SpinButtonActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9223,7 +9223,7 @@ func (instance *SpinButtonActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9236,7 +9236,7 @@ func (instance *SpinButtonActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *SpinButtonActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SpinButtonActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9252,7 +9252,7 @@ func (instance *SpinButtonActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9265,7 +9265,7 @@ func (instance *SpinButtonActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *SpinButtonActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SpinButtonActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9281,7 +9281,7 @@ func (instance *SpinButtonActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9294,7 +9294,7 @@ func (instance *SpinButtonActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SpinButtonActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SpinButtonActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9313,7 +9313,7 @@ func (instance *SpinButtonActiveXControl) GetIMEMode()  (InputMethodEditorMode, 
 //   void  
 func (instance *SpinButtonActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SpinButtonActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SpinButtonActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9326,7 +9326,7 @@ func (instance *SpinButtonActiveXControl) SetIMEMode(value InputMethodEditorMode
 //   Font  
 func (instance *SpinButtonActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SpinButtonActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SpinButtonActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9342,7 +9342,7 @@ func (instance *SpinButtonActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SpinButtonActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SpinButtonActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9361,7 +9361,7 @@ func (instance *SpinButtonActiveXControl) GetTextAlign()  (TextAlignmentType,  e
 //   void  
 func (instance *SpinButtonActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SpinButtonActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SpinButtonActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9389,7 +9389,7 @@ func (instance *SpinButtonActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *SpinButtonActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SpinButtonActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9405,7 +9405,7 @@ func (instance *SpinButtonActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9418,7 +9418,7 @@ func (instance *SpinButtonActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *SpinButtonActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SpinButtonActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SpinButtonActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9464,7 +9464,7 @@ func (instance *SpinButtonActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SpinButtonActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SpinButtonActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9483,7 +9483,7 @@ func (instance *SpinButtonActiveXControl) GetMousePointer()  (ControlMousePointe
 //   void  
 func (instance *SpinButtonActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SpinButtonActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SpinButtonActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9496,7 +9496,7 @@ func (instance *SpinButtonActiveXControl) SetMousePointer(value ControlMousePoin
 //   string  
 func (instance *SpinButtonActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SpinButtonActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SpinButtonActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -9512,7 +9512,7 @@ func (instance *SpinButtonActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("SpinButtonActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SpinButtonActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9525,7 +9525,7 @@ func (instance *SpinButtonActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *SpinButtonActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SpinButtonActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SpinButtonActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -9541,7 +9541,7 @@ func (instance *SpinButtonActiveXControl) GetListFillRange()  (string,  error)  
 //   void  
 func (instance *SpinButtonActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("SpinButtonActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SpinButtonActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9612,7 +9612,7 @@ func (instance *SpinButtonActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9628,7 +9628,7 @@ func (instance *SpinButtonActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SpinButtonActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9641,7 +9641,7 @@ func (instance *SpinButtonActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *SpinButtonActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9657,7 +9657,7 @@ func (instance *SpinButtonActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SpinButtonActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SpinButtonActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9670,7 +9670,7 @@ func (instance *SpinButtonActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *SpinButtonActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SpinButtonActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9686,7 +9686,7 @@ func (instance *SpinButtonActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9699,7 +9699,7 @@ func (instance *SpinButtonActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *SpinButtonActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SpinButtonActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9715,7 +9715,7 @@ func (instance *SpinButtonActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *SpinButtonActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SpinButtonActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SpinButtonActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9763,7 +9763,7 @@ func NewTextBoxActiveXControl(src *ActiveXControl) ( *TextBoxActiveXControl, err
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_TextBoxActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_TextBoxActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		textboxactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(textboxactivexcontrol, DeleteTextBoxActiveXControl)
@@ -9780,7 +9780,7 @@ func NewTextBoxActiveXControl(src *ActiveXControl) ( *TextBoxActiveXControl, err
 //   bool  
 func (instance *TextBoxActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9794,7 +9794,7 @@ func (instance *TextBoxActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *TextBoxActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9811,7 +9811,7 @@ func (instance *TextBoxActiveXControl) GetType()  (ControlType,  error)  {
 //   int32  
 func (instance *TextBoxActiveXControl) GetBorderStyle()  (ControlBorderType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_GetBorderStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetBorderStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9830,7 +9830,7 @@ func (instance *TextBoxActiveXControl) GetBorderStyle()  (ControlBorderType,  er
 //   void  
 func (instance *TextBoxActiveXControl) SetBorderStyle(value ControlBorderType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_SetBorderStyle"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9843,7 +9843,7 @@ func (instance *TextBoxActiveXControl) SetBorderStyle(value ControlBorderType)  
 //   int32  
 func (instance *TextBoxActiveXControl) GetBorderOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextBoxActiveXControl_GetBorderOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_GetBorderOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9859,7 +9859,7 @@ func (instance *TextBoxActiveXControl) GetBorderOleColor()  (int32,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetBorderOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TextBoxActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextBoxActiveXControl_SetBorderOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9872,7 +9872,7 @@ func (instance *TextBoxActiveXControl) SetBorderOleColor(value int32)  error {
 //   int32  
 func (instance *TextBoxActiveXControl) GetSpecialEffect()  (ControlSpecialEffectType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_GetSpecialEffect"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetSpecialEffect"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9891,7 +9891,7 @@ func (instance *TextBoxActiveXControl) GetSpecialEffect()  (ControlSpecialEffect
 //   void  
 func (instance *TextBoxActiveXControl) SetSpecialEffect(value ControlSpecialEffectType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9904,7 +9904,7 @@ func (instance *TextBoxActiveXControl) SetSpecialEffect(value ControlSpecialEffe
 //   int32  
 func (instance *TextBoxActiveXControl) GetMaxLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextBoxActiveXControl_GetMaxLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_GetMaxLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9920,7 +9920,7 @@ func (instance *TextBoxActiveXControl) GetMaxLength()  (int32,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetMaxLength(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TextBoxActiveXControl_SetMaxLength"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextBoxActiveXControl_SetMaxLength"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9933,7 +9933,7 @@ func (instance *TextBoxActiveXControl) SetMaxLength(value int32)  error {
 //   int32  
 func (instance *TextBoxActiveXControl) GetScrollBars()  (ControlScrollBarType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_GetScrollBars"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetScrollBars"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9952,7 +9952,7 @@ func (instance *TextBoxActiveXControl) GetScrollBars()  (ControlScrollBarType,  
 //   void  
 func (instance *TextBoxActiveXControl) SetScrollBars(value ControlScrollBarType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_SetScrollBars"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_SetScrollBars"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9994,7 +9994,7 @@ func (instance *TextBoxActiveXControl) SetPasswordChar(value byte)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) IsEditable()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsEditable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsEditable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10010,7 +10010,7 @@ func (instance *TextBoxActiveXControl) IsEditable()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsEditable(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsEditable"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsEditable"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10023,7 +10023,7 @@ func (instance *TextBoxActiveXControl) SetIsEditable(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) GetIntegralHeight()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_GetIntegralHeight"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_GetIntegralHeight"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10039,7 +10039,7 @@ func (instance *TextBoxActiveXControl) GetIntegralHeight()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIntegralHeight(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIntegralHeight"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIntegralHeight"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10052,7 +10052,7 @@ func (instance *TextBoxActiveXControl) SetIntegralHeight(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) IsDragBehaviorEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsDragBehaviorEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsDragBehaviorEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10068,7 +10068,7 @@ func (instance *TextBoxActiveXControl) IsDragBehaviorEnabled()  (bool,  error)  
 //   void  
 func (instance *TextBoxActiveXControl) SetIsDragBehaviorEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsDragBehaviorEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsDragBehaviorEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10083,7 +10083,7 @@ func (instance *TextBoxActiveXControl) SetIsDragBehaviorEnabled(value bool)  err
 //   bool  
 func (instance *TextBoxActiveXControl) GetEnterKeyBehavior()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_GetEnterKeyBehavior"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_GetEnterKeyBehavior"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10101,7 +10101,7 @@ func (instance *TextBoxActiveXControl) GetEnterKeyBehavior()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetEnterKeyBehavior(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetEnterKeyBehavior"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetEnterKeyBehavior"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10116,7 +10116,7 @@ func (instance *TextBoxActiveXControl) SetEnterKeyBehavior(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) GetEnterFieldBehavior()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_GetEnterFieldBehavior"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_GetEnterFieldBehavior"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10134,7 +10134,7 @@ func (instance *TextBoxActiveXControl) GetEnterFieldBehavior()  (bool,  error)  
 //   void  
 func (instance *TextBoxActiveXControl) SetEnterFieldBehavior(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetEnterFieldBehavior"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetEnterFieldBehavior"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10147,7 +10147,7 @@ func (instance *TextBoxActiveXControl) SetEnterFieldBehavior(value bool)  error 
 //   bool  
 func (instance *TextBoxActiveXControl) GetTabKeyBehavior()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_GetTabKeyBehavior"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_GetTabKeyBehavior"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10163,7 +10163,7 @@ func (instance *TextBoxActiveXControl) GetTabKeyBehavior()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetTabKeyBehavior(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetTabKeyBehavior"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetTabKeyBehavior"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10176,7 +10176,7 @@ func (instance *TextBoxActiveXControl) SetTabKeyBehavior(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) GetHideSelection()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_GetHideSelection"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_GetHideSelection"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10192,7 +10192,7 @@ func (instance *TextBoxActiveXControl) GetHideSelection()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetHideSelection(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetHideSelection"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetHideSelection"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10205,7 +10205,7 @@ func (instance *TextBoxActiveXControl) SetHideSelection(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) IsAutoTab()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsAutoTab"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsAutoTab"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10221,7 +10221,7 @@ func (instance *TextBoxActiveXControl) IsAutoTab()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsAutoTab(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsAutoTab"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsAutoTab"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10234,7 +10234,7 @@ func (instance *TextBoxActiveXControl) SetIsAutoTab(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) IsMultiLine()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsMultiLine"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsMultiLine"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10250,7 +10250,7 @@ func (instance *TextBoxActiveXControl) IsMultiLine()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsMultiLine(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsMultiLine"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsMultiLine"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10263,7 +10263,7 @@ func (instance *TextBoxActiveXControl) SetIsMultiLine(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) IsWordWrapped()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsWordWrapped"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsWordWrapped"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10279,7 +10279,7 @@ func (instance *TextBoxActiveXControl) IsWordWrapped()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsWordWrapped(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsWordWrapped"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10292,7 +10292,7 @@ func (instance *TextBoxActiveXControl) SetIsWordWrapped(value bool)  error {
 //   string  
 func (instance *TextBoxActiveXControl) GetText()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextBoxActiveXControl_GetText"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_GetText"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -10308,7 +10308,7 @@ func (instance *TextBoxActiveXControl) GetText()  (string,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetText(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("TextBoxActiveXControl_SetText"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextBoxActiveXControl_SetText"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10321,7 +10321,7 @@ func (instance *TextBoxActiveXControl) SetText(value string)  error {
 //   int32  
 func (instance *TextBoxActiveXControl) GetDropButtonStyle()  (DropButtonStyle,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_GetDropButtonStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetDropButtonStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10340,7 +10340,7 @@ func (instance *TextBoxActiveXControl) GetDropButtonStyle()  (DropButtonStyle,  
 //   void  
 func (instance *TextBoxActiveXControl) SetDropButtonStyle(value DropButtonStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_SetDropButtonStyle"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_SetDropButtonStyle"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10353,7 +10353,7 @@ func (instance *TextBoxActiveXControl) SetDropButtonStyle(value DropButtonStyle)
 //   int32  
 func (instance *TextBoxActiveXControl) GetShowDropButtonTypeWhen()  (ShowDropButtonType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_GetShowDropButtonTypeWhen"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetShowDropButtonTypeWhen"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10372,7 +10372,7 @@ func (instance *TextBoxActiveXControl) GetShowDropButtonTypeWhen()  (ShowDropBut
 //   void  
 func (instance *TextBoxActiveXControl) SetShowDropButtonTypeWhen(value ShowDropButtonType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_SetShowDropButtonTypeWhen"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_SetShowDropButtonTypeWhen"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10387,7 +10387,7 @@ func (instance *TextBoxActiveXControl) SetShowDropButtonTypeWhen(value ShowDropB
 //   bool  
 func (instance *TextBoxActiveXControl) IsAutoWordSelected()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsAutoWordSelected"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsAutoWordSelected"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10405,7 +10405,7 @@ func (instance *TextBoxActiveXControl) IsAutoWordSelected()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsAutoWordSelected(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsAutoWordSelected"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsAutoWordSelected"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10418,7 +10418,7 @@ func (instance *TextBoxActiveXControl) SetIsAutoWordSelected(value bool)  error 
 //   bool  
 func (instance *TextBoxActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10434,7 +10434,7 @@ func (instance *TextBoxActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10447,7 +10447,7 @@ func (instance *TextBoxActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10463,7 +10463,7 @@ func (instance *TextBoxActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10476,7 +10476,7 @@ func (instance *TextBoxActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10492,7 +10492,7 @@ func (instance *TextBoxActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10505,7 +10505,7 @@ func (instance *TextBoxActiveXControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *TextBoxActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10524,7 +10524,7 @@ func (instance *TextBoxActiveXControl) GetIMEMode()  (InputMethodEditorMode,  er
 //   void  
 func (instance *TextBoxActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10537,7 +10537,7 @@ func (instance *TextBoxActiveXControl) SetIMEMode(value InputMethodEditorMode)  
 //   Font  
 func (instance *TextBoxActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextBoxActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -10553,7 +10553,7 @@ func (instance *TextBoxActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *TextBoxActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10572,7 +10572,7 @@ func (instance *TextBoxActiveXControl) GetTextAlign()  (TextAlignmentType,  erro
 //   void  
 func (instance *TextBoxActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10600,7 +10600,7 @@ func (instance *TextBoxActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *TextBoxActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10616,7 +10616,7 @@ func (instance *TextBoxActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10629,7 +10629,7 @@ func (instance *TextBoxActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *TextBoxActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextBoxActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -10675,7 +10675,7 @@ func (instance *TextBoxActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *TextBoxActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10694,7 +10694,7 @@ func (instance *TextBoxActiveXControl) GetMousePointer()  (ControlMousePointerTy
 //   void  
 func (instance *TextBoxActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10707,7 +10707,7 @@ func (instance *TextBoxActiveXControl) SetMousePointer(value ControlMousePointer
 //   string  
 func (instance *TextBoxActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextBoxActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -10723,7 +10723,7 @@ func (instance *TextBoxActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("TextBoxActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextBoxActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10736,7 +10736,7 @@ func (instance *TextBoxActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *TextBoxActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextBoxActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -10752,7 +10752,7 @@ func (instance *TextBoxActiveXControl) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("TextBoxActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextBoxActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10823,7 +10823,7 @@ func (instance *TextBoxActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *TextBoxActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextBoxActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10839,7 +10839,7 @@ func (instance *TextBoxActiveXControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TextBoxActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextBoxActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10852,7 +10852,7 @@ func (instance *TextBoxActiveXControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *TextBoxActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextBoxActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10868,7 +10868,7 @@ func (instance *TextBoxActiveXControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TextBoxActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextBoxActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10881,7 +10881,7 @@ func (instance *TextBoxActiveXControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10897,7 +10897,7 @@ func (instance *TextBoxActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10910,7 +10910,7 @@ func (instance *TextBoxActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *TextBoxActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10926,7 +10926,7 @@ func (instance *TextBoxActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *TextBoxActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10974,7 +10974,7 @@ func NewToggleButtonActiveXControl(src *ActiveXControl) ( *ToggleButtonActiveXCo
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_ToggleButtonActiveXControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_ToggleButtonActiveXControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		togglebuttonactivexcontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(togglebuttonactivexcontrol, DeleteToggleButtonActiveXControl)
@@ -10991,7 +10991,7 @@ func NewToggleButtonActiveXControl(src *ActiveXControl) ( *ToggleButtonActiveXCo
 //   bool  
 func (instance *ToggleButtonActiveXControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ToggleButtonActiveXControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11005,7 +11005,7 @@ func (instance *ToggleButtonActiveXControl) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *ToggleButtonActiveXControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ToggleButtonActiveXControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11022,7 +11022,7 @@ func (instance *ToggleButtonActiveXControl) GetType()  (ControlType,  error)  {
 //   string  
 func (instance *ToggleButtonActiveXControl) GetCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ToggleButtonActiveXControl_GetCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ToggleButtonActiveXControl_GetCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -11038,7 +11038,7 @@ func (instance *ToggleButtonActiveXControl) GetCaption()  (string,  error)  {
 //   void  
 func (instance *ToggleButtonActiveXControl) SetCaption(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ToggleButtonActiveXControl_SetCaption"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ToggleButtonActiveXControl_SetCaption"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11051,7 +11051,7 @@ func (instance *ToggleButtonActiveXControl) SetCaption(value string)  error {
 //   int32  
 func (instance *ToggleButtonActiveXControl) GetPicturePosition()  (ControlPicturePositionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_GetPicturePosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ToggleButtonActiveXControl_GetPicturePosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11070,7 +11070,7 @@ func (instance *ToggleButtonActiveXControl) GetPicturePosition()  (ControlPictur
 //   void  
 func (instance *ToggleButtonActiveXControl) SetPicturePosition(value ControlPicturePositionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ToggleButtonActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_SetPicturePosition"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11083,7 +11083,7 @@ func (instance *ToggleButtonActiveXControl) SetPicturePosition(value ControlPict
 //   int32  
 func (instance *ToggleButtonActiveXControl) GetSpecialEffect()  (ControlSpecialEffectType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_GetSpecialEffect"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ToggleButtonActiveXControl_GetSpecialEffect"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11102,7 +11102,7 @@ func (instance *ToggleButtonActiveXControl) GetSpecialEffect()  (ControlSpecialE
 //   void  
 func (instance *ToggleButtonActiveXControl) SetSpecialEffect(value ControlSpecialEffectType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ToggleButtonActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_SetSpecialEffect"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11174,7 +11174,7 @@ func (instance *ToggleButtonActiveXControl) SetAccelerator(value byte)  error {
 //   int32  
 func (instance *ToggleButtonActiveXControl) GetValue()  (CheckValueType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ToggleButtonActiveXControl_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11193,7 +11193,7 @@ func (instance *ToggleButtonActiveXControl) GetValue()  (CheckValueType,  error)
 //   void  
 func (instance *ToggleButtonActiveXControl) SetValue(value CheckValueType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ToggleButtonActiveXControl_SetValue"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_SetValue"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11206,7 +11206,7 @@ func (instance *ToggleButtonActiveXControl) SetValue(value CheckValueType)  erro
 //   bool  
 func (instance *ToggleButtonActiveXControl) IsTripleState()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_IsTripleState"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ToggleButtonActiveXControl_IsTripleState"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11222,7 +11222,7 @@ func (instance *ToggleButtonActiveXControl) IsTripleState()  (bool,  error)  {
 //   void  
 func (instance *ToggleButtonActiveXControl) SetIsTripleState(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ToggleButtonActiveXControl_SetIsTripleState"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_SetIsTripleState"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11235,7 +11235,7 @@ func (instance *ToggleButtonActiveXControl) SetIsTripleState(value bool)  error 
 //   bool  
 func (instance *ToggleButtonActiveXControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ToggleButtonActiveXControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11251,7 +11251,7 @@ func (instance *ToggleButtonActiveXControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *ToggleButtonActiveXControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ToggleButtonActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11264,7 +11264,7 @@ func (instance *ToggleButtonActiveXControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *ToggleButtonActiveXControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ToggleButtonActiveXControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11280,7 +11280,7 @@ func (instance *ToggleButtonActiveXControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *ToggleButtonActiveXControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ToggleButtonActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11293,7 +11293,7 @@ func (instance *ToggleButtonActiveXControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *ToggleButtonActiveXControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ToggleButtonActiveXControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11309,7 +11309,7 @@ func (instance *ToggleButtonActiveXControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *ToggleButtonActiveXControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ToggleButtonActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11322,7 +11322,7 @@ func (instance *ToggleButtonActiveXControl) SetIsTransparent(value bool)  error 
 //   int32  
 func (instance *ToggleButtonActiveXControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ToggleButtonActiveXControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11341,7 +11341,7 @@ func (instance *ToggleButtonActiveXControl) GetIMEMode()  (InputMethodEditorMode
 //   void  
 func (instance *ToggleButtonActiveXControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ToggleButtonActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11354,7 +11354,7 @@ func (instance *ToggleButtonActiveXControl) SetIMEMode(value InputMethodEditorMo
 //   Font  
 func (instance *ToggleButtonActiveXControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ToggleButtonActiveXControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ToggleButtonActiveXControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -11370,7 +11370,7 @@ func (instance *ToggleButtonActiveXControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *ToggleButtonActiveXControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ToggleButtonActiveXControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11389,7 +11389,7 @@ func (instance *ToggleButtonActiveXControl) GetTextAlign()  (TextAlignmentType, 
 //   void  
 func (instance *ToggleButtonActiveXControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ToggleButtonActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11417,7 +11417,7 @@ func (instance *ToggleButtonActiveXControl) GetData()  ([]byte,  error)  {
 //   bool  
 func (instance *ToggleButtonActiveXControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ToggleButtonActiveXControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11433,7 +11433,7 @@ func (instance *ToggleButtonActiveXControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *ToggleButtonActiveXControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ToggleButtonActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11446,7 +11446,7 @@ func (instance *ToggleButtonActiveXControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *ToggleButtonActiveXControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ToggleButtonActiveXControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ToggleButtonActiveXControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -11492,7 +11492,7 @@ func (instance *ToggleButtonActiveXControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *ToggleButtonActiveXControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ToggleButtonActiveXControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11511,7 +11511,7 @@ func (instance *ToggleButtonActiveXControl) GetMousePointer()  (ControlMousePoin
 //   void  
 func (instance *ToggleButtonActiveXControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ToggleButtonActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ToggleButtonActiveXControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11524,7 +11524,7 @@ func (instance *ToggleButtonActiveXControl) SetMousePointer(value ControlMousePo
 //   string  
 func (instance *ToggleButtonActiveXControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ToggleButtonActiveXControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ToggleButtonActiveXControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -11540,7 +11540,7 @@ func (instance *ToggleButtonActiveXControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *ToggleButtonActiveXControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ToggleButtonActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ToggleButtonActiveXControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11553,7 +11553,7 @@ func (instance *ToggleButtonActiveXControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *ToggleButtonActiveXControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ToggleButtonActiveXControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ToggleButtonActiveXControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -11569,7 +11569,7 @@ func (instance *ToggleButtonActiveXControl) GetListFillRange()  (string,  error)
 //   void  
 func (instance *ToggleButtonActiveXControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ToggleButtonActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ToggleButtonActiveXControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11640,7 +11640,7 @@ func (instance *ToggleButtonActiveXControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *ToggleButtonActiveXControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ToggleButtonActiveXControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ToggleButtonActiveXControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11656,7 +11656,7 @@ func (instance *ToggleButtonActiveXControl) GetForeOleColor()  (int32,  error)  
 //   void  
 func (instance *ToggleButtonActiveXControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ToggleButtonActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ToggleButtonActiveXControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11669,7 +11669,7 @@ func (instance *ToggleButtonActiveXControl) SetForeOleColor(value int32)  error 
 //   int32  
 func (instance *ToggleButtonActiveXControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ToggleButtonActiveXControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ToggleButtonActiveXControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11685,7 +11685,7 @@ func (instance *ToggleButtonActiveXControl) GetBackOleColor()  (int32,  error)  
 //   void  
 func (instance *ToggleButtonActiveXControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ToggleButtonActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ToggleButtonActiveXControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11698,7 +11698,7 @@ func (instance *ToggleButtonActiveXControl) SetBackOleColor(value int32)  error 
 //   bool  
 func (instance *ToggleButtonActiveXControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ToggleButtonActiveXControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11714,7 +11714,7 @@ func (instance *ToggleButtonActiveXControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *ToggleButtonActiveXControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ToggleButtonActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11727,7 +11727,7 @@ func (instance *ToggleButtonActiveXControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *ToggleButtonActiveXControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ToggleButtonActiveXControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11743,7 +11743,7 @@ func (instance *ToggleButtonActiveXControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *ToggleButtonActiveXControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ToggleButtonActiveXControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ToggleButtonActiveXControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11791,7 +11791,7 @@ func NewUnknownControl(src *ActiveXControl) ( *UnknownControl, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_UnknownControl"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_UnknownControl"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		unknowncontrol.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(unknowncontrol, DeleteUnknownControl)
@@ -11808,7 +11808,7 @@ func NewUnknownControl(src *ActiveXControl) ( *UnknownControl, error) {
 //   bool  
 func (instance *UnknownControl) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("UnknownControl_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11824,7 +11824,7 @@ func (instance *UnknownControl) IsNull()  (bool,  error)  {
 //   []byte  
 func (instance *UnknownControl) GetRelationshipData(relid string)  ([]byte,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZJV(C.CString("UnknownControl_GetRelationshipData"), instance.ptr, C.CString(relid))
+	CGoReturnPtr := C.CellsGoFunctoinZZJW(C.CString("UnknownControl_GetRelationshipData"), instance.ptr, C.CString(relid))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -11854,7 +11854,7 @@ func (instance *UnknownControl) GetData()  ([]byte,  error)  {
 //   int32  
 func (instance *UnknownControl) GetType()  (ControlType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknownControl_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknownControl_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11871,7 +11871,7 @@ func (instance *UnknownControl) GetType()  (ControlType,  error)  {
 //   bool  
 func (instance *UnknownControl) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("UnknownControl_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11887,7 +11887,7 @@ func (instance *UnknownControl) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *UnknownControl) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknownControl_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11900,7 +11900,7 @@ func (instance *UnknownControl) SetIsEnabled(value bool)  error {
 //   bool  
 func (instance *UnknownControl) IsLocked()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_IsLocked"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("UnknownControl_IsLocked"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11916,7 +11916,7 @@ func (instance *UnknownControl) IsLocked()  (bool,  error)  {
 //   void  
 func (instance *UnknownControl) SetIsLocked(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknownControl_SetIsLocked"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_SetIsLocked"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11929,7 +11929,7 @@ func (instance *UnknownControl) SetIsLocked(value bool)  error {
 //   bool  
 func (instance *UnknownControl) IsTransparent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_IsTransparent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("UnknownControl_IsTransparent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11945,7 +11945,7 @@ func (instance *UnknownControl) IsTransparent()  (bool,  error)  {
 //   void  
 func (instance *UnknownControl) SetIsTransparent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknownControl_SetIsTransparent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_SetIsTransparent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11958,7 +11958,7 @@ func (instance *UnknownControl) SetIsTransparent(value bool)  error {
 //   int32  
 func (instance *UnknownControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknownControl_GetIMEMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknownControl_GetIMEMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -11977,7 +11977,7 @@ func (instance *UnknownControl) GetIMEMode()  (InputMethodEditorMode,  error)  {
 //   void  
 func (instance *UnknownControl) SetIMEMode(value InputMethodEditorMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("UnknownControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknownControl_SetIMEMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11990,7 +11990,7 @@ func (instance *UnknownControl) SetIMEMode(value InputMethodEditorMode)  error {
 //   Font  
 func (instance *UnknownControl) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknownControl_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("UnknownControl_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -12006,7 +12006,7 @@ func (instance *UnknownControl) GetFont()  (*Font,  error)  {
 //   int32  
 func (instance *UnknownControl) GetTextAlign()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknownControl_GetTextAlign"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknownControl_GetTextAlign"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -12025,7 +12025,7 @@ func (instance *UnknownControl) GetTextAlign()  (TextAlignmentType,  error)  {
 //   void  
 func (instance *UnknownControl) SetTextAlign(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("UnknownControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknownControl_SetTextAlign"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -12038,7 +12038,7 @@ func (instance *UnknownControl) SetTextAlign(value TextAlignmentType)  error {
 //   bool  
 func (instance *UnknownControl) IsAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_IsAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("UnknownControl_IsAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -12054,7 +12054,7 @@ func (instance *UnknownControl) IsAutoSize()  (bool,  error)  {
 //   void  
 func (instance *UnknownControl) SetIsAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknownControl_SetIsAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_SetIsAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -12067,7 +12067,7 @@ func (instance *UnknownControl) SetIsAutoSize(value bool)  error {
 //   Workbook  
 func (instance *UnknownControl) GetWorkbook()  (*Workbook,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknownControl_GetWorkbook"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("UnknownControl_GetWorkbook"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -12113,7 +12113,7 @@ func (instance *UnknownControl) SetMouseIcon(value []byte)  error {
 //   int32  
 func (instance *UnknownControl) GetMousePointer()  (ControlMousePointerType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknownControl_GetMousePointer"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknownControl_GetMousePointer"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -12132,7 +12132,7 @@ func (instance *UnknownControl) GetMousePointer()  (ControlMousePointerType,  er
 //   void  
 func (instance *UnknownControl) SetMousePointer(value ControlMousePointerType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("UnknownControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknownControl_SetMousePointer"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -12145,7 +12145,7 @@ func (instance *UnknownControl) SetMousePointer(value ControlMousePointerType)  
 //   string  
 func (instance *UnknownControl) GetLinkedCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("UnknownControl_GetLinkedCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("UnknownControl_GetLinkedCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -12161,7 +12161,7 @@ func (instance *UnknownControl) GetLinkedCell()  (string,  error)  {
 //   void  
 func (instance *UnknownControl) SetLinkedCell(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("UnknownControl_SetLinkedCell"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("UnknownControl_SetLinkedCell"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -12174,7 +12174,7 @@ func (instance *UnknownControl) SetLinkedCell(value string)  error {
 //   string  
 func (instance *UnknownControl) GetListFillRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("UnknownControl_GetListFillRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("UnknownControl_GetListFillRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -12190,7 +12190,7 @@ func (instance *UnknownControl) GetListFillRange()  (string,  error)  {
 //   void  
 func (instance *UnknownControl) SetListFillRange(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("UnknownControl_SetListFillRange"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("UnknownControl_SetListFillRange"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -12261,7 +12261,7 @@ func (instance *UnknownControl) SetHeight(value float64)  error {
 //   int32  
 func (instance *UnknownControl) GetForeOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("UnknownControl_GetForeOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknownControl_GetForeOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -12277,7 +12277,7 @@ func (instance *UnknownControl) GetForeOleColor()  (int32,  error)  {
 //   void  
 func (instance *UnknownControl) SetForeOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("UnknownControl_SetForeOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("UnknownControl_SetForeOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -12290,7 +12290,7 @@ func (instance *UnknownControl) SetForeOleColor(value int32)  error {
 //   int32  
 func (instance *UnknownControl) GetBackOleColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("UnknownControl_GetBackOleColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknownControl_GetBackOleColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -12306,7 +12306,7 @@ func (instance *UnknownControl) GetBackOleColor()  (int32,  error)  {
 //   void  
 func (instance *UnknownControl) SetBackOleColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("UnknownControl_SetBackOleColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("UnknownControl_SetBackOleColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -12319,7 +12319,7 @@ func (instance *UnknownControl) SetBackOleColor(value int32)  error {
 //   bool  
 func (instance *UnknownControl) IsVisible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_IsVisible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("UnknownControl_IsVisible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -12335,7 +12335,7 @@ func (instance *UnknownControl) IsVisible()  (bool,  error)  {
 //   void  
 func (instance *UnknownControl) SetIsVisible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknownControl_SetIsVisible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_SetIsVisible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -12348,7 +12348,7 @@ func (instance *UnknownControl) SetIsVisible(value bool)  error {
 //   bool  
 func (instance *UnknownControl) GetShadow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("UnknownControl_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -12364,7 +12364,7 @@ func (instance *UnknownControl) GetShadow()  (bool,  error)  {
 //   void  
 func (instance *UnknownControl) SetShadow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknownControl_SetShadow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknownControl_SetShadow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err

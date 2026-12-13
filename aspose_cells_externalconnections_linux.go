@@ -458,7 +458,7 @@ type ConnectionParameter struct {
 //   bool  
 func (instance *ConnectionParameter) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ConnectionParameter_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ConnectionParameter_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -472,7 +472,7 @@ func (instance *ConnectionParameter) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *ConnectionParameter) GetSqlType()  (SqlDataType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ConnectionParameter_GetSqlType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ConnectionParameter_GetSqlType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -491,7 +491,7 @@ func (instance *ConnectionParameter) GetSqlType()  (SqlDataType,  error)  {
 //   void  
 func (instance *ConnectionParameter) SetSqlType(value SqlDataType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ConnectionParameter_SetSqlType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ConnectionParameter_SetSqlType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -507,7 +507,7 @@ func (instance *ConnectionParameter) SetSqlType(value SqlDataType)  error {
 //   bool  
 func (instance *ConnectionParameter) GetRefreshOnChange()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ConnectionParameter_GetRefreshOnChange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ConnectionParameter_GetRefreshOnChange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -526,7 +526,7 @@ func (instance *ConnectionParameter) GetRefreshOnChange()  (bool,  error)  {
 //   void  
 func (instance *ConnectionParameter) SetRefreshOnChange(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ConnectionParameter_SetRefreshOnChange"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ConnectionParameter_SetRefreshOnChange"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -541,7 +541,7 @@ func (instance *ConnectionParameter) SetRefreshOnChange(value bool)  error {
 //   string  
 func (instance *ConnectionParameter) GetPrompt()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ConnectionParameter_GetPrompt"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ConnectionParameter_GetPrompt"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -559,7 +559,7 @@ func (instance *ConnectionParameter) GetPrompt()  (string,  error)  {
 //   void  
 func (instance *ConnectionParameter) SetPrompt(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ConnectionParameter_SetPrompt"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ConnectionParameter_SetPrompt"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -575,7 +575,7 @@ func (instance *ConnectionParameter) SetPrompt(value string)  error {
 //   int32  
 func (instance *ConnectionParameter) GetType()  (ConnectionParameterType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ConnectionParameter_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ConnectionParameter_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -597,7 +597,7 @@ func (instance *ConnectionParameter) GetType()  (ConnectionParameterType,  error
 //   void  
 func (instance *ConnectionParameter) SetType(value ConnectionParameterType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ConnectionParameter_SetType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ConnectionParameter_SetType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -610,7 +610,7 @@ func (instance *ConnectionParameter) SetType(value ConnectionParameterType)  err
 //   string  
 func (instance *ConnectionParameter) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ConnectionParameter_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ConnectionParameter_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -626,7 +626,7 @@ func (instance *ConnectionParameter) GetName()  (string,  error)  {
 //   void  
 func (instance *ConnectionParameter) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ConnectionParameter_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ConnectionParameter_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -639,7 +639,7 @@ func (instance *ConnectionParameter) SetName(value string)  error {
 //   string  
 func (instance *ConnectionParameter) GetCellReference()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ConnectionParameter_GetCellReference"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ConnectionParameter_GetCellReference"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -655,7 +655,7 @@ func (instance *ConnectionParameter) GetCellReference()  (string,  error)  {
 //   void  
 func (instance *ConnectionParameter) SetCellReference(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ConnectionParameter_SetCellReference"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ConnectionParameter_SetCellReference"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -669,7 +669,7 @@ func (instance *ConnectionParameter) SetCellReference(value string)  error {
 //   Object  
 func (instance *ConnectionParameter) GetValue()  (*Object,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ConnectionParameter_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ConnectionParameter_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -693,7 +693,7 @@ func (instance *ConnectionParameter) SetValue(value *Object)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ConnectionParameter_SetValue"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("ConnectionParameter_SetValue"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -726,7 +726,7 @@ type ConnectionParameterCollection struct {
 //   bool  
 func (instance *ConnectionParameterCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ConnectionParameterCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ConnectionParameterCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -776,7 +776,7 @@ func (instance *ConnectionParameterCollection) Get_String(connparamname string) 
 //   int32  
 func (instance *ConnectionParameterCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ConnectionParameterCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ConnectionParameterCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -814,7 +814,7 @@ func NewDataModelConnection(src *ExternalConnection) ( *DataModelConnection, err
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_DataModelConnection"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_DataModelConnection"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		datamodelconnection.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(datamodelconnection, DeleteDataModelConnection)
@@ -831,7 +831,7 @@ func NewDataModelConnection(src *ExternalConnection) ( *DataModelConnection, err
 //   bool  
 func (instance *DataModelConnection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelConnection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -845,7 +845,7 @@ func (instance *DataModelConnection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *DataModelConnection) GetClassType()  (ExternalConnectionClassType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DataModelConnection_GetClassType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataModelConnection_GetClassType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -863,7 +863,7 @@ func (instance *DataModelConnection) GetClassType()  (ExternalConnectionClassTyp
 //   string  
 func (instance *DataModelConnection) GetCommand()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_GetCommand"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_GetCommand"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -880,7 +880,7 @@ func (instance *DataModelConnection) GetCommand()  (string,  error)  {
 //   void  
 func (instance *DataModelConnection) SetCommand(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DataModelConnection_SetCommand"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_SetCommand"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -893,7 +893,7 @@ func (instance *DataModelConnection) SetCommand(value string)  error {
 //   int32  
 func (instance *DataModelConnection) GetCommandType()  (OLEDBCommandType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DataModelConnection_GetCommandType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataModelConnection_GetCommandType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -912,7 +912,7 @@ func (instance *DataModelConnection) GetCommandType()  (OLEDBCommandType,  error
 //   void  
 func (instance *DataModelConnection) SetCommandType(value OLEDBCommandType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_SetCommandType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DataModelConnection_SetCommandType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -925,7 +925,7 @@ func (instance *DataModelConnection) SetCommandType(value OLEDBCommandType)  err
 //   string  
 func (instance *DataModelConnection) GetConnectionString()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_GetConnectionString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_GetConnectionString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -941,7 +941,7 @@ func (instance *DataModelConnection) GetConnectionString()  (string,  error)  {
 //   void  
 func (instance *DataModelConnection) SetConnectionString(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DataModelConnection_SetConnectionString"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_SetConnectionString"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -954,7 +954,7 @@ func (instance *DataModelConnection) SetConnectionString(value string)  error {
 //   int32  
 func (instance *DataModelConnection) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DataModelConnection_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -968,7 +968,7 @@ func (instance *DataModelConnection) GetId()  (int32,  error)  {
 //   int32  
 func (instance *DataModelConnection) GetSourceType()  (ConnectionDataSourceType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DataModelConnection_GetSourceType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataModelConnection_GetSourceType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -987,7 +987,7 @@ func (instance *DataModelConnection) GetSourceType()  (ConnectionDataSourceType,
 //   void  
 func (instance *DataModelConnection) SetSourceType(value ConnectionDataSourceType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_SetSourceType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DataModelConnection_SetSourceType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1001,7 +1001,7 @@ func (instance *DataModelConnection) SetSourceType(value ConnectionDataSourceTyp
 //   string  
 func (instance *DataModelConnection) GetSSOId()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_GetSSOId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_GetSSOId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1018,7 +1018,7 @@ func (instance *DataModelConnection) GetSSOId()  (string,  error)  {
 //   void  
 func (instance *DataModelConnection) SetSSOId(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DataModelConnection_SetSSOId"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_SetSSOId"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1031,7 +1031,7 @@ func (instance *DataModelConnection) SetSSOId(value string)  error {
 //   bool  
 func (instance *DataModelConnection) GetSavePassword()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_GetSavePassword"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelConnection_GetSavePassword"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1047,7 +1047,7 @@ func (instance *DataModelConnection) GetSavePassword()  (bool,  error)  {
 //   void  
 func (instance *DataModelConnection) SetSavePassword(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_SetSavePassword"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_SetSavePassword"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1061,7 +1061,7 @@ func (instance *DataModelConnection) SetSavePassword(value bool)  error {
 //   bool  
 func (instance *DataModelConnection) GetSaveData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_GetSaveData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelConnection_GetSaveData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1078,7 +1078,7 @@ func (instance *DataModelConnection) GetSaveData()  (bool,  error)  {
 //   void  
 func (instance *DataModelConnection) SetSaveData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_SetSaveData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_SetSaveData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1091,7 +1091,7 @@ func (instance *DataModelConnection) SetSaveData(value bool)  error {
 //   bool  
 func (instance *DataModelConnection) GetRefreshOnLoad()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_GetRefreshOnLoad"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelConnection_GetRefreshOnLoad"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1107,7 +1107,7 @@ func (instance *DataModelConnection) GetRefreshOnLoad()  (bool,  error)  {
 //   void  
 func (instance *DataModelConnection) SetRefreshOnLoad(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_SetRefreshOnLoad"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_SetRefreshOnLoad"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1121,7 +1121,7 @@ func (instance *DataModelConnection) SetRefreshOnLoad(value bool)  error {
 //   int32  
 func (instance *DataModelConnection) GetReconnectionMethodType()  (ReConnectionMethodType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DataModelConnection_GetReconnectionMethodType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataModelConnection_GetReconnectionMethodType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1141,7 +1141,7 @@ func (instance *DataModelConnection) GetReconnectionMethodType()  (ReConnectionM
 //   void  
 func (instance *DataModelConnection) SetReconnectionMethodType(value ReConnectionMethodType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_SetReconnectionMethodType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DataModelConnection_SetReconnectionMethodType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1157,7 +1157,7 @@ func (instance *DataModelConnection) SetReconnectionMethodType(value ReConnectio
 //   bool  
 func (instance *DataModelConnection) GetOnlyUseConnectionFile()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_GetOnlyUseConnectionFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelConnection_GetOnlyUseConnectionFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1176,7 +1176,7 @@ func (instance *DataModelConnection) GetOnlyUseConnectionFile()  (bool,  error) 
 //   void  
 func (instance *DataModelConnection) SetOnlyUseConnectionFile(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_SetOnlyUseConnectionFile"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_SetOnlyUseConnectionFile"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1192,7 +1192,7 @@ func (instance *DataModelConnection) SetOnlyUseConnectionFile(value bool)  error
 //   string  
 func (instance *DataModelConnection) GetOdcFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_GetOdcFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_GetOdcFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1211,7 +1211,7 @@ func (instance *DataModelConnection) GetOdcFile()  (string,  error)  {
 //   void  
 func (instance *DataModelConnection) SetOdcFile(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DataModelConnection_SetOdcFile"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_SetOdcFile"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1226,7 +1226,7 @@ func (instance *DataModelConnection) SetOdcFile(value string)  error {
 //   string  
 func (instance *DataModelConnection) GetSourceFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_GetSourceFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_GetSourceFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1244,7 +1244,7 @@ func (instance *DataModelConnection) GetSourceFile()  (string,  error)  {
 //   void  
 func (instance *DataModelConnection) SetSourceFile(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DataModelConnection_SetSourceFile"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_SetSourceFile"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1258,7 +1258,7 @@ func (instance *DataModelConnection) SetSourceFile(value string)  error {
 //   bool  
 func (instance *DataModelConnection) IsNew()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_IsNew"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelConnection_IsNew"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1275,7 +1275,7 @@ func (instance *DataModelConnection) IsNew()  (bool,  error)  {
 //   void  
 func (instance *DataModelConnection) SetIsNew(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_SetIsNew"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_SetIsNew"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1288,7 +1288,7 @@ func (instance *DataModelConnection) SetIsNew(value bool)  error {
 //   string  
 func (instance *DataModelConnection) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1304,7 +1304,7 @@ func (instance *DataModelConnection) GetName()  (string,  error)  {
 //   void  
 func (instance *DataModelConnection) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DataModelConnection_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1319,7 +1319,7 @@ func (instance *DataModelConnection) SetName(value string)  error {
 //   bool  
 func (instance *DataModelConnection) GetKeepAlive()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_GetKeepAlive"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelConnection_GetKeepAlive"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1337,7 +1337,7 @@ func (instance *DataModelConnection) GetKeepAlive()  (bool,  error)  {
 //   void  
 func (instance *DataModelConnection) SetKeepAlive(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_SetKeepAlive"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_SetKeepAlive"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1350,7 +1350,7 @@ func (instance *DataModelConnection) SetKeepAlive(value bool)  error {
 //   int32  
 func (instance *DataModelConnection) GetRefreshInternal()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DataModelConnection_GetRefreshInternal"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_GetRefreshInternal"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1366,7 +1366,7 @@ func (instance *DataModelConnection) GetRefreshInternal()  (int32,  error)  {
 //   void  
 func (instance *DataModelConnection) SetRefreshInternal(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("DataModelConnection_SetRefreshInternal"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DataModelConnection_SetRefreshInternal"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1379,7 +1379,7 @@ func (instance *DataModelConnection) SetRefreshInternal(value int32)  error {
 //   string  
 func (instance *DataModelConnection) GetConnectionDescription()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_GetConnectionDescription"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_GetConnectionDescription"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1395,7 +1395,7 @@ func (instance *DataModelConnection) GetConnectionDescription()  (string,  error
 //   void  
 func (instance *DataModelConnection) SetConnectionDescription(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DataModelConnection_SetConnectionDescription"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_SetConnectionDescription"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1409,7 +1409,7 @@ func (instance *DataModelConnection) SetConnectionDescription(value string)  err
 //   bool  
 func (instance *DataModelConnection) IsDeleted()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_IsDeleted"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelConnection_IsDeleted"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1426,7 +1426,7 @@ func (instance *DataModelConnection) IsDeleted()  (bool,  error)  {
 //   void  
 func (instance *DataModelConnection) SetIsDeleted(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_SetIsDeleted"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_SetIsDeleted"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1439,7 +1439,7 @@ func (instance *DataModelConnection) SetIsDeleted(value bool)  error {
 //   int32  
 func (instance *DataModelConnection) GetCredentialsMethodType()  (CredentialsMethodType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DataModelConnection_GetCredentialsMethodType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataModelConnection_GetCredentialsMethodType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1458,7 +1458,7 @@ func (instance *DataModelConnection) GetCredentialsMethodType()  (CredentialsMet
 //   void  
 func (instance *DataModelConnection) SetCredentialsMethodType(value CredentialsMethodType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_SetCredentialsMethodType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DataModelConnection_SetCredentialsMethodType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1473,7 +1473,7 @@ func (instance *DataModelConnection) SetCredentialsMethodType(value CredentialsM
 //   bool  
 func (instance *DataModelConnection) GetBackgroundRefresh()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_GetBackgroundRefresh"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelConnection_GetBackgroundRefresh"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1491,7 +1491,7 @@ func (instance *DataModelConnection) GetBackgroundRefresh()  (bool,  error)  {
 //   void  
 func (instance *DataModelConnection) SetBackgroundRefresh(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelConnection_SetBackgroundRefresh"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelConnection_SetBackgroundRefresh"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1504,7 +1504,7 @@ func (instance *DataModelConnection) SetBackgroundRefresh(value bool)  error {
 //   ConnectionParameterCollection  
 func (instance *DataModelConnection) GetParameters()  (*ConnectionParameterCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataModelConnection_GetParameters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DataModelConnection_GetParameters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1520,7 +1520,7 @@ func (instance *DataModelConnection) GetParameters()  (*ConnectionParameterColle
 //   PowerQueryFormula  
 func (instance *DataModelConnection) GetPowerQueryFormula()  (*PowerQueryFormula,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataModelConnection_GetPowerQueryFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DataModelConnection_GetPowerQueryFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1536,7 +1536,7 @@ func (instance *DataModelConnection) GetPowerQueryFormula()  (*PowerQueryFormula
 //   string  
 func (instance *DataModelConnection) GetConnectionFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_GetConnectionFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_GetConnectionFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1554,7 +1554,7 @@ func (instance *DataModelConnection) GetConnectionFile()  (string,  error)  {
 //   string  
 func (instance *DataModelConnection) GetSecondCommand()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_GetSecondCommand"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelConnection_GetSecondCommand"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1574,7 +1574,7 @@ func (instance *DataModelConnection) GetSecondCommand()  (string,  error)  {
 //   void  
 func (instance *DataModelConnection) SetSecondCommand(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DataModelConnection_SetSecondCommand"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelConnection_SetSecondCommand"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1616,7 +1616,7 @@ func NewDBConnection(src *ExternalConnection) ( *DBConnection, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_DBConnection"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_DBConnection"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		dbconnection.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(dbconnection, DeleteDBConnection)
@@ -1633,7 +1633,7 @@ func NewDBConnection(src *ExternalConnection) ( *DBConnection, error) {
 //   bool  
 func (instance *DBConnection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DBConnection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1647,7 +1647,7 @@ func (instance *DBConnection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *DBConnection) GetClassType()  (ExternalConnectionClassType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DBConnection_GetClassType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DBConnection_GetClassType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1664,7 +1664,7 @@ func (instance *DBConnection) GetClassType()  (ExternalConnectionClassType,  err
 //   string  
 func (instance *DBConnection) GetConnectionString()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_GetConnectionString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_GetConnectionString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1680,7 +1680,7 @@ func (instance *DBConnection) GetConnectionString()  (string,  error)  {
 //   void  
 func (instance *DBConnection) SetConnectionString(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DBConnection_SetConnectionString"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_SetConnectionString"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1693,7 +1693,7 @@ func (instance *DBConnection) SetConnectionString(value string)  error {
 //   PowerQueryFormula  
 func (instance *DBConnection) GetPowerQueryFormula()  (*PowerQueryFormula,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DBConnection_GetPowerQueryFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DBConnection_GetPowerQueryFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1714,7 +1714,7 @@ func (instance *DBConnection) GetPowerQueryFormula()  (*PowerQueryFormula,  erro
 //   int32  
 func (instance *DBConnection) GetCommandType()  (OLEDBCommandType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DBConnection_GetCommandType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DBConnection_GetCommandType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1738,7 +1738,7 @@ func (instance *DBConnection) GetCommandType()  (OLEDBCommandType,  error)  {
 //   void  
 func (instance *DBConnection) SetCommandType(value OLEDBCommandType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_SetCommandType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DBConnection_SetCommandType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1752,7 +1752,7 @@ func (instance *DBConnection) SetCommandType(value OLEDBCommandType)  error {
 //   string  
 func (instance *DBConnection) GetCommand()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_GetCommand"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_GetCommand"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1769,7 +1769,7 @@ func (instance *DBConnection) GetCommand()  (string,  error)  {
 //   void  
 func (instance *DBConnection) SetCommand(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DBConnection_SetCommand"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_SetCommand"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1786,7 +1786,7 @@ func (instance *DBConnection) SetCommand(value string)  error {
 //   string  
 func (instance *DBConnection) GetSecondCommand()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_GetSecondCommand"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_GetSecondCommand"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1806,7 +1806,7 @@ func (instance *DBConnection) GetSecondCommand()  (string,  error)  {
 //   void  
 func (instance *DBConnection) SetSecondCommand(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DBConnection_SetSecondCommand"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_SetSecondCommand"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1819,7 +1819,7 @@ func (instance *DBConnection) SetSecondCommand(value string)  error {
 //   int32  
 func (instance *DBConnection) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DBConnection_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1833,7 +1833,7 @@ func (instance *DBConnection) GetId()  (int32,  error)  {
 //   int32  
 func (instance *DBConnection) GetSourceType()  (ConnectionDataSourceType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DBConnection_GetSourceType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DBConnection_GetSourceType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1852,7 +1852,7 @@ func (instance *DBConnection) GetSourceType()  (ConnectionDataSourceType,  error
 //   void  
 func (instance *DBConnection) SetSourceType(value ConnectionDataSourceType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_SetSourceType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DBConnection_SetSourceType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1866,7 +1866,7 @@ func (instance *DBConnection) SetSourceType(value ConnectionDataSourceType)  err
 //   string  
 func (instance *DBConnection) GetSSOId()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_GetSSOId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_GetSSOId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1883,7 +1883,7 @@ func (instance *DBConnection) GetSSOId()  (string,  error)  {
 //   void  
 func (instance *DBConnection) SetSSOId(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DBConnection_SetSSOId"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_SetSSOId"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1896,7 +1896,7 @@ func (instance *DBConnection) SetSSOId(value string)  error {
 //   bool  
 func (instance *DBConnection) GetSavePassword()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_GetSavePassword"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DBConnection_GetSavePassword"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1912,7 +1912,7 @@ func (instance *DBConnection) GetSavePassword()  (bool,  error)  {
 //   void  
 func (instance *DBConnection) SetSavePassword(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_SetSavePassword"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_SetSavePassword"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1926,7 +1926,7 @@ func (instance *DBConnection) SetSavePassword(value bool)  error {
 //   bool  
 func (instance *DBConnection) GetSaveData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_GetSaveData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DBConnection_GetSaveData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1943,7 +1943,7 @@ func (instance *DBConnection) GetSaveData()  (bool,  error)  {
 //   void  
 func (instance *DBConnection) SetSaveData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_SetSaveData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_SetSaveData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1956,7 +1956,7 @@ func (instance *DBConnection) SetSaveData(value bool)  error {
 //   bool  
 func (instance *DBConnection) GetRefreshOnLoad()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_GetRefreshOnLoad"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DBConnection_GetRefreshOnLoad"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1972,7 +1972,7 @@ func (instance *DBConnection) GetRefreshOnLoad()  (bool,  error)  {
 //   void  
 func (instance *DBConnection) SetRefreshOnLoad(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_SetRefreshOnLoad"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_SetRefreshOnLoad"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1986,7 +1986,7 @@ func (instance *DBConnection) SetRefreshOnLoad(value bool)  error {
 //   int32  
 func (instance *DBConnection) GetReconnectionMethodType()  (ReConnectionMethodType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DBConnection_GetReconnectionMethodType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DBConnection_GetReconnectionMethodType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2006,7 +2006,7 @@ func (instance *DBConnection) GetReconnectionMethodType()  (ReConnectionMethodTy
 //   void  
 func (instance *DBConnection) SetReconnectionMethodType(value ReConnectionMethodType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_SetReconnectionMethodType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DBConnection_SetReconnectionMethodType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2022,7 +2022,7 @@ func (instance *DBConnection) SetReconnectionMethodType(value ReConnectionMethod
 //   bool  
 func (instance *DBConnection) GetOnlyUseConnectionFile()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_GetOnlyUseConnectionFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DBConnection_GetOnlyUseConnectionFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2041,7 +2041,7 @@ func (instance *DBConnection) GetOnlyUseConnectionFile()  (bool,  error)  {
 //   void  
 func (instance *DBConnection) SetOnlyUseConnectionFile(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_SetOnlyUseConnectionFile"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_SetOnlyUseConnectionFile"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2057,7 +2057,7 @@ func (instance *DBConnection) SetOnlyUseConnectionFile(value bool)  error {
 //   string  
 func (instance *DBConnection) GetOdcFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_GetOdcFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_GetOdcFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2076,7 +2076,7 @@ func (instance *DBConnection) GetOdcFile()  (string,  error)  {
 //   void  
 func (instance *DBConnection) SetOdcFile(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DBConnection_SetOdcFile"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_SetOdcFile"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2091,7 +2091,7 @@ func (instance *DBConnection) SetOdcFile(value string)  error {
 //   string  
 func (instance *DBConnection) GetSourceFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_GetSourceFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_GetSourceFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2109,7 +2109,7 @@ func (instance *DBConnection) GetSourceFile()  (string,  error)  {
 //   void  
 func (instance *DBConnection) SetSourceFile(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DBConnection_SetSourceFile"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_SetSourceFile"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2123,7 +2123,7 @@ func (instance *DBConnection) SetSourceFile(value string)  error {
 //   bool  
 func (instance *DBConnection) IsNew()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_IsNew"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DBConnection_IsNew"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2140,7 +2140,7 @@ func (instance *DBConnection) IsNew()  (bool,  error)  {
 //   void  
 func (instance *DBConnection) SetIsNew(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_SetIsNew"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_SetIsNew"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2153,7 +2153,7 @@ func (instance *DBConnection) SetIsNew(value bool)  error {
 //   string  
 func (instance *DBConnection) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2169,7 +2169,7 @@ func (instance *DBConnection) GetName()  (string,  error)  {
 //   void  
 func (instance *DBConnection) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DBConnection_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2184,7 +2184,7 @@ func (instance *DBConnection) SetName(value string)  error {
 //   bool  
 func (instance *DBConnection) GetKeepAlive()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_GetKeepAlive"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DBConnection_GetKeepAlive"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2202,7 +2202,7 @@ func (instance *DBConnection) GetKeepAlive()  (bool,  error)  {
 //   void  
 func (instance *DBConnection) SetKeepAlive(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_SetKeepAlive"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_SetKeepAlive"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2215,7 +2215,7 @@ func (instance *DBConnection) SetKeepAlive(value bool)  error {
 //   int32  
 func (instance *DBConnection) GetRefreshInternal()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DBConnection_GetRefreshInternal"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_GetRefreshInternal"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2231,7 +2231,7 @@ func (instance *DBConnection) GetRefreshInternal()  (int32,  error)  {
 //   void  
 func (instance *DBConnection) SetRefreshInternal(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("DBConnection_SetRefreshInternal"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DBConnection_SetRefreshInternal"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2244,7 +2244,7 @@ func (instance *DBConnection) SetRefreshInternal(value int32)  error {
 //   string  
 func (instance *DBConnection) GetConnectionDescription()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_GetConnectionDescription"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_GetConnectionDescription"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2260,7 +2260,7 @@ func (instance *DBConnection) GetConnectionDescription()  (string,  error)  {
 //   void  
 func (instance *DBConnection) SetConnectionDescription(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DBConnection_SetConnectionDescription"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_SetConnectionDescription"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2274,7 +2274,7 @@ func (instance *DBConnection) SetConnectionDescription(value string)  error {
 //   bool  
 func (instance *DBConnection) IsDeleted()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_IsDeleted"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DBConnection_IsDeleted"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2291,7 +2291,7 @@ func (instance *DBConnection) IsDeleted()  (bool,  error)  {
 //   void  
 func (instance *DBConnection) SetIsDeleted(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_SetIsDeleted"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_SetIsDeleted"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2304,7 +2304,7 @@ func (instance *DBConnection) SetIsDeleted(value bool)  error {
 //   int32  
 func (instance *DBConnection) GetCredentialsMethodType()  (CredentialsMethodType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DBConnection_GetCredentialsMethodType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DBConnection_GetCredentialsMethodType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2323,7 +2323,7 @@ func (instance *DBConnection) GetCredentialsMethodType()  (CredentialsMethodType
 //   void  
 func (instance *DBConnection) SetCredentialsMethodType(value CredentialsMethodType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_SetCredentialsMethodType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DBConnection_SetCredentialsMethodType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2338,7 +2338,7 @@ func (instance *DBConnection) SetCredentialsMethodType(value CredentialsMethodTy
 //   bool  
 func (instance *DBConnection) GetBackgroundRefresh()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_GetBackgroundRefresh"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DBConnection_GetBackgroundRefresh"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2356,7 +2356,7 @@ func (instance *DBConnection) GetBackgroundRefresh()  (bool,  error)  {
 //   void  
 func (instance *DBConnection) SetBackgroundRefresh(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DBConnection_SetBackgroundRefresh"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DBConnection_SetBackgroundRefresh"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2369,7 +2369,7 @@ func (instance *DBConnection) SetBackgroundRefresh(value bool)  error {
 //   ConnectionParameterCollection  
 func (instance *DBConnection) GetParameters()  (*ConnectionParameterCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DBConnection_GetParameters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DBConnection_GetParameters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2385,7 +2385,7 @@ func (instance *DBConnection) GetParameters()  (*ConnectionParameterCollection, 
 //   string  
 func (instance *DBConnection) GetConnectionFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DBConnection_GetConnectionFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DBConnection_GetConnectionFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2424,7 +2424,7 @@ type ExternalConnection struct {
 //   bool  
 func (instance *ExternalConnection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2438,7 +2438,7 @@ func (instance *ExternalConnection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *ExternalConnection) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ExternalConnection_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2452,7 +2452,7 @@ func (instance *ExternalConnection) GetId()  (int32,  error)  {
 //   int32  
 func (instance *ExternalConnection) GetSourceType()  (ConnectionDataSourceType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ExternalConnection_GetSourceType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ExternalConnection_GetSourceType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2471,7 +2471,7 @@ func (instance *ExternalConnection) GetSourceType()  (ConnectionDataSourceType, 
 //   void  
 func (instance *ExternalConnection) SetSourceType(value ConnectionDataSourceType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_SetSourceType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ExternalConnection_SetSourceType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2485,7 +2485,7 @@ func (instance *ExternalConnection) SetSourceType(value ConnectionDataSourceType
 //   string  
 func (instance *ExternalConnection) GetSSOId()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_GetSSOId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_GetSSOId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2502,7 +2502,7 @@ func (instance *ExternalConnection) GetSSOId()  (string,  error)  {
 //   void  
 func (instance *ExternalConnection) SetSSOId(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ExternalConnection_SetSSOId"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_SetSSOId"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2515,7 +2515,7 @@ func (instance *ExternalConnection) SetSSOId(value string)  error {
 //   bool  
 func (instance *ExternalConnection) GetSavePassword()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_GetSavePassword"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnection_GetSavePassword"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2531,7 +2531,7 @@ func (instance *ExternalConnection) GetSavePassword()  (bool,  error)  {
 //   void  
 func (instance *ExternalConnection) SetSavePassword(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_SetSavePassword"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_SetSavePassword"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2545,7 +2545,7 @@ func (instance *ExternalConnection) SetSavePassword(value bool)  error {
 //   bool  
 func (instance *ExternalConnection) GetSaveData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_GetSaveData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnection_GetSaveData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2562,7 +2562,7 @@ func (instance *ExternalConnection) GetSaveData()  (bool,  error)  {
 //   void  
 func (instance *ExternalConnection) SetSaveData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_SetSaveData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_SetSaveData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2575,7 +2575,7 @@ func (instance *ExternalConnection) SetSaveData(value bool)  error {
 //   bool  
 func (instance *ExternalConnection) GetRefreshOnLoad()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_GetRefreshOnLoad"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnection_GetRefreshOnLoad"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2591,7 +2591,7 @@ func (instance *ExternalConnection) GetRefreshOnLoad()  (bool,  error)  {
 //   void  
 func (instance *ExternalConnection) SetRefreshOnLoad(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_SetRefreshOnLoad"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_SetRefreshOnLoad"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2605,7 +2605,7 @@ func (instance *ExternalConnection) SetRefreshOnLoad(value bool)  error {
 //   int32  
 func (instance *ExternalConnection) GetReconnectionMethodType()  (ReConnectionMethodType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ExternalConnection_GetReconnectionMethodType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ExternalConnection_GetReconnectionMethodType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2625,7 +2625,7 @@ func (instance *ExternalConnection) GetReconnectionMethodType()  (ReConnectionMe
 //   void  
 func (instance *ExternalConnection) SetReconnectionMethodType(value ReConnectionMethodType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_SetReconnectionMethodType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ExternalConnection_SetReconnectionMethodType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2641,7 +2641,7 @@ func (instance *ExternalConnection) SetReconnectionMethodType(value ReConnection
 //   bool  
 func (instance *ExternalConnection) GetOnlyUseConnectionFile()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_GetOnlyUseConnectionFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnection_GetOnlyUseConnectionFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2660,7 +2660,7 @@ func (instance *ExternalConnection) GetOnlyUseConnectionFile()  (bool,  error)  
 //   void  
 func (instance *ExternalConnection) SetOnlyUseConnectionFile(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_SetOnlyUseConnectionFile"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_SetOnlyUseConnectionFile"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2676,7 +2676,7 @@ func (instance *ExternalConnection) SetOnlyUseConnectionFile(value bool)  error 
 //   string  
 func (instance *ExternalConnection) GetOdcFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_GetOdcFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_GetOdcFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2695,7 +2695,7 @@ func (instance *ExternalConnection) GetOdcFile()  (string,  error)  {
 //   void  
 func (instance *ExternalConnection) SetOdcFile(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ExternalConnection_SetOdcFile"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_SetOdcFile"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2710,7 +2710,7 @@ func (instance *ExternalConnection) SetOdcFile(value string)  error {
 //   string  
 func (instance *ExternalConnection) GetSourceFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_GetSourceFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_GetSourceFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2728,7 +2728,7 @@ func (instance *ExternalConnection) GetSourceFile()  (string,  error)  {
 //   void  
 func (instance *ExternalConnection) SetSourceFile(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ExternalConnection_SetSourceFile"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_SetSourceFile"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2742,7 +2742,7 @@ func (instance *ExternalConnection) SetSourceFile(value string)  error {
 //   bool  
 func (instance *ExternalConnection) IsNew()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_IsNew"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnection_IsNew"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2759,7 +2759,7 @@ func (instance *ExternalConnection) IsNew()  (bool,  error)  {
 //   void  
 func (instance *ExternalConnection) SetIsNew(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_SetIsNew"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_SetIsNew"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2772,7 +2772,7 @@ func (instance *ExternalConnection) SetIsNew(value bool)  error {
 //   string  
 func (instance *ExternalConnection) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2788,7 +2788,7 @@ func (instance *ExternalConnection) GetName()  (string,  error)  {
 //   void  
 func (instance *ExternalConnection) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ExternalConnection_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2803,7 +2803,7 @@ func (instance *ExternalConnection) SetName(value string)  error {
 //   bool  
 func (instance *ExternalConnection) GetKeepAlive()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_GetKeepAlive"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnection_GetKeepAlive"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2821,7 +2821,7 @@ func (instance *ExternalConnection) GetKeepAlive()  (bool,  error)  {
 //   void  
 func (instance *ExternalConnection) SetKeepAlive(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_SetKeepAlive"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_SetKeepAlive"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2834,7 +2834,7 @@ func (instance *ExternalConnection) SetKeepAlive(value bool)  error {
 //   int32  
 func (instance *ExternalConnection) GetRefreshInternal()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ExternalConnection_GetRefreshInternal"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_GetRefreshInternal"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2850,7 +2850,7 @@ func (instance *ExternalConnection) GetRefreshInternal()  (int32,  error)  {
 //   void  
 func (instance *ExternalConnection) SetRefreshInternal(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ExternalConnection_SetRefreshInternal"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ExternalConnection_SetRefreshInternal"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2863,7 +2863,7 @@ func (instance *ExternalConnection) SetRefreshInternal(value int32)  error {
 //   string  
 func (instance *ExternalConnection) GetConnectionDescription()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_GetConnectionDescription"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_GetConnectionDescription"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2879,7 +2879,7 @@ func (instance *ExternalConnection) GetConnectionDescription()  (string,  error)
 //   void  
 func (instance *ExternalConnection) SetConnectionDescription(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ExternalConnection_SetConnectionDescription"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_SetConnectionDescription"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2893,7 +2893,7 @@ func (instance *ExternalConnection) SetConnectionDescription(value string)  erro
 //   bool  
 func (instance *ExternalConnection) IsDeleted()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_IsDeleted"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnection_IsDeleted"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2910,7 +2910,7 @@ func (instance *ExternalConnection) IsDeleted()  (bool,  error)  {
 //   void  
 func (instance *ExternalConnection) SetIsDeleted(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_SetIsDeleted"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_SetIsDeleted"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2923,7 +2923,7 @@ func (instance *ExternalConnection) SetIsDeleted(value bool)  error {
 //   int32  
 func (instance *ExternalConnection) GetCredentialsMethodType()  (CredentialsMethodType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ExternalConnection_GetCredentialsMethodType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ExternalConnection_GetCredentialsMethodType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2942,7 +2942,7 @@ func (instance *ExternalConnection) GetCredentialsMethodType()  (CredentialsMeth
 //   void  
 func (instance *ExternalConnection) SetCredentialsMethodType(value CredentialsMethodType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_SetCredentialsMethodType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ExternalConnection_SetCredentialsMethodType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2957,7 +2957,7 @@ func (instance *ExternalConnection) SetCredentialsMethodType(value CredentialsMe
 //   bool  
 func (instance *ExternalConnection) GetBackgroundRefresh()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_GetBackgroundRefresh"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnection_GetBackgroundRefresh"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2975,7 +2975,7 @@ func (instance *ExternalConnection) GetBackgroundRefresh()  (bool,  error)  {
 //   void  
 func (instance *ExternalConnection) SetBackgroundRefresh(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnection_SetBackgroundRefresh"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnection_SetBackgroundRefresh"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2988,7 +2988,7 @@ func (instance *ExternalConnection) SetBackgroundRefresh(value bool)  error {
 //   ConnectionParameterCollection  
 func (instance *ExternalConnection) GetParameters()  (*ConnectionParameterCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ExternalConnection_GetParameters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ExternalConnection_GetParameters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3004,7 +3004,7 @@ func (instance *ExternalConnection) GetParameters()  (*ConnectionParameterCollec
 //   int32  
 func (instance *ExternalConnection) GetClassType()  (ExternalConnectionClassType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ExternalConnection_GetClassType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ExternalConnection_GetClassType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3021,7 +3021,7 @@ func (instance *ExternalConnection) GetClassType()  (ExternalConnectionClassType
 //   PowerQueryFormula  
 func (instance *ExternalConnection) GetPowerQueryFormula()  (*PowerQueryFormula,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ExternalConnection_GetPowerQueryFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ExternalConnection_GetPowerQueryFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3037,7 +3037,7 @@ func (instance *ExternalConnection) GetPowerQueryFormula()  (*PowerQueryFormula,
 //   string  
 func (instance *ExternalConnection) GetConnectionFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_GetConnectionFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_GetConnectionFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3052,7 +3052,7 @@ func (instance *ExternalConnection) GetConnectionFile()  (string,  error)  {
 //   string  
 func (instance *ExternalConnection) GetCommand()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_GetCommand"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_GetCommand"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3069,7 +3069,7 @@ func (instance *ExternalConnection) GetCommand()  (string,  error)  {
 //   void  
 func (instance *ExternalConnection) SetCommand(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ExternalConnection_SetCommand"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_SetCommand"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3087,7 +3087,7 @@ func (instance *ExternalConnection) SetCommand(value string)  error {
 //   int32  
 func (instance *ExternalConnection) GetCommandType()  (OLEDBCommandType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ExternalConnection_GetCommandType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ExternalConnection_GetCommandType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3111,7 +3111,7 @@ func (instance *ExternalConnection) GetCommandType()  (OLEDBCommandType,  error)
 //   void  
 func (instance *ExternalConnection) SetCommandType(value OLEDBCommandType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_SetCommandType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ExternalConnection_SetCommandType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3124,7 +3124,7 @@ func (instance *ExternalConnection) SetCommandType(value OLEDBCommandType)  erro
 //   string  
 func (instance *ExternalConnection) GetConnectionString()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_GetConnectionString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_GetConnectionString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3140,7 +3140,7 @@ func (instance *ExternalConnection) GetConnectionString()  (string,  error)  {
 //   void  
 func (instance *ExternalConnection) SetConnectionString(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ExternalConnection_SetConnectionString"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_SetConnectionString"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3157,7 +3157,7 @@ func (instance *ExternalConnection) SetConnectionString(value string)  error {
 //   string  
 func (instance *ExternalConnection) GetSecondCommand()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_GetSecondCommand"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExternalConnection_GetSecondCommand"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3177,7 +3177,7 @@ func (instance *ExternalConnection) GetSecondCommand()  (string,  error)  {
 //   void  
 func (instance *ExternalConnection) SetSecondCommand(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ExternalConnection_SetSecondCommand"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExternalConnection_SetSecondCommand"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3210,7 +3210,7 @@ type ExternalConnectionCollection struct {
 //   bool  
 func (instance *ExternalConnectionCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExternalConnectionCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExternalConnectionCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3278,7 +3278,7 @@ func (instance *ExternalConnectionCollection) GetExternalConnectionById(connid i
 //   int32  
 func (instance *ExternalConnectionCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ExternalConnectionCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExternalConnectionCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3318,7 +3318,7 @@ func NewWebQueryConnection(src *ExternalConnection) ( *WebQueryConnection, error
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_WebQueryConnection"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_WebQueryConnection"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		webqueryconnection.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(webqueryconnection, DeleteWebQueryConnection)
@@ -3335,7 +3335,7 @@ func NewWebQueryConnection(src *ExternalConnection) ( *WebQueryConnection, error
 //   bool  
 func (instance *WebQueryConnection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3349,7 +3349,7 @@ func (instance *WebQueryConnection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *WebQueryConnection) GetClassType()  (ExternalConnectionClassType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_GetClassType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("WebQueryConnection_GetClassType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3366,7 +3366,7 @@ func (instance *WebQueryConnection) GetClassType()  (ExternalConnectionClassType
 //   bool  
 func (instance *WebQueryConnection) IsXml()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsXml"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsXml"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3382,7 +3382,7 @@ func (instance *WebQueryConnection) IsXml()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsXml(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsXml"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsXml"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3397,7 +3397,7 @@ func (instance *WebQueryConnection) SetIsXml(value bool)  error {
 //   bool  
 func (instance *WebQueryConnection) IsXl97()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsXl97"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsXl97"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3415,7 +3415,7 @@ func (instance *WebQueryConnection) IsXl97()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsXl97(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsXl97"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsXl97"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3431,7 +3431,7 @@ func (instance *WebQueryConnection) SetIsXl97(value bool)  error {
 //   bool  
 func (instance *WebQueryConnection) IsXl2000()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsXl2000"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsXl2000"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3450,7 +3450,7 @@ func (instance *WebQueryConnection) IsXl2000()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsXl2000(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsXl2000"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsXl2000"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3463,7 +3463,7 @@ func (instance *WebQueryConnection) SetIsXl2000(value bool)  error {
 //   string  
 func (instance *WebQueryConnection) GetUrl()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetUrl"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetUrl"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3479,7 +3479,7 @@ func (instance *WebQueryConnection) GetUrl()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetUrl(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetUrl"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetUrl"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3492,7 +3492,7 @@ func (instance *WebQueryConnection) SetUrl(value string)  error {
 //   string  
 func (instance *WebQueryConnection) GetConnectionFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetConnectionFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetConnectionFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3506,7 +3506,7 @@ func (instance *WebQueryConnection) GetConnectionFile()  (string,  error)  {
 //   bool  
 func (instance *WebQueryConnection) IsTextDates()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsTextDates"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsTextDates"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3522,7 +3522,7 @@ func (instance *WebQueryConnection) IsTextDates()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsTextDates(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsTextDates"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsTextDates"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3535,7 +3535,7 @@ func (instance *WebQueryConnection) SetIsTextDates(value bool)  error {
 //   bool  
 func (instance *WebQueryConnection) IsXmlSourceData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsXmlSourceData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsXmlSourceData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3551,7 +3551,7 @@ func (instance *WebQueryConnection) IsXmlSourceData()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsXmlSourceData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsXmlSourceData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsXmlSourceData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3565,7 +3565,7 @@ func (instance *WebQueryConnection) SetIsXmlSourceData(value bool)  error {
 //   string  
 func (instance *WebQueryConnection) GetPost()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetPost"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetPost"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3582,7 +3582,7 @@ func (instance *WebQueryConnection) GetPost()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetPost(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetPost"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetPost"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3596,7 +3596,7 @@ func (instance *WebQueryConnection) SetPost(value string)  error {
 //   bool  
 func (instance *WebQueryConnection) IsParsePre()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsParsePre"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsParsePre"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3613,7 +3613,7 @@ func (instance *WebQueryConnection) IsParsePre()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsParsePre(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsParsePre"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsParsePre"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3626,7 +3626,7 @@ func (instance *WebQueryConnection) SetIsParsePre(value bool)  error {
 //   bool  
 func (instance *WebQueryConnection) IsHtmlTables()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsHtmlTables"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsHtmlTables"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3642,7 +3642,7 @@ func (instance *WebQueryConnection) IsHtmlTables()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsHtmlTables(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsHtmlTables"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsHtmlTables"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3656,7 +3656,7 @@ func (instance *WebQueryConnection) SetIsHtmlTables(value bool)  error {
 //   int32  
 func (instance *WebQueryConnection) GetHtmlFormat()  (HtmlFormatHandlingType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_GetHtmlFormat"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("WebQueryConnection_GetHtmlFormat"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3676,7 +3676,7 @@ func (instance *WebQueryConnection) GetHtmlFormat()  (HtmlFormatHandlingType,  e
 //   void  
 func (instance *WebQueryConnection) SetHtmlFormat(value HtmlFormatHandlingType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_SetHtmlFormat"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_SetHtmlFormat"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3690,7 +3690,7 @@ func (instance *WebQueryConnection) SetHtmlFormat(value HtmlFormatHandlingType) 
 //   bool  
 func (instance *WebQueryConnection) IsSameSettings()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsSameSettings"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsSameSettings"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3707,7 +3707,7 @@ func (instance *WebQueryConnection) IsSameSettings()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsSameSettings(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsSameSettings"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsSameSettings"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3723,7 +3723,7 @@ func (instance *WebQueryConnection) SetIsSameSettings(value bool)  error {
 //   string  
 func (instance *WebQueryConnection) GetEditWebPage()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetEditWebPage"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetEditWebPage"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3742,7 +3742,7 @@ func (instance *WebQueryConnection) GetEditWebPage()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetEditWebPage(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetEditWebPage"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetEditWebPage"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3755,7 +3755,7 @@ func (instance *WebQueryConnection) SetEditWebPage(value string)  error {
 //   bool  
 func (instance *WebQueryConnection) IsConsecutive()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsConsecutive"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsConsecutive"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3771,7 +3771,7 @@ func (instance *WebQueryConnection) IsConsecutive()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsConsecutive(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsConsecutive"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsConsecutive"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3784,7 +3784,7 @@ func (instance *WebQueryConnection) SetIsConsecutive(value bool)  error {
 //   int32  
 func (instance *WebQueryConnection) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("WebQueryConnection_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3798,7 +3798,7 @@ func (instance *WebQueryConnection) GetId()  (int32,  error)  {
 //   int32  
 func (instance *WebQueryConnection) GetSourceType()  (ConnectionDataSourceType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_GetSourceType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("WebQueryConnection_GetSourceType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3817,7 +3817,7 @@ func (instance *WebQueryConnection) GetSourceType()  (ConnectionDataSourceType, 
 //   void  
 func (instance *WebQueryConnection) SetSourceType(value ConnectionDataSourceType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_SetSourceType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_SetSourceType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3831,7 +3831,7 @@ func (instance *WebQueryConnection) SetSourceType(value ConnectionDataSourceType
 //   string  
 func (instance *WebQueryConnection) GetSSOId()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetSSOId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetSSOId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3848,7 +3848,7 @@ func (instance *WebQueryConnection) GetSSOId()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetSSOId(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetSSOId"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetSSOId"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3861,7 +3861,7 @@ func (instance *WebQueryConnection) SetSSOId(value string)  error {
 //   bool  
 func (instance *WebQueryConnection) GetSavePassword()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_GetSavePassword"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_GetSavePassword"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3877,7 +3877,7 @@ func (instance *WebQueryConnection) GetSavePassword()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetSavePassword(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetSavePassword"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetSavePassword"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3891,7 +3891,7 @@ func (instance *WebQueryConnection) SetSavePassword(value bool)  error {
 //   bool  
 func (instance *WebQueryConnection) GetSaveData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_GetSaveData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_GetSaveData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3908,7 +3908,7 @@ func (instance *WebQueryConnection) GetSaveData()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetSaveData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetSaveData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetSaveData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3921,7 +3921,7 @@ func (instance *WebQueryConnection) SetSaveData(value bool)  error {
 //   bool  
 func (instance *WebQueryConnection) GetRefreshOnLoad()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_GetRefreshOnLoad"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_GetRefreshOnLoad"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3937,7 +3937,7 @@ func (instance *WebQueryConnection) GetRefreshOnLoad()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetRefreshOnLoad(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetRefreshOnLoad"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetRefreshOnLoad"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3951,7 +3951,7 @@ func (instance *WebQueryConnection) SetRefreshOnLoad(value bool)  error {
 //   int32  
 func (instance *WebQueryConnection) GetReconnectionMethodType()  (ReConnectionMethodType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_GetReconnectionMethodType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("WebQueryConnection_GetReconnectionMethodType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3971,7 +3971,7 @@ func (instance *WebQueryConnection) GetReconnectionMethodType()  (ReConnectionMe
 //   void  
 func (instance *WebQueryConnection) SetReconnectionMethodType(value ReConnectionMethodType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_SetReconnectionMethodType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_SetReconnectionMethodType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3987,7 +3987,7 @@ func (instance *WebQueryConnection) SetReconnectionMethodType(value ReConnection
 //   bool  
 func (instance *WebQueryConnection) GetOnlyUseConnectionFile()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_GetOnlyUseConnectionFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_GetOnlyUseConnectionFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4006,7 +4006,7 @@ func (instance *WebQueryConnection) GetOnlyUseConnectionFile()  (bool,  error)  
 //   void  
 func (instance *WebQueryConnection) SetOnlyUseConnectionFile(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetOnlyUseConnectionFile"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetOnlyUseConnectionFile"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4022,7 +4022,7 @@ func (instance *WebQueryConnection) SetOnlyUseConnectionFile(value bool)  error 
 //   string  
 func (instance *WebQueryConnection) GetOdcFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetOdcFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetOdcFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4041,7 +4041,7 @@ func (instance *WebQueryConnection) GetOdcFile()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetOdcFile(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetOdcFile"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetOdcFile"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4056,7 +4056,7 @@ func (instance *WebQueryConnection) SetOdcFile(value string)  error {
 //   string  
 func (instance *WebQueryConnection) GetSourceFile()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetSourceFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetSourceFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4074,7 +4074,7 @@ func (instance *WebQueryConnection) GetSourceFile()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetSourceFile(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetSourceFile"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetSourceFile"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4088,7 +4088,7 @@ func (instance *WebQueryConnection) SetSourceFile(value string)  error {
 //   bool  
 func (instance *WebQueryConnection) IsNew()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsNew"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsNew"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4105,7 +4105,7 @@ func (instance *WebQueryConnection) IsNew()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsNew(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsNew"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsNew"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4118,7 +4118,7 @@ func (instance *WebQueryConnection) SetIsNew(value bool)  error {
 //   string  
 func (instance *WebQueryConnection) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4134,7 +4134,7 @@ func (instance *WebQueryConnection) GetName()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4149,7 +4149,7 @@ func (instance *WebQueryConnection) SetName(value string)  error {
 //   bool  
 func (instance *WebQueryConnection) GetKeepAlive()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_GetKeepAlive"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_GetKeepAlive"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4167,7 +4167,7 @@ func (instance *WebQueryConnection) GetKeepAlive()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetKeepAlive(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetKeepAlive"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetKeepAlive"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4180,7 +4180,7 @@ func (instance *WebQueryConnection) SetKeepAlive(value bool)  error {
 //   int32  
 func (instance *WebQueryConnection) GetRefreshInternal()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("WebQueryConnection_GetRefreshInternal"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_GetRefreshInternal"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4196,7 +4196,7 @@ func (instance *WebQueryConnection) GetRefreshInternal()  (int32,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetRefreshInternal(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("WebQueryConnection_SetRefreshInternal"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("WebQueryConnection_SetRefreshInternal"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4209,7 +4209,7 @@ func (instance *WebQueryConnection) SetRefreshInternal(value int32)  error {
 //   string  
 func (instance *WebQueryConnection) GetConnectionDescription()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetConnectionDescription"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetConnectionDescription"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4225,7 +4225,7 @@ func (instance *WebQueryConnection) GetConnectionDescription()  (string,  error)
 //   void  
 func (instance *WebQueryConnection) SetConnectionDescription(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetConnectionDescription"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetConnectionDescription"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4239,7 +4239,7 @@ func (instance *WebQueryConnection) SetConnectionDescription(value string)  erro
 //   bool  
 func (instance *WebQueryConnection) IsDeleted()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_IsDeleted"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_IsDeleted"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4256,7 +4256,7 @@ func (instance *WebQueryConnection) IsDeleted()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetIsDeleted(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetIsDeleted"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetIsDeleted"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4269,7 +4269,7 @@ func (instance *WebQueryConnection) SetIsDeleted(value bool)  error {
 //   int32  
 func (instance *WebQueryConnection) GetCredentialsMethodType()  (CredentialsMethodType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_GetCredentialsMethodType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("WebQueryConnection_GetCredentialsMethodType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4288,7 +4288,7 @@ func (instance *WebQueryConnection) GetCredentialsMethodType()  (CredentialsMeth
 //   void  
 func (instance *WebQueryConnection) SetCredentialsMethodType(value CredentialsMethodType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_SetCredentialsMethodType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_SetCredentialsMethodType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4303,7 +4303,7 @@ func (instance *WebQueryConnection) SetCredentialsMethodType(value CredentialsMe
 //   bool  
 func (instance *WebQueryConnection) GetBackgroundRefresh()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_GetBackgroundRefresh"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("WebQueryConnection_GetBackgroundRefresh"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4321,7 +4321,7 @@ func (instance *WebQueryConnection) GetBackgroundRefresh()  (bool,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetBackgroundRefresh(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("WebQueryConnection_SetBackgroundRefresh"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("WebQueryConnection_SetBackgroundRefresh"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4334,7 +4334,7 @@ func (instance *WebQueryConnection) SetBackgroundRefresh(value bool)  error {
 //   ConnectionParameterCollection  
 func (instance *WebQueryConnection) GetParameters()  (*ConnectionParameterCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("WebQueryConnection_GetParameters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("WebQueryConnection_GetParameters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4350,7 +4350,7 @@ func (instance *WebQueryConnection) GetParameters()  (*ConnectionParameterCollec
 //   PowerQueryFormula  
 func (instance *WebQueryConnection) GetPowerQueryFormula()  (*PowerQueryFormula,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("WebQueryConnection_GetPowerQueryFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("WebQueryConnection_GetPowerQueryFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4367,7 +4367,7 @@ func (instance *WebQueryConnection) GetPowerQueryFormula()  (*PowerQueryFormula,
 //   string  
 func (instance *WebQueryConnection) GetCommand()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetCommand"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetCommand"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4384,7 +4384,7 @@ func (instance *WebQueryConnection) GetCommand()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetCommand(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetCommand"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetCommand"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4402,7 +4402,7 @@ func (instance *WebQueryConnection) SetCommand(value string)  error {
 //   int32  
 func (instance *WebQueryConnection) GetCommandType()  (OLEDBCommandType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_GetCommandType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("WebQueryConnection_GetCommandType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4426,7 +4426,7 @@ func (instance *WebQueryConnection) GetCommandType()  (OLEDBCommandType,  error)
 //   void  
 func (instance *WebQueryConnection) SetCommandType(value OLEDBCommandType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_SetCommandType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("WebQueryConnection_SetCommandType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4439,7 +4439,7 @@ func (instance *WebQueryConnection) SetCommandType(value OLEDBCommandType)  erro
 //   string  
 func (instance *WebQueryConnection) GetConnectionString()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetConnectionString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetConnectionString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4455,7 +4455,7 @@ func (instance *WebQueryConnection) GetConnectionString()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetConnectionString(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetConnectionString"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetConnectionString"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4472,7 +4472,7 @@ func (instance *WebQueryConnection) SetConnectionString(value string)  error {
 //   string  
 func (instance *WebQueryConnection) GetSecondCommand()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_GetSecondCommand"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("WebQueryConnection_GetSecondCommand"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4492,7 +4492,7 @@ func (instance *WebQueryConnection) GetSecondCommand()  (string,  error)  {
 //   void  
 func (instance *WebQueryConnection) SetSecondCommand(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("WebQueryConnection_SetSecondCommand"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("WebQueryConnection_SetSecondCommand"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err

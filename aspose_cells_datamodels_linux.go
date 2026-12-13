@@ -34,7 +34,7 @@ type DataModel struct {
 //   bool  
 func (instance *DataModel) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModel_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModel_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -48,7 +48,7 @@ func (instance *DataModel) IsNull()  (bool,  error)  {
 //   DataModelRelationshipCollection  
 func (instance *DataModel) GetRelationships()  (*DataModelRelationshipCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataModel_GetRelationships"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DataModel_GetRelationships"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -64,7 +64,7 @@ func (instance *DataModel) GetRelationships()  (*DataModelRelationshipCollection
 //   DataModelTableCollection  
 func (instance *DataModel) GetTables()  (*DataModelTableCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataModel_GetTables"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DataModel_GetTables"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -100,7 +100,7 @@ type DataModelRelationship struct {
 //   bool  
 func (instance *DataModelRelationship) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelRelationship_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelRelationship_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -114,7 +114,7 @@ func (instance *DataModelRelationship) IsNull()  (bool,  error)  {
 //   string  
 func (instance *DataModelRelationship) GetForeignKeyTable()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelRelationship_GetForeignKeyTable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelRelationship_GetForeignKeyTable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -128,7 +128,7 @@ func (instance *DataModelRelationship) GetForeignKeyTable()  (string,  error)  {
 //   string  
 func (instance *DataModelRelationship) GetPrimaryKeyTable()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelRelationship_GetPrimaryKeyTable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelRelationship_GetPrimaryKeyTable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -142,7 +142,7 @@ func (instance *DataModelRelationship) GetPrimaryKeyTable()  (string,  error)  {
 //   string  
 func (instance *DataModelRelationship) GetForeignKeyColumn()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelRelationship_GetForeignKeyColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelRelationship_GetForeignKeyColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -156,7 +156,7 @@ func (instance *DataModelRelationship) GetForeignKeyColumn()  (string,  error)  
 //   string  
 func (instance *DataModelRelationship) GetPrimaryKeyColumn()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelRelationship_GetPrimaryKeyColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelRelationship_GetPrimaryKeyColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -190,7 +190,7 @@ type DataModelRelationshipCollection struct {
 //   bool  
 func (instance *DataModelRelationshipCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelRelationshipCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelRelationshipCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -222,7 +222,7 @@ func (instance *DataModelRelationshipCollection) Get(index int32)  (*DataModelRe
 //   int32  
 func (instance *DataModelRelationshipCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DataModelRelationshipCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelRelationshipCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -256,7 +256,7 @@ type DataModelTable struct {
 //   bool  
 func (instance *DataModelTable) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelTable_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelTable_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -270,7 +270,7 @@ func (instance *DataModelTable) IsNull()  (bool,  error)  {
 //   string  
 func (instance *DataModelTable) GetId()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelTable_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelTable_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -284,7 +284,7 @@ func (instance *DataModelTable) GetId()  (string,  error)  {
 //   string  
 func (instance *DataModelTable) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelTable_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelTable_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -298,7 +298,7 @@ func (instance *DataModelTable) GetName()  (string,  error)  {
 //   string  
 func (instance *DataModelTable) GetConnectionName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DataModelTable_GetConnectionName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DataModelTable_GetConnectionName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -332,7 +332,7 @@ type DataModelTableCollection struct {
 //   bool  
 func (instance *DataModelTableCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataModelTableCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataModelTableCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -382,7 +382,7 @@ func (instance *DataModelTableCollection) Get_String(name string)  (*DataModelTa
 //   int32  
 func (instance *DataModelTableCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DataModelTableCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DataModelTableCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err

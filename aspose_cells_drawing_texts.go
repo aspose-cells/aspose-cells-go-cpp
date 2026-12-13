@@ -457,7 +457,7 @@ type AutoNumberedBulletValue struct {
 // Default constructor.
 func NewAutoNumberedBulletValue() ( *AutoNumberedBulletValue, error) {
 	autonumberedbulletvalue := &AutoNumberedBulletValue{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_AutoNumberedBulletValue"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_AutoNumberedBulletValue"),)
 	if CGoReturnPtr.error_no == 0 {
 		autonumberedbulletvalue.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(autonumberedbulletvalue, DeleteAutoNumberedBulletValue)
@@ -478,7 +478,7 @@ func NewAutoNumberedBulletValue_BulletValue(src *BulletValue) ( *AutoNumberedBul
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_AutoNumberedBulletValue_BulletValue"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_AutoNumberedBulletValue_BulletValue"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		autonumberedbulletvalue.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(autonumberedbulletvalue, DeleteAutoNumberedBulletValue)
@@ -495,7 +495,7 @@ func NewAutoNumberedBulletValue_BulletValue(src *BulletValue) ( *AutoNumberedBul
 //   bool  
 func (instance *AutoNumberedBulletValue) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("AutoNumberedBulletValue_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("AutoNumberedBulletValue_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -509,7 +509,7 @@ func (instance *AutoNumberedBulletValue) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *AutoNumberedBulletValue) GetType()  (BulletType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("AutoNumberedBulletValue_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("AutoNumberedBulletValue_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -526,7 +526,7 @@ func (instance *AutoNumberedBulletValue) GetType()  (BulletType,  error)  {
 //   int32  
 func (instance *AutoNumberedBulletValue) GetStartAt()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("AutoNumberedBulletValue_GetStartAt"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("AutoNumberedBulletValue_GetStartAt"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -542,7 +542,7 @@ func (instance *AutoNumberedBulletValue) GetStartAt()  (int32,  error)  {
 //   void  
 func (instance *AutoNumberedBulletValue) SetStartAt(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("AutoNumberedBulletValue_SetStartAt"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("AutoNumberedBulletValue_SetStartAt"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -555,7 +555,7 @@ func (instance *AutoNumberedBulletValue) SetStartAt(value int32)  error {
 //   int32  
 func (instance *AutoNumberedBulletValue) GetAutonumberScheme()  (TextAutonumberScheme,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("AutoNumberedBulletValue_GetAutonumberScheme"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("AutoNumberedBulletValue_GetAutonumberScheme"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -574,7 +574,7 @@ func (instance *AutoNumberedBulletValue) GetAutonumberScheme()  (TextAutonumberS
 //   void  
 func (instance *AutoNumberedBulletValue) SetAutonumberScheme(value TextAutonumberScheme)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("AutoNumberedBulletValue_SetAutonumberScheme"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("AutoNumberedBulletValue_SetAutonumberScheme"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -613,7 +613,7 @@ type Bullet struct {
 //   bool  
 func (instance *Bullet) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Bullet_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Bullet_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -627,7 +627,7 @@ func (instance *Bullet) IsNull()  (bool,  error)  {
 //   BulletValue  
 func (instance *Bullet) GetBulletValue()  (*BulletValue,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Bullet_GetBulletValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("Bullet_GetBulletValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -643,7 +643,7 @@ func (instance *Bullet) GetBulletValue()  (*BulletValue,  error)  {
 //   int32  
 func (instance *Bullet) GetType()  (BulletType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Bullet_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Bullet_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -662,7 +662,7 @@ func (instance *Bullet) GetType()  (BulletType,  error)  {
 //   void  
 func (instance *Bullet) SetType(value BulletType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Bullet_SetType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Bullet_SetType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -675,7 +675,7 @@ func (instance *Bullet) SetType(value BulletType)  error {
 //   string  
 func (instance *Bullet) GetFontName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Bullet_GetFontName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Bullet_GetFontName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -691,7 +691,7 @@ func (instance *Bullet) GetFontName()  (string,  error)  {
 //   void  
 func (instance *Bullet) SetFontName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("Bullet_SetFontName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Bullet_SetFontName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -725,7 +725,7 @@ type BulletValue struct {
 //   bool  
 func (instance *BulletValue) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("BulletValue_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("BulletValue_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -739,7 +739,7 @@ func (instance *BulletValue) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *BulletValue) GetType()  (BulletType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BulletValue_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BulletValue_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -774,7 +774,7 @@ type CharacterBulletValue struct {
 // Default constructor.
 func NewCharacterBulletValue() ( *CharacterBulletValue, error) {
 	characterbulletvalue := &CharacterBulletValue{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_CharacterBulletValue"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_CharacterBulletValue"),)
 	if CGoReturnPtr.error_no == 0 {
 		characterbulletvalue.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(characterbulletvalue, DeleteCharacterBulletValue)
@@ -795,7 +795,7 @@ func NewCharacterBulletValue_BulletValue(src *BulletValue) ( *CharacterBulletVal
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_CharacterBulletValue_BulletValue"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_CharacterBulletValue_BulletValue"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		characterbulletvalue.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(characterbulletvalue, DeleteCharacterBulletValue)
@@ -812,7 +812,7 @@ func NewCharacterBulletValue_BulletValue(src *BulletValue) ( *CharacterBulletVal
 //   bool  
 func (instance *CharacterBulletValue) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CharacterBulletValue_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CharacterBulletValue_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -826,7 +826,7 @@ func (instance *CharacterBulletValue) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *CharacterBulletValue) GetType()  (BulletType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("CharacterBulletValue_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("CharacterBulletValue_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -898,7 +898,7 @@ type FontSettingCollection struct {
 //   bool  
 func (instance *FontSettingCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("FontSettingCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("FontSettingCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -914,7 +914,7 @@ func (instance *FontSettingCollection) IsNull()  (bool,  error)  {
 //   void  
 func (instance *FontSettingCollection) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FontSettingCollection_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("FontSettingCollection_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -927,7 +927,7 @@ func (instance *FontSettingCollection) SetWordArtStyle(style PresetWordArtStyle)
 //   ShapeTextAlignment  
 func (instance *FontSettingCollection) GetTextAlignment()  (*ShapeTextAlignment,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FontSettingCollection_GetTextAlignment"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FontSettingCollection_GetTextAlignment"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -943,7 +943,7 @@ func (instance *FontSettingCollection) GetTextAlignment()  (*ShapeTextAlignment,
 //   TextParagraphCollection  
 func (instance *FontSettingCollection) GetTextParagraphs()  (*TextParagraphCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FontSettingCollection_GetTextParagraphs"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FontSettingCollection_GetTextParagraphs"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -959,7 +959,7 @@ func (instance *FontSettingCollection) GetTextParagraphs()  (*TextParagraphColle
 //   unsafe.Pointer  
 func (instance *FontSettingCollection) GetParagraphEnumerator()  (*TextParagraphEnumerator,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZAW(C.CString("FontSettingCollection_GetParagraphEnumerator"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAX(C.CString("FontSettingCollection_GetParagraphEnumerator"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -976,7 +976,7 @@ func (instance *FontSettingCollection) GetParagraphEnumerator()  (*TextParagraph
 //   string  
 func (instance *FontSettingCollection) GetText()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("FontSettingCollection_GetText"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FontSettingCollection_GetText"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -992,7 +992,7 @@ func (instance *FontSettingCollection) GetText()  (string,  error)  {
 //   void  
 func (instance *FontSettingCollection) SetText(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("FontSettingCollection_SetText"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("FontSettingCollection_SetText"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1007,7 +1007,7 @@ func (instance *FontSettingCollection) SetText(value string)  error {
 //   void  
 func (instance *FontSettingCollection) AppendText(text string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("FontSettingCollection_AppendText"), instance.ptr, C.CString(text))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("FontSettingCollection_AppendText"), instance.ptr, C.CString(text))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1023,7 +1023,7 @@ func (instance *FontSettingCollection) AppendText(text string)  error {
 //   void  
 func (instance *FontSettingCollection) InsertText(index int32, text string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZP(C.CString("FontSettingCollection_InsertText"), instance.ptr, C.int(index), C.CString(text))
+	CGoReturnPtr := C.CellsGoFunctoinZZZO(C.CString("FontSettingCollection_InsertText"), instance.ptr, C.int(index), C.CString(text))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1040,7 +1040,7 @@ func (instance *FontSettingCollection) InsertText(index int32, text string)  err
 //   void  
 func (instance *FontSettingCollection) Replace_Int_Int_String(index int32, count int32, text string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZMQ(C.CString("FontSettingCollection_Replace_Integer_Integer_String"), instance.ptr, C.int(index), C.int(count), C.CString(text))
+	CGoReturnPtr := C.CellsGoFunctoinZZMS(C.CString("FontSettingCollection_Replace_Integer_Integer_String"), instance.ptr, C.int(index), C.int(count), C.CString(text))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1085,7 +1085,7 @@ func (instance *FontSettingCollection) DeleteText(index int32, count int32)  err
 //   string  
 func (instance *FontSettingCollection) GetHtmlString()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("FontSettingCollection_GetHtmlString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FontSettingCollection_GetHtmlString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1101,7 +1101,7 @@ func (instance *FontSettingCollection) GetHtmlString()  (string,  error)  {
 //   void  
 func (instance *FontSettingCollection) SetHtmlString(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("FontSettingCollection_SetHtmlString"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("FontSettingCollection_SetHtmlString"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1159,7 +1159,7 @@ func (instance *FontSettingCollection) Get(index int32)  (*FontSetting,  error) 
 //   void  
 func (instance *FontSettingCollection) Clear()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("FontSettingCollection_Clear"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("FontSettingCollection_Clear"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1178,7 +1178,7 @@ func (instance *FontSettingCollection) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("FontSettingCollection_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("FontSettingCollection_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1191,7 +1191,7 @@ func (instance *FontSettingCollection) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *FontSettingCollection) GetHashCode()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("FontSettingCollection_GetHashCode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("FontSettingCollection_GetHashCode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1205,7 +1205,7 @@ func (instance *FontSettingCollection) GetHashCode()  (int32,  error)  {
 //   int32  
 func (instance *FontSettingCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("FontSettingCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("FontSettingCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1237,7 +1237,7 @@ type NoneBulletValue struct {
 // Default constructor.
 func NewNoneBulletValue() ( *NoneBulletValue, error) {
 	nonebulletvalue := &NoneBulletValue{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_NoneBulletValue"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_NoneBulletValue"),)
 	if CGoReturnPtr.error_no == 0 {
 		nonebulletvalue.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(nonebulletvalue, DeleteNoneBulletValue)
@@ -1258,7 +1258,7 @@ func NewNoneBulletValue_BulletValue(src *BulletValue) ( *NoneBulletValue, error)
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_NoneBulletValue_BulletValue"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_NoneBulletValue_BulletValue"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		nonebulletvalue.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(nonebulletvalue, DeleteNoneBulletValue)
@@ -1275,7 +1275,7 @@ func NewNoneBulletValue_BulletValue(src *BulletValue) ( *NoneBulletValue, error)
 //   bool  
 func (instance *NoneBulletValue) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NoneBulletValue_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NoneBulletValue_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1289,7 +1289,7 @@ func (instance *NoneBulletValue) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *NoneBulletValue) GetType()  (BulletType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NoneBulletValue_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NoneBulletValue_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1329,7 +1329,7 @@ type PictureBulletValue struct {
 // Default constructor.
 func NewPictureBulletValue() ( *PictureBulletValue, error) {
 	picturebulletvalue := &PictureBulletValue{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PictureBulletValue"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PictureBulletValue"),)
 	if CGoReturnPtr.error_no == 0 {
 		picturebulletvalue.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(picturebulletvalue, DeletePictureBulletValue)
@@ -1350,7 +1350,7 @@ func NewPictureBulletValue_BulletValue(src *BulletValue) ( *PictureBulletValue, 
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_PictureBulletValue_BulletValue"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_PictureBulletValue_BulletValue"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		picturebulletvalue.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(picturebulletvalue, DeletePictureBulletValue)
@@ -1367,7 +1367,7 @@ func NewPictureBulletValue_BulletValue(src *BulletValue) ( *PictureBulletValue, 
 //   bool  
 func (instance *PictureBulletValue) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PictureBulletValue_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PictureBulletValue_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1381,7 +1381,7 @@ func (instance *PictureBulletValue) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PictureBulletValue) GetType()  (BulletType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PictureBulletValue_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PictureBulletValue_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1454,7 +1454,7 @@ type ShapeTextAlignment struct {
 //   bool  
 func (instance *ShapeTextAlignment) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ShapeTextAlignment_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1468,7 +1468,7 @@ func (instance *ShapeTextAlignment) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *ShapeTextAlignment) IsTextWrapped()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_IsTextWrapped"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ShapeTextAlignment_IsTextWrapped"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1484,7 +1484,7 @@ func (instance *ShapeTextAlignment) IsTextWrapped()  (bool,  error)  {
 //   void  
 func (instance *ShapeTextAlignment) SetIsTextWrapped(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ShapeTextAlignment_SetIsTextWrapped"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_SetIsTextWrapped"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1497,7 +1497,7 @@ func (instance *ShapeTextAlignment) SetIsTextWrapped(value bool)  error {
 //   bool  
 func (instance *ShapeTextAlignment) GetRotateTextWithShape()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_GetRotateTextWithShape"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ShapeTextAlignment_GetRotateTextWithShape"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1513,7 +1513,7 @@ func (instance *ShapeTextAlignment) GetRotateTextWithShape()  (bool,  error)  {
 //   void  
 func (instance *ShapeTextAlignment) SetRotateTextWithShape(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ShapeTextAlignment_SetRotateTextWithShape"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_SetRotateTextWithShape"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1526,7 +1526,7 @@ func (instance *ShapeTextAlignment) SetRotateTextWithShape(value bool)  error {
 //   int32  
 func (instance *ShapeTextAlignment) GetTextVerticalOverflow()  (TextOverflowType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ShapeTextAlignment_GetTextVerticalOverflow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ShapeTextAlignment_GetTextVerticalOverflow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1545,7 +1545,7 @@ func (instance *ShapeTextAlignment) GetTextVerticalOverflow()  (TextOverflowType
 //   void  
 func (instance *ShapeTextAlignment) SetTextVerticalOverflow(value TextOverflowType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ShapeTextAlignment_SetTextVerticalOverflow"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ShapeTextAlignment_SetTextVerticalOverflow"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1558,7 +1558,7 @@ func (instance *ShapeTextAlignment) SetTextVerticalOverflow(value TextOverflowTy
 //   int32  
 func (instance *ShapeTextAlignment) GetTextHorizontalOverflow()  (TextOverflowType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ShapeTextAlignment_GetTextHorizontalOverflow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ShapeTextAlignment_GetTextHorizontalOverflow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1577,7 +1577,7 @@ func (instance *ShapeTextAlignment) GetTextHorizontalOverflow()  (TextOverflowTy
 //   void  
 func (instance *ShapeTextAlignment) SetTextHorizontalOverflow(value TextOverflowType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ShapeTextAlignment_SetTextHorizontalOverflow"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ShapeTextAlignment_SetTextHorizontalOverflow"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1619,7 +1619,7 @@ func (instance *ShapeTextAlignment) SetRotationAngle(value float64)  error {
 //   int32  
 func (instance *ShapeTextAlignment) GetTextVerticalType()  (TextVerticalType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ShapeTextAlignment_GetTextVerticalType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ShapeTextAlignment_GetTextVerticalType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1638,7 +1638,7 @@ func (instance *ShapeTextAlignment) GetTextVerticalType()  (TextVerticalType,  e
 //   void  
 func (instance *ShapeTextAlignment) SetTextVerticalType(value TextVerticalType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ShapeTextAlignment_SetTextVerticalType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ShapeTextAlignment_SetTextVerticalType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1646,12 +1646,12 @@ func (instance *ShapeTextAlignment) SetTextVerticalType(value TextVerticalType) 
 
 	return nil 
 }
-// Indicates whether the shape is locked when worksheet is protected.
+// Indicates whether to allow text editing within this drawing object when the worksheet is protected.
 // Returns:
 //   bool  
 func (instance *ShapeTextAlignment) IsLockedText()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_IsLockedText"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ShapeTextAlignment_IsLockedText"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1660,14 +1660,14 @@ func (instance *ShapeTextAlignment) IsLockedText()  (bool,  error)  {
 
 	return result, nil 
 }
-// Indicates whether the shape is locked when worksheet is protected.
+// Indicates whether to allow text editing within this drawing object when the worksheet is protected.
 // Parameters:
 //   value - bool 
 // Returns:
 //   void  
 func (instance *ShapeTextAlignment) SetIsLockedText(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ShapeTextAlignment_SetIsLockedText"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_SetIsLockedText"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1680,7 +1680,7 @@ func (instance *ShapeTextAlignment) SetIsLockedText(value bool)  error {
 //   bool  
 func (instance *ShapeTextAlignment) GetAutoSize()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_GetAutoSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ShapeTextAlignment_GetAutoSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1696,7 +1696,7 @@ func (instance *ShapeTextAlignment) GetAutoSize()  (bool,  error)  {
 //   void  
 func (instance *ShapeTextAlignment) SetAutoSize(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ShapeTextAlignment_SetAutoSize"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_SetAutoSize"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1709,7 +1709,7 @@ func (instance *ShapeTextAlignment) SetAutoSize(value bool)  error {
 //   int32  
 func (instance *ShapeTextAlignment) GetTextShapeType()  (AutoShapeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ShapeTextAlignment_GetTextShapeType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ShapeTextAlignment_GetTextShapeType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1728,7 +1728,7 @@ func (instance *ShapeTextAlignment) GetTextShapeType()  (AutoShapeType,  error) 
 //   void  
 func (instance *ShapeTextAlignment) SetTextShapeType(value AutoShapeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ShapeTextAlignment_SetTextShapeType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ShapeTextAlignment_SetTextShapeType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1857,7 +1857,7 @@ func (instance *ShapeTextAlignment) SetRightMarginPt(value float64)  error {
 //   bool  
 func (instance *ShapeTextAlignment) IsAutoMargin()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_IsAutoMargin"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ShapeTextAlignment_IsAutoMargin"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1873,7 +1873,7 @@ func (instance *ShapeTextAlignment) IsAutoMargin()  (bool,  error)  {
 //   void  
 func (instance *ShapeTextAlignment) SetIsAutoMargin(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ShapeTextAlignment_SetIsAutoMargin"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ShapeTextAlignment_SetIsAutoMargin"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1886,7 +1886,7 @@ func (instance *ShapeTextAlignment) SetIsAutoMargin(value bool)  error {
 //   int32  
 func (instance *ShapeTextAlignment) GetNumberOfColumns()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ShapeTextAlignment_GetNumberOfColumns"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ShapeTextAlignment_GetNumberOfColumns"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1902,7 +1902,7 @@ func (instance *ShapeTextAlignment) GetNumberOfColumns()  (int32,  error)  {
 //   void  
 func (instance *ShapeTextAlignment) SetNumberOfColumns(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ShapeTextAlignment_SetNumberOfColumns"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ShapeTextAlignment_SetNumberOfColumns"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1922,7 +1922,7 @@ func (instance *ShapeTextAlignment) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("ShapeTextAlignment_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("ShapeTextAlignment_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1935,7 +1935,7 @@ func (instance *ShapeTextAlignment) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *ShapeTextAlignment) GetHashCode()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ShapeTextAlignment_GetHashCode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ShapeTextAlignment_GetHashCode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1970,7 +1970,7 @@ type TextBoxOptions struct {
 //   bool  
 func (instance *TextBoxOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1982,9 +1982,9 @@ func (instance *TextBoxOptions) IsNull()  (bool,  error)  {
 // It corresponds to "Format Shape - Text Options - Text Box - Vertical Alignment" in Excel.
 // Returns:
 //   int32  
-func (instance *TextBoxOptions) GetShapeTextVerticalAlignment()  (ShapeTextVerticalAlignmentType,  error)  {
+func (instance *TextBoxOptions) GetVerticalAlignment()  (ShapeTextVerticalAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxOptions_GetShapeTextVerticalAlignment"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxOptions_GetVerticalAlignment"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2001,9 +2001,9 @@ func (instance *TextBoxOptions) GetShapeTextVerticalAlignment()  (ShapeTextVerti
 //   value - int32 
 // Returns:
 //   void  
-func (instance *TextBoxOptions) SetShapeTextVerticalAlignment(value ShapeTextVerticalAlignmentType)  error {
+func (instance *TextBoxOptions) SetVerticalAlignment(value ShapeTextVerticalAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxOptions_SetShapeTextVerticalAlignment"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxOptions_SetVerticalAlignment"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2016,7 +2016,7 @@ func (instance *TextBoxOptions) SetShapeTextVerticalAlignment(value ShapeTextVer
 //   bool  
 func (instance *TextBoxOptions) GetResizeToFitText()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxOptions_GetResizeToFitText"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxOptions_GetResizeToFitText"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2032,7 +2032,7 @@ func (instance *TextBoxOptions) GetResizeToFitText()  (bool,  error)  {
 //   void  
 func (instance *TextBoxOptions) SetResizeToFitText(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxOptions_SetResizeToFitText"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxOptions_SetResizeToFitText"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2044,9 +2044,9 @@ func (instance *TextBoxOptions) SetResizeToFitText(value bool)  error {
 // It corresponds to "Format Shape - Text Options - Text Box - Text direction" in Excel
 // Returns:
 //   int32  
-func (instance *TextBoxOptions) GetShapeTextDirection()  (TextVerticalType,  error)  {
+func (instance *TextBoxOptions) GetTextDirection()  (TextVerticalType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxOptions_GetShapeTextDirection"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextBoxOptions_GetTextDirection"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2064,9 +2064,9 @@ func (instance *TextBoxOptions) GetShapeTextDirection()  (TextVerticalType,  err
 //   value - int32 
 // Returns:
 //   void  
-func (instance *TextBoxOptions) SetShapeTextDirection(value TextVerticalType)  error {
+func (instance *TextBoxOptions) SetTextDirection(value TextVerticalType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextBoxOptions_SetShapeTextDirection"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextBoxOptions_SetTextDirection"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2195,7 +2195,7 @@ func (instance *TextBoxOptions) SetBottomMarginPt(value float64)  error {
 //   bool  
 func (instance *TextBoxOptions) GetAllowTextToOverflow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxOptions_GetAllowTextToOverflow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxOptions_GetAllowTextToOverflow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2211,7 +2211,7 @@ func (instance *TextBoxOptions) GetAllowTextToOverflow()  (bool,  error)  {
 //   void  
 func (instance *TextBoxOptions) SetAllowTextToOverflow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxOptions_SetAllowTextToOverflow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxOptions_SetAllowTextToOverflow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2226,7 +2226,7 @@ func (instance *TextBoxOptions) SetAllowTextToOverflow(value bool)  error {
 //   bool  
 func (instance *TextBoxOptions) GetWrapTextInShape()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxOptions_GetWrapTextInShape"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextBoxOptions_GetWrapTextInShape"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2244,7 +2244,7 @@ func (instance *TextBoxOptions) GetWrapTextInShape()  (bool,  error)  {
 //   void  
 func (instance *TextBoxOptions) SetWrapTextInShape(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextBoxOptions_SetWrapTextInShape"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextBoxOptions_SetWrapTextInShape"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2282,7 +2282,7 @@ func NewTextOptions(src *Font) ( *TextOptions, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_TextOptions"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_TextOptions"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		textoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(textoptions, DeleteTextOptions)
@@ -2299,7 +2299,7 @@ func NewTextOptions(src *Font) ( *TextOptions, error) {
 //   bool  
 func (instance *TextOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2313,7 +2313,7 @@ func (instance *TextOptions) IsNull()  (bool,  error)  {
 //   string  
 func (instance *TextOptions) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextOptions_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextOptions_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2329,7 +2329,7 @@ func (instance *TextOptions) GetName()  (string,  error)  {
 //   void  
 func (instance *TextOptions) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("TextOptions_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextOptions_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2342,7 +2342,7 @@ func (instance *TextOptions) SetName(value string)  error {
 //   int32  
 func (instance *TextOptions) GetLanguageCode()  (CountryCode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_GetLanguageCode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetLanguageCode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2361,7 +2361,7 @@ func (instance *TextOptions) GetLanguageCode()  (CountryCode,  error)  {
 //   void  
 func (instance *TextOptions) SetLanguageCode(value CountryCode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextOptions_SetLanguageCode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_SetLanguageCode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2374,7 +2374,7 @@ func (instance *TextOptions) SetLanguageCode(value CountryCode)  error {
 //   string  
 func (instance *TextOptions) GetLatinName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextOptions_GetLatinName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextOptions_GetLatinName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2390,7 +2390,7 @@ func (instance *TextOptions) GetLatinName()  (string,  error)  {
 //   void  
 func (instance *TextOptions) SetLatinName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("TextOptions_SetLatinName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextOptions_SetLatinName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2403,7 +2403,7 @@ func (instance *TextOptions) SetLatinName(value string)  error {
 //   string  
 func (instance *TextOptions) GetFarEastName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextOptions_GetFarEastName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextOptions_GetFarEastName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2419,7 +2419,7 @@ func (instance *TextOptions) GetFarEastName()  (string,  error)  {
 //   void  
 func (instance *TextOptions) SetFarEastName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("TextOptions_SetFarEastName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextOptions_SetFarEastName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2432,7 +2432,7 @@ func (instance *TextOptions) SetFarEastName(value string)  error {
 //   FillFormat  
 func (instance *TextOptions) GetFill()  (*FillFormat,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetFill"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextOptions_GetFill"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2446,9 +2446,9 @@ func (instance *TextOptions) GetFill()  (*FillFormat,  error)  {
 // Represents the outline format of the text.
 // Returns:
 //   LineFormat  
-func (instance *TextOptions) GetOutline()  (*LineFormat,  error)  {
+func (instance *TextOptions) GetLine()  (*LineFormat,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetOutline"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextOptions_GetLine"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2464,7 +2464,7 @@ func (instance *TextOptions) GetOutline()  (*LineFormat,  error)  {
 //   ShadowEffect  
 func (instance *TextOptions) GetShadow()  (*ShadowEffect,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetShadow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextOptions_GetShadow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2480,7 +2480,7 @@ func (instance *TextOptions) GetShadow()  (*ShadowEffect,  error)  {
 //   CellsColor  
 func (instance *TextOptions) GetUnderlineColor()  (*CellsColor,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetUnderlineColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextOptions_GetUnderlineColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2503,7 +2503,7 @@ func (instance *TextOptions) SetUnderlineColor(value *CellsColor)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextOptions_SetUnderlineColor"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("TextOptions_SetUnderlineColor"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2574,7 +2574,7 @@ func (instance *TextOptions) SetSpacing(value float64)  error {
 //   bool  
 func (instance *TextOptions) IsNormalizeHeights()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_IsNormalizeHeights"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextOptions_IsNormalizeHeights"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2590,7 +2590,7 @@ func (instance *TextOptions) IsNormalizeHeights()  (bool,  error)  {
 //   void  
 func (instance *TextOptions) SetIsNormalizeHeights(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextOptions_SetIsNormalizeHeights"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_SetIsNormalizeHeights"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2603,7 +2603,7 @@ func (instance *TextOptions) SetIsNormalizeHeights(value bool)  error {
 //   int32  
 func (instance *TextOptions) GetCapsType()  (TextCapsType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_GetCapsType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetCapsType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2622,7 +2622,7 @@ func (instance *TextOptions) GetCapsType()  (TextCapsType,  error)  {
 //   void  
 func (instance *TextOptions) SetCapsType(value TextCapsType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextOptions_SetCapsType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_SetCapsType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2630,12 +2630,28 @@ func (instance *TextOptions) SetCapsType(value TextCapsType)  error {
 
 	return nil 
 }
+// Gets the text information in the shape
+// Returns:
+//   TextBoxOptions  
+func (instance *TextOptions) GetTextbox()  (*TextBoxOptions,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextOptions_GetTextbox"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  nil, err
+	}
+	result := &TextBoxOptions{}
+	result.ptr = CGoReturnPtr.return_value 
+	 runtime.SetFinalizer(result, DeleteTextBoxOptions) 
+
+	return result, nil 
+}
 // Represent the character set.
 // Returns:
 //   int32  
 func (instance *TextOptions) GetCharset()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextOptions_GetCharset"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextOptions_GetCharset"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2651,7 +2667,7 @@ func (instance *TextOptions) GetCharset()  (int32,  error)  {
 //   void  
 func (instance *TextOptions) SetCharset(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TextOptions_SetCharset"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextOptions_SetCharset"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2664,7 +2680,7 @@ func (instance *TextOptions) SetCharset(value int32)  error {
 //   bool  
 func (instance *TextOptions) IsItalic()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_IsItalic"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextOptions_IsItalic"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2680,7 +2696,7 @@ func (instance *TextOptions) IsItalic()  (bool,  error)  {
 //   void  
 func (instance *TextOptions) SetIsItalic(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextOptions_SetIsItalic"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_SetIsItalic"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2693,7 +2709,7 @@ func (instance *TextOptions) SetIsItalic(value bool)  error {
 //   bool  
 func (instance *TextOptions) IsBold()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_IsBold"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextOptions_IsBold"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2709,7 +2725,7 @@ func (instance *TextOptions) IsBold()  (bool,  error)  {
 //   void  
 func (instance *TextOptions) SetIsBold(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextOptions_SetIsBold"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_SetIsBold"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2722,7 +2738,7 @@ func (instance *TextOptions) SetIsBold(value bool)  error {
 //   int32  
 func (instance *TextOptions) GetStrikeType()  (TextStrikeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_GetStrikeType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetStrikeType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2741,7 +2757,7 @@ func (instance *TextOptions) GetStrikeType()  (TextStrikeType,  error)  {
 //   void  
 func (instance *TextOptions) SetStrikeType(value TextStrikeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextOptions_SetStrikeType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_SetStrikeType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2754,7 +2770,7 @@ func (instance *TextOptions) SetStrikeType(value TextStrikeType)  error {
 //   bool  
 func (instance *TextOptions) IsStrikeout()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_IsStrikeout"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextOptions_IsStrikeout"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2770,7 +2786,7 @@ func (instance *TextOptions) IsStrikeout()  (bool,  error)  {
 //   void  
 func (instance *TextOptions) SetIsStrikeout(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextOptions_SetIsStrikeout"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_SetIsStrikeout"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2812,7 +2828,7 @@ func (instance *TextOptions) SetScriptOffset(value float64)  error {
 //   bool  
 func (instance *TextOptions) IsSuperscript()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_IsSuperscript"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextOptions_IsSuperscript"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2828,7 +2844,7 @@ func (instance *TextOptions) IsSuperscript()  (bool,  error)  {
 //   void  
 func (instance *TextOptions) SetIsSuperscript(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextOptions_SetIsSuperscript"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_SetIsSuperscript"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2841,7 +2857,7 @@ func (instance *TextOptions) SetIsSuperscript(value bool)  error {
 //   bool  
 func (instance *TextOptions) IsSubscript()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_IsSubscript"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextOptions_IsSubscript"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2857,7 +2873,7 @@ func (instance *TextOptions) IsSubscript()  (bool,  error)  {
 //   void  
 func (instance *TextOptions) SetIsSubscript(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextOptions_SetIsSubscript"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextOptions_SetIsSubscript"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2870,7 +2886,7 @@ func (instance *TextOptions) SetIsSubscript(value bool)  error {
 //   int32  
 func (instance *TextOptions) GetUnderline()  (FontUnderlineType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_GetUnderline"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetUnderline"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2889,7 +2905,7 @@ func (instance *TextOptions) GetUnderline()  (FontUnderlineType,  error)  {
 //   void  
 func (instance *TextOptions) SetUnderline(value FontUnderlineType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextOptions_SetUnderline"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_SetUnderline"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2931,7 +2947,7 @@ func (instance *TextOptions) SetDoubleSize(value float64)  error {
 //   int32  
 func (instance *TextOptions) GetSize()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextOptions_GetSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextOptions_GetSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2947,7 +2963,7 @@ func (instance *TextOptions) GetSize()  (int32,  error)  {
 //   void  
 func (instance *TextOptions) SetSize(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TextOptions_SetSize"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextOptions_SetSize"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2960,7 +2976,7 @@ func (instance *TextOptions) SetSize(value int32)  error {
 //   ThemeColor  
 func (instance *TextOptions) GetThemeColor()  (*ThemeColor,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetThemeColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextOptions_GetThemeColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2983,7 +2999,7 @@ func (instance *TextOptions) SetThemeColor(value *ThemeColor)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextOptions_SetThemeColor"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("TextOptions_SetThemeColor"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3026,7 +3042,7 @@ func (instance *TextOptions) SetColor(value *Color)  error {
 //   int32  
 func (instance *TextOptions) GetArgbColor()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextOptions_GetArgbColor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextOptions_GetArgbColor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3042,7 +3058,7 @@ func (instance *TextOptions) GetArgbColor()  (int32,  error)  {
 //   void  
 func (instance *TextOptions) SetArgbColor(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TextOptions_SetArgbColor"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextOptions_SetArgbColor"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3062,7 +3078,7 @@ func (instance *TextOptions) Equals(font *Font)  (bool,  error)  {
 	  font_ptr =font.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("TextOptions_Equals"), instance.ptr, font_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("TextOptions_Equals"), instance.ptr, font_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3076,7 +3092,7 @@ func (instance *TextOptions) Equals(font *Font)  (bool,  error)  {
 //   int32  
 func (instance *TextOptions) GetSchemeType()  (FontSchemeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_GetSchemeType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextOptions_GetSchemeType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3095,7 +3111,7 @@ func (instance *TextOptions) GetSchemeType()  (FontSchemeType,  error)  {
 //   void  
 func (instance *TextOptions) SetSchemeType(value FontSchemeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextOptions_SetSchemeType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextOptions_SetSchemeType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3108,7 +3124,7 @@ func (instance *TextOptions) SetSchemeType(value FontSchemeType)  error {
 //   string  
 func (instance *TextOptions) ToString()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextOptions_ToString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextOptions_ToString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3152,7 +3168,7 @@ func NewTextParagraph(src *FontSetting) ( *TextParagraph, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_TextParagraph"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_TextParagraph"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		textparagraph.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(textparagraph, DeleteTextParagraph)
@@ -3169,7 +3185,7 @@ func NewTextParagraph(src *FontSetting) ( *TextParagraph, error) {
 //   bool  
 func (instance *TextParagraph) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextParagraph_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextParagraph_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3183,7 +3199,7 @@ func (instance *TextParagraph) IsNull()  (bool,  error)  {
 //   Bullet  
 func (instance *TextParagraph) GetBullet()  (*Bullet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetBullet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextParagraph_GetBullet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3199,7 +3215,7 @@ func (instance *TextParagraph) GetBullet()  (*Bullet,  error)  {
 //   int32  
 func (instance *TextParagraph) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3216,7 +3232,7 @@ func (instance *TextParagraph) GetType()  (TextNodeType,  error)  {
 //   int32  
 func (instance *TextParagraph) GetLineSpaceSizeType()  (LineSpaceSizeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_GetLineSpaceSizeType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetLineSpaceSizeType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3235,7 +3251,7 @@ func (instance *TextParagraph) GetLineSpaceSizeType()  (LineSpaceSizeType,  erro
 //   void  
 func (instance *TextParagraph) SetLineSpaceSizeType(value LineSpaceSizeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextParagraph_SetLineSpaceSizeType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_SetLineSpaceSizeType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3277,7 +3293,7 @@ func (instance *TextParagraph) SetLineSpace(value float64)  error {
 //   int32  
 func (instance *TextParagraph) GetSpaceAfterSizeType()  (LineSpaceSizeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_GetSpaceAfterSizeType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetSpaceAfterSizeType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3296,7 +3312,7 @@ func (instance *TextParagraph) GetSpaceAfterSizeType()  (LineSpaceSizeType,  err
 //   void  
 func (instance *TextParagraph) SetSpaceAfterSizeType(value LineSpaceSizeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextParagraph_SetSpaceAfterSizeType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_SetSpaceAfterSizeType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3338,7 +3354,7 @@ func (instance *TextParagraph) SetSpaceAfter(value float64)  error {
 //   int32  
 func (instance *TextParagraph) GetSpaceBeforeSizeType()  (LineSpaceSizeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_GetSpaceBeforeSizeType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetSpaceBeforeSizeType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3357,7 +3373,7 @@ func (instance *TextParagraph) GetSpaceBeforeSizeType()  (LineSpaceSizeType,  er
 //   void  
 func (instance *TextParagraph) SetSpaceBeforeSizeType(value LineSpaceSizeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextParagraph_SetSpaceBeforeSizeType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_SetSpaceBeforeSizeType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3399,7 +3415,7 @@ func (instance *TextParagraph) SetSpaceBefore(value float64)  error {
 //   TextTabStopCollection  
 func (instance *TextParagraph) GetStops()  (*TextTabStopCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetStops"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextParagraph_GetStops"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3415,7 +3431,7 @@ func (instance *TextParagraph) GetStops()  (*TextTabStopCollection,  error)  {
 //   bool  
 func (instance *TextParagraph) IsLatinLineBreak()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextParagraph_IsLatinLineBreak"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextParagraph_IsLatinLineBreak"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3431,7 +3447,7 @@ func (instance *TextParagraph) IsLatinLineBreak()  (bool,  error)  {
 //   void  
 func (instance *TextParagraph) SetIsLatinLineBreak(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextParagraph_SetIsLatinLineBreak"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextParagraph_SetIsLatinLineBreak"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3444,7 +3460,7 @@ func (instance *TextParagraph) SetIsLatinLineBreak(value bool)  error {
 //   bool  
 func (instance *TextParagraph) IsEastAsianLineBreak()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextParagraph_IsEastAsianLineBreak"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextParagraph_IsEastAsianLineBreak"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3460,7 +3476,7 @@ func (instance *TextParagraph) IsEastAsianLineBreak()  (bool,  error)  {
 //   void  
 func (instance *TextParagraph) SetIsEastAsianLineBreak(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextParagraph_SetIsEastAsianLineBreak"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextParagraph_SetIsEastAsianLineBreak"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3473,7 +3489,7 @@ func (instance *TextParagraph) SetIsEastAsianLineBreak(value bool)  error {
 //   bool  
 func (instance *TextParagraph) IsHangingPunctuation()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextParagraph_IsHangingPunctuation"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextParagraph_IsHangingPunctuation"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3489,7 +3505,7 @@ func (instance *TextParagraph) IsHangingPunctuation()  (bool,  error)  {
 //   void  
 func (instance *TextParagraph) SetIsHangingPunctuation(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextParagraph_SetIsHangingPunctuation"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextParagraph_SetIsHangingPunctuation"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3590,7 +3606,7 @@ func (instance *TextParagraph) SetFirstLineIndent(value float64)  error {
 //   int32  
 func (instance *TextParagraph) GetFontAlignType()  (TextFontAlignType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_GetFontAlignType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetFontAlignType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3610,7 +3626,7 @@ func (instance *TextParagraph) GetFontAlignType()  (TextFontAlignType,  error)  
 //   void  
 func (instance *TextParagraph) SetFontAlignType(value TextFontAlignType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextParagraph_SetFontAlignType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_SetFontAlignType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3623,7 +3639,7 @@ func (instance *TextParagraph) SetFontAlignType(value TextFontAlignType)  error 
 //   int32  
 func (instance *TextParagraph) GetAlignmentType()  (TextAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_GetAlignmentType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetAlignmentType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3642,7 +3658,7 @@ func (instance *TextParagraph) GetAlignmentType()  (TextAlignmentType,  error)  
 //   void  
 func (instance *TextParagraph) SetAlignmentType(value TextAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextParagraph_SetAlignmentType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_SetAlignmentType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3685,7 +3701,7 @@ func (instance *TextParagraph) SetDefaultTabSize(value float64)  error {
 //   []FontSetting  
 func (instance *TextParagraph) GetChildren()  ([]FontSetting,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("TextParagraph_GetChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("TextParagraph_GetChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3706,7 +3722,7 @@ func (instance *TextParagraph) GetChildren()  ([]FontSetting,  error)  {
 //   int32  
 func (instance *TextParagraph) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextParagraph_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextParagraph_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3720,7 +3736,7 @@ func (instance *TextParagraph) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *TextParagraph) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextParagraph_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextParagraph_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3734,7 +3750,7 @@ func (instance *TextParagraph) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *TextParagraph) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextParagraph_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3752,7 +3768,7 @@ func (instance *TextParagraph) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *TextParagraph) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextParagraph_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextParagraph_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3765,7 +3781,7 @@ func (instance *TextParagraph) SetWordArtStyle(style PresetWordArtStyle)  error 
 //   TextOptions  
 func (instance *TextParagraph) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextParagraph_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextParagraph_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3807,7 +3823,7 @@ type TextParagraphCollection struct {
 //   bool  
 func (instance *TextParagraphCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextParagraphCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextParagraphCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3821,7 +3837,7 @@ func (instance *TextParagraphCollection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *TextParagraphCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextParagraphCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextParagraphCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3853,7 +3869,7 @@ func (instance *TextParagraphCollection) Get(index int32)  (*TextParagraph,  err
 //   unsafe.Pointer  
 func (instance *TextParagraphCollection) GetEnumerator()  (*TextParagraphEnumerator,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZAW(C.CString("TextParagraphCollection_GetEnumerator"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAX(C.CString("TextParagraphCollection_GetEnumerator"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3891,7 +3907,7 @@ type TextTabStop struct {
 //   bool  
 func (instance *TextTabStop) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextTabStop_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextTabStop_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3905,7 +3921,7 @@ func (instance *TextTabStop) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *TextTabStop) GetTabAlignment()  (TextTabAlignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextTabStop_GetTabAlignment"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextTabStop_GetTabAlignment"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3924,7 +3940,7 @@ func (instance *TextTabStop) GetTabAlignment()  (TextTabAlignmentType,  error)  
 //   void  
 func (instance *TextTabStop) SetTabAlignment(value TextTabAlignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextTabStop_SetTabAlignment"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextTabStop_SetTabAlignment"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3984,7 +4000,7 @@ type TextTabStopCollection struct {
 // Default constructor.
 func NewTextTabStopCollection() ( *TextTabStopCollection, error) {
 	texttabstopcollection := &TextTabStopCollection{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_TextTabStopCollection"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_TextTabStopCollection"),)
 	if CGoReturnPtr.error_no == 0 {
 		texttabstopcollection.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(texttabstopcollection, DeleteTextTabStopCollection)
@@ -4001,7 +4017,7 @@ func NewTextTabStopCollection() ( *TextTabStopCollection, error) {
 //   bool  
 func (instance *TextTabStopCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextTabStopCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextTabStopCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4018,7 +4034,7 @@ func (instance *TextTabStopCollection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *TextTabStopCollection) Add(tabalignment TextTabAlignmentType, tabposition float64)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZMR(C.CString("TextTabStopCollection_Add"), instance.ptr, C.int( int32(tabalignment)), C.double(tabposition))
+	CGoReturnPtr := C.CellsGoFunctoinZZMT(C.CString("TextTabStopCollection_Add"), instance.ptr, C.int( int32(tabalignment)), C.double(tabposition))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4050,7 +4066,7 @@ func (instance *TextTabStopCollection) Get(index int32)  (*TextTabStop,  error) 
 //   int32  
 func (instance *TextTabStopCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextTabStopCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextTabStopCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err

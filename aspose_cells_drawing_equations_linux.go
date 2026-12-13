@@ -627,7 +627,7 @@ func NewAccentEquationNode(src *EquationNode) ( *AccentEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_AccentEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_AccentEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		accentequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(accentequationnode, DeleteAccentEquationNode)
@@ -644,7 +644,7 @@ func NewAccentEquationNode(src *EquationNode) ( *AccentEquationNode, error) {
 //   bool  
 func (instance *AccentEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("AccentEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("AccentEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -660,7 +660,7 @@ func (instance *AccentEquationNode) IsNull()  (bool,  error)  {
 //   string  
 func (instance *AccentEquationNode) GetAccentCharacter()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("AccentEquationNode_GetAccentCharacter"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("AccentEquationNode_GetAccentCharacter"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -678,7 +678,7 @@ func (instance *AccentEquationNode) GetAccentCharacter()  (string,  error)  {
 //   void  
 func (instance *AccentEquationNode) SetAccentCharacter(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("AccentEquationNode_SetAccentCharacter"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("AccentEquationNode_SetAccentCharacter"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -691,7 +691,7 @@ func (instance *AccentEquationNode) SetAccentCharacter(value string)  error {
 //   int32  
 func (instance *AccentEquationNode) GetAccentCharacterType()  (EquationCombiningCharacterType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("AccentEquationNode_GetAccentCharacterType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("AccentEquationNode_GetAccentCharacterType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -710,7 +710,7 @@ func (instance *AccentEquationNode) GetAccentCharacterType()  (EquationCombining
 //   void  
 func (instance *AccentEquationNode) SetAccentCharacterType(value EquationCombiningCharacterType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("AccentEquationNode_SetAccentCharacterType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("AccentEquationNode_SetAccentCharacterType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -730,7 +730,7 @@ func (instance *AccentEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("AccentEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("AccentEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -744,7 +744,7 @@ func (instance *AccentEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *AccentEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("AccentEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("AccentEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -758,7 +758,7 @@ func (instance *AccentEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *AccentEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("AccentEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("AccentEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -772,7 +772,7 @@ func (instance *AccentEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *AccentEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("AccentEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("AccentEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -790,7 +790,7 @@ func (instance *AccentEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *AccentEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("AccentEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("AccentEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -803,7 +803,7 @@ func (instance *AccentEquationNode) SetWordArtStyle(style PresetWordArtStyle)  e
 //   TextOptions  
 func (instance *AccentEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("AccentEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("AccentEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -819,7 +819,7 @@ func (instance *AccentEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *AccentEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("AccentEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("AccentEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -836,7 +836,7 @@ func (instance *AccentEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *AccentEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("AccentEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("AccentEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -859,7 +859,7 @@ func (instance *AccentEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("AccentEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("AccentEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -872,7 +872,7 @@ func (instance *AccentEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *AccentEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("AccentEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("AccentEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -886,7 +886,7 @@ func (instance *AccentEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *AccentEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("AccentEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("AccentEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -921,7 +921,7 @@ func (instance *AccentEquationNode) AddChild_EquationNodeType(equationtype Equat
 //   EquationNode  
 func (instance *AccentEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("AccentEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("AccentEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -991,7 +991,7 @@ func (instance *AccentEquationNode) GetChild(index int32)  (*EquationNode,  erro
 //   void  
 func (instance *AccentEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("AccentEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("AccentEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1011,7 +1011,7 @@ func (instance *AccentEquationNode) RemoveChild_EquationNode(node *EquationNode)
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("AccentEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("AccentEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1024,7 +1024,7 @@ func (instance *AccentEquationNode) RemoveChild_EquationNode(node *EquationNode)
 //   void  
 func (instance *AccentEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("AccentEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("AccentEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1037,7 +1037,7 @@ func (instance *AccentEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *AccentEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("AccentEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("AccentEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1067,7 +1067,7 @@ func AccentEquationNode_CreateNode(equationtype EquationNodeType, workbook *Work
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("AccentEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("AccentEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1117,7 +1117,7 @@ func NewArrayEquationNode(src *EquationNode) ( *ArrayEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_ArrayEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_ArrayEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		arrayequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(arrayequationnode, DeleteArrayEquationNode)
@@ -1134,7 +1134,7 @@ func NewArrayEquationNode(src *EquationNode) ( *ArrayEquationNode, error) {
 //   bool  
 func (instance *ArrayEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ArrayEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ArrayEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1155,7 +1155,7 @@ func (instance *ArrayEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("ArrayEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("ArrayEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1169,7 +1169,7 @@ func (instance *ArrayEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *ArrayEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ArrayEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ArrayEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1183,7 +1183,7 @@ func (instance *ArrayEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *ArrayEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ArrayEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ArrayEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1197,7 +1197,7 @@ func (instance *ArrayEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *ArrayEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ArrayEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ArrayEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1215,7 +1215,7 @@ func (instance *ArrayEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *ArrayEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ArrayEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ArrayEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1228,7 +1228,7 @@ func (instance *ArrayEquationNode) SetWordArtStyle(style PresetWordArtStyle)  er
 //   TextOptions  
 func (instance *ArrayEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ArrayEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ArrayEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1244,7 +1244,7 @@ func (instance *ArrayEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *ArrayEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ArrayEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ArrayEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1261,7 +1261,7 @@ func (instance *ArrayEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *ArrayEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ArrayEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ArrayEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1284,7 +1284,7 @@ func (instance *ArrayEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ArrayEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("ArrayEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1297,7 +1297,7 @@ func (instance *ArrayEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *ArrayEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ArrayEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ArrayEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1311,7 +1311,7 @@ func (instance *ArrayEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *ArrayEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ArrayEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ArrayEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1346,7 +1346,7 @@ func (instance *ArrayEquationNode) AddChild_EquationNodeType(equationtype Equati
 //   EquationNode  
 func (instance *ArrayEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("ArrayEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("ArrayEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1416,7 +1416,7 @@ func (instance *ArrayEquationNode) GetChild(index int32)  (*EquationNode,  error
 //   void  
 func (instance *ArrayEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("ArrayEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ArrayEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1436,7 +1436,7 @@ func (instance *ArrayEquationNode) RemoveChild_EquationNode(node *EquationNode) 
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ArrayEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("ArrayEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1449,7 +1449,7 @@ func (instance *ArrayEquationNode) RemoveChild_EquationNode(node *EquationNode) 
 //   void  
 func (instance *ArrayEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("ArrayEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ArrayEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1462,7 +1462,7 @@ func (instance *ArrayEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *ArrayEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ArrayEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ArrayEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1492,7 +1492,7 @@ func ArrayEquationNode_CreateNode(equationtype EquationNodeType, workbook *Workb
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("ArrayEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("ArrayEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1542,7 +1542,7 @@ func NewBarEquationNode(src *EquationNode) ( *BarEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_BarEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_BarEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		barequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(barequationnode, DeleteBarEquationNode)
@@ -1559,7 +1559,7 @@ func NewBarEquationNode(src *EquationNode) ( *BarEquationNode, error) {
 //   bool  
 func (instance *BarEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("BarEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("BarEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1573,7 +1573,7 @@ func (instance *BarEquationNode) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *BarEquationNode) GetBarPosition()  (EquationCharacterPositionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BarEquationNode_GetBarPosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BarEquationNode_GetBarPosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1592,7 +1592,7 @@ func (instance *BarEquationNode) GetBarPosition()  (EquationCharacterPositionTyp
 //   void  
 func (instance *BarEquationNode) SetBarPosition(value EquationCharacterPositionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BarEquationNode_SetBarPosition"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BarEquationNode_SetBarPosition"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1612,7 +1612,7 @@ func (instance *BarEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("BarEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("BarEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1626,7 +1626,7 @@ func (instance *BarEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *BarEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("BarEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("BarEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1640,7 +1640,7 @@ func (instance *BarEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *BarEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("BarEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("BarEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1654,7 +1654,7 @@ func (instance *BarEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *BarEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BarEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BarEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1672,7 +1672,7 @@ func (instance *BarEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *BarEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BarEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BarEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1685,7 +1685,7 @@ func (instance *BarEquationNode) SetWordArtStyle(style PresetWordArtStyle)  erro
 //   TextOptions  
 func (instance *BarEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BarEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BarEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1701,7 +1701,7 @@ func (instance *BarEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *BarEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BarEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BarEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1718,7 +1718,7 @@ func (instance *BarEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *BarEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BarEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BarEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1741,7 +1741,7 @@ func (instance *BarEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BarEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("BarEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1754,7 +1754,7 @@ func (instance *BarEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *BarEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("BarEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BarEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1768,7 +1768,7 @@ func (instance *BarEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *BarEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("BarEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BarEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1803,7 +1803,7 @@ func (instance *BarEquationNode) AddChild_EquationNodeType(equationtype Equation
 //   EquationNode  
 func (instance *BarEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("BarEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("BarEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1873,7 +1873,7 @@ func (instance *BarEquationNode) GetChild(index int32)  (*EquationNode,  error) 
 //   void  
 func (instance *BarEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("BarEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("BarEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1893,7 +1893,7 @@ func (instance *BarEquationNode) RemoveChild_EquationNode(node *EquationNode)  e
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BarEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("BarEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1906,7 +1906,7 @@ func (instance *BarEquationNode) RemoveChild_EquationNode(node *EquationNode)  e
 //   void  
 func (instance *BarEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("BarEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("BarEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1919,7 +1919,7 @@ func (instance *BarEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *BarEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BarEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BarEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1949,7 +1949,7 @@ func BarEquationNode_CreateNode(equationtype EquationNodeType, workbook *Workboo
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("BarEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("BarEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1999,7 +1999,7 @@ func NewBorderBoxEquationNode(src *EquationNode) ( *BorderBoxEquationNode, error
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_BorderBoxEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_BorderBoxEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		borderboxequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(borderboxequationnode, DeleteBorderBoxEquationNode)
@@ -2016,7 +2016,7 @@ func NewBorderBoxEquationNode(src *EquationNode) ( *BorderBoxEquationNode, error
 //   bool  
 func (instance *BorderBoxEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("BorderBoxEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("BorderBoxEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2037,7 +2037,7 @@ func (instance *BorderBoxEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("BorderBoxEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("BorderBoxEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2051,7 +2051,7 @@ func (instance *BorderBoxEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *BorderBoxEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("BorderBoxEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("BorderBoxEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2065,7 +2065,7 @@ func (instance *BorderBoxEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *BorderBoxEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("BorderBoxEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("BorderBoxEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2079,7 +2079,7 @@ func (instance *BorderBoxEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *BorderBoxEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BorderBoxEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BorderBoxEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2097,7 +2097,7 @@ func (instance *BorderBoxEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *BorderBoxEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BorderBoxEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BorderBoxEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2110,7 +2110,7 @@ func (instance *BorderBoxEquationNode) SetWordArtStyle(style PresetWordArtStyle)
 //   TextOptions  
 func (instance *BorderBoxEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BorderBoxEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BorderBoxEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2126,7 +2126,7 @@ func (instance *BorderBoxEquationNode) GetTextOptions()  (*TextOptions,  error) 
 //   int32  
 func (instance *BorderBoxEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BorderBoxEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BorderBoxEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2143,7 +2143,7 @@ func (instance *BorderBoxEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *BorderBoxEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BorderBoxEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BorderBoxEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2166,7 +2166,7 @@ func (instance *BorderBoxEquationNode) SetParentNode(value *EquationNode)  error
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BorderBoxEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("BorderBoxEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2179,7 +2179,7 @@ func (instance *BorderBoxEquationNode) SetParentNode(value *EquationNode)  error
 //   string  
 func (instance *BorderBoxEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("BorderBoxEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BorderBoxEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2193,7 +2193,7 @@ func (instance *BorderBoxEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *BorderBoxEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("BorderBoxEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BorderBoxEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2228,7 +2228,7 @@ func (instance *BorderBoxEquationNode) AddChild_EquationNodeType(equationtype Eq
 //   EquationNode  
 func (instance *BorderBoxEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("BorderBoxEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("BorderBoxEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2298,7 +2298,7 @@ func (instance *BorderBoxEquationNode) GetChild(index int32)  (*EquationNode,  e
 //   void  
 func (instance *BorderBoxEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("BorderBoxEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("BorderBoxEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2318,7 +2318,7 @@ func (instance *BorderBoxEquationNode) RemoveChild_EquationNode(node *EquationNo
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BorderBoxEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("BorderBoxEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2331,7 +2331,7 @@ func (instance *BorderBoxEquationNode) RemoveChild_EquationNode(node *EquationNo
 //   void  
 func (instance *BorderBoxEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("BorderBoxEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("BorderBoxEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2344,7 +2344,7 @@ func (instance *BorderBoxEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *BorderBoxEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BorderBoxEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BorderBoxEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2374,7 +2374,7 @@ func BorderBoxEquationNode_CreateNode(equationtype EquationNodeType, workbook *W
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("BorderBoxEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("BorderBoxEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2424,7 +2424,7 @@ func NewBoxEquationNode(src *EquationNode) ( *BoxEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_BoxEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_BoxEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		boxequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(boxequationnode, DeleteBoxEquationNode)
@@ -2441,7 +2441,7 @@ func NewBoxEquationNode(src *EquationNode) ( *BoxEquationNode, error) {
 //   bool  
 func (instance *BoxEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("BoxEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("BoxEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2462,7 +2462,7 @@ func (instance *BoxEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("BoxEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("BoxEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2476,7 +2476,7 @@ func (instance *BoxEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *BoxEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("BoxEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("BoxEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2490,7 +2490,7 @@ func (instance *BoxEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *BoxEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("BoxEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("BoxEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2504,7 +2504,7 @@ func (instance *BoxEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *BoxEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BoxEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BoxEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2522,7 +2522,7 @@ func (instance *BoxEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *BoxEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BoxEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BoxEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2535,7 +2535,7 @@ func (instance *BoxEquationNode) SetWordArtStyle(style PresetWordArtStyle)  erro
 //   TextOptions  
 func (instance *BoxEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BoxEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BoxEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2551,7 +2551,7 @@ func (instance *BoxEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *BoxEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BoxEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BoxEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2568,7 +2568,7 @@ func (instance *BoxEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *BoxEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BoxEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BoxEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2591,7 +2591,7 @@ func (instance *BoxEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BoxEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("BoxEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2604,7 +2604,7 @@ func (instance *BoxEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *BoxEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("BoxEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BoxEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2618,7 +2618,7 @@ func (instance *BoxEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *BoxEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("BoxEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("BoxEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2653,7 +2653,7 @@ func (instance *BoxEquationNode) AddChild_EquationNodeType(equationtype Equation
 //   EquationNode  
 func (instance *BoxEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("BoxEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("BoxEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2723,7 +2723,7 @@ func (instance *BoxEquationNode) GetChild(index int32)  (*EquationNode,  error) 
 //   void  
 func (instance *BoxEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("BoxEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("BoxEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2743,7 +2743,7 @@ func (instance *BoxEquationNode) RemoveChild_EquationNode(node *EquationNode)  e
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("BoxEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("BoxEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2756,7 +2756,7 @@ func (instance *BoxEquationNode) RemoveChild_EquationNode(node *EquationNode)  e
 //   void  
 func (instance *BoxEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("BoxEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("BoxEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2769,7 +2769,7 @@ func (instance *BoxEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *BoxEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("BoxEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("BoxEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2799,7 +2799,7 @@ func BoxEquationNode_CreateNode(equationtype EquationNodeType, workbook *Workboo
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("BoxEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("BoxEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2850,7 +2850,7 @@ func NewDelimiterEquationNode(src *EquationNode) ( *DelimiterEquationNode, error
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_DelimiterEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_DelimiterEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		delimiterequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(delimiterequationnode, DeleteDelimiterEquationNode)
@@ -2867,7 +2867,7 @@ func NewDelimiterEquationNode(src *EquationNode) ( *DelimiterEquationNode, error
 //   bool  
 func (instance *DelimiterEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DelimiterEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DelimiterEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2881,7 +2881,7 @@ func (instance *DelimiterEquationNode) IsNull()  (bool,  error)  {
 //   string  
 func (instance *DelimiterEquationNode) GetBeginChar()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DelimiterEquationNode_GetBeginChar"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DelimiterEquationNode_GetBeginChar"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2897,7 +2897,7 @@ func (instance *DelimiterEquationNode) GetBeginChar()  (string,  error)  {
 //   void  
 func (instance *DelimiterEquationNode) SetBeginChar(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DelimiterEquationNode_SetBeginChar"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DelimiterEquationNode_SetBeginChar"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2910,7 +2910,7 @@ func (instance *DelimiterEquationNode) SetBeginChar(value string)  error {
 //   string  
 func (instance *DelimiterEquationNode) GetEndChar()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DelimiterEquationNode_GetEndChar"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DelimiterEquationNode_GetEndChar"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2926,7 +2926,7 @@ func (instance *DelimiterEquationNode) GetEndChar()  (string,  error)  {
 //   void  
 func (instance *DelimiterEquationNode) SetEndChar(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DelimiterEquationNode_SetEndChar"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DelimiterEquationNode_SetEndChar"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2939,7 +2939,7 @@ func (instance *DelimiterEquationNode) SetEndChar(value string)  error {
 //   bool  
 func (instance *DelimiterEquationNode) GetNaryGrow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DelimiterEquationNode_GetNaryGrow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DelimiterEquationNode_GetNaryGrow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2955,7 +2955,7 @@ func (instance *DelimiterEquationNode) GetNaryGrow()  (bool,  error)  {
 //   void  
 func (instance *DelimiterEquationNode) SetNaryGrow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DelimiterEquationNode_SetNaryGrow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DelimiterEquationNode_SetNaryGrow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2968,7 +2968,7 @@ func (instance *DelimiterEquationNode) SetNaryGrow(value bool)  error {
 //   string  
 func (instance *DelimiterEquationNode) GetSeparatorChar()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DelimiterEquationNode_GetSeparatorChar"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DelimiterEquationNode_GetSeparatorChar"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2984,7 +2984,7 @@ func (instance *DelimiterEquationNode) GetSeparatorChar()  (string,  error)  {
 //   void  
 func (instance *DelimiterEquationNode) SetSeparatorChar(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DelimiterEquationNode_SetSeparatorChar"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DelimiterEquationNode_SetSeparatorChar"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2997,7 +2997,7 @@ func (instance *DelimiterEquationNode) SetSeparatorChar(value string)  error {
 //   int32  
 func (instance *DelimiterEquationNode) GetDelimiterShape()  (EquationDelimiterShapeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DelimiterEquationNode_GetDelimiterShape"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DelimiterEquationNode_GetDelimiterShape"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3016,7 +3016,7 @@ func (instance *DelimiterEquationNode) GetDelimiterShape()  (EquationDelimiterSh
 //   void  
 func (instance *DelimiterEquationNode) SetDelimiterShape(value EquationDelimiterShapeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DelimiterEquationNode_SetDelimiterShape"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DelimiterEquationNode_SetDelimiterShape"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3036,7 +3036,7 @@ func (instance *DelimiterEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("DelimiterEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("DelimiterEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3050,7 +3050,7 @@ func (instance *DelimiterEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *DelimiterEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DelimiterEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DelimiterEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3064,7 +3064,7 @@ func (instance *DelimiterEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *DelimiterEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("DelimiterEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DelimiterEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3078,7 +3078,7 @@ func (instance *DelimiterEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *DelimiterEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DelimiterEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DelimiterEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3096,7 +3096,7 @@ func (instance *DelimiterEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *DelimiterEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DelimiterEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DelimiterEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3109,7 +3109,7 @@ func (instance *DelimiterEquationNode) SetWordArtStyle(style PresetWordArtStyle)
 //   TextOptions  
 func (instance *DelimiterEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DelimiterEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DelimiterEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3125,7 +3125,7 @@ func (instance *DelimiterEquationNode) GetTextOptions()  (*TextOptions,  error) 
 //   int32  
 func (instance *DelimiterEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DelimiterEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DelimiterEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3142,7 +3142,7 @@ func (instance *DelimiterEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *DelimiterEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DelimiterEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DelimiterEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3165,7 +3165,7 @@ func (instance *DelimiterEquationNode) SetParentNode(value *EquationNode)  error
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DelimiterEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("DelimiterEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3178,7 +3178,7 @@ func (instance *DelimiterEquationNode) SetParentNode(value *EquationNode)  error
 //   string  
 func (instance *DelimiterEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DelimiterEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DelimiterEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3192,7 +3192,7 @@ func (instance *DelimiterEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *DelimiterEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DelimiterEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DelimiterEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3227,7 +3227,7 @@ func (instance *DelimiterEquationNode) AddChild_EquationNodeType(equationtype Eq
 //   EquationNode  
 func (instance *DelimiterEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("DelimiterEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("DelimiterEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3297,7 +3297,7 @@ func (instance *DelimiterEquationNode) GetChild(index int32)  (*EquationNode,  e
 //   void  
 func (instance *DelimiterEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("DelimiterEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("DelimiterEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3317,7 +3317,7 @@ func (instance *DelimiterEquationNode) RemoveChild_EquationNode(node *EquationNo
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DelimiterEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("DelimiterEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3330,7 +3330,7 @@ func (instance *DelimiterEquationNode) RemoveChild_EquationNode(node *EquationNo
 //   void  
 func (instance *DelimiterEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("DelimiterEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("DelimiterEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3343,7 +3343,7 @@ func (instance *DelimiterEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *DelimiterEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DelimiterEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DelimiterEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3373,7 +3373,7 @@ func DelimiterEquationNode_CreateNode(equationtype EquationNodeType, workbook *W
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("DelimiterEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("DelimiterEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3426,7 +3426,7 @@ func NewEquationComponentNode(src *EquationNode) ( *EquationComponentNode, error
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_EquationComponentNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_EquationComponentNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		equationcomponentnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(equationcomponentnode, DeleteEquationComponentNode)
@@ -3443,7 +3443,7 @@ func NewEquationComponentNode(src *EquationNode) ( *EquationComponentNode, error
 //   bool  
 func (instance *EquationComponentNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EquationComponentNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EquationComponentNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3464,7 +3464,7 @@ func (instance *EquationComponentNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("EquationComponentNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("EquationComponentNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3478,7 +3478,7 @@ func (instance *EquationComponentNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *EquationComponentNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("EquationComponentNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EquationComponentNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3492,7 +3492,7 @@ func (instance *EquationComponentNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *EquationComponentNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("EquationComponentNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EquationComponentNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3506,7 +3506,7 @@ func (instance *EquationComponentNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *EquationComponentNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationComponentNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationComponentNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3524,7 +3524,7 @@ func (instance *EquationComponentNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *EquationComponentNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationComponentNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationComponentNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3537,7 +3537,7 @@ func (instance *EquationComponentNode) SetWordArtStyle(style PresetWordArtStyle)
 //   TextOptions  
 func (instance *EquationComponentNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationComponentNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationComponentNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3553,7 +3553,7 @@ func (instance *EquationComponentNode) GetTextOptions()  (*TextOptions,  error) 
 //   int32  
 func (instance *EquationComponentNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationComponentNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationComponentNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3570,7 +3570,7 @@ func (instance *EquationComponentNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *EquationComponentNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationComponentNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationComponentNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3593,7 +3593,7 @@ func (instance *EquationComponentNode) SetParentNode(value *EquationNode)  error
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationComponentNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("EquationComponentNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3606,7 +3606,7 @@ func (instance *EquationComponentNode) SetParentNode(value *EquationNode)  error
 //   string  
 func (instance *EquationComponentNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EquationComponentNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationComponentNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3620,7 +3620,7 @@ func (instance *EquationComponentNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *EquationComponentNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EquationComponentNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationComponentNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3655,7 +3655,7 @@ func (instance *EquationComponentNode) AddChild_EquationNodeType(equationtype Eq
 //   EquationNode  
 func (instance *EquationComponentNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("EquationComponentNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("EquationComponentNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3725,7 +3725,7 @@ func (instance *EquationComponentNode) GetChild(index int32)  (*EquationNode,  e
 //   void  
 func (instance *EquationComponentNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("EquationComponentNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("EquationComponentNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3745,7 +3745,7 @@ func (instance *EquationComponentNode) RemoveChild_EquationNode(node *EquationNo
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationComponentNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("EquationComponentNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3758,7 +3758,7 @@ func (instance *EquationComponentNode) RemoveChild_EquationNode(node *EquationNo
 //   void  
 func (instance *EquationComponentNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("EquationComponentNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("EquationComponentNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3771,7 +3771,7 @@ func (instance *EquationComponentNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *EquationComponentNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationComponentNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationComponentNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3801,7 +3801,7 @@ func EquationComponentNode_CreateNode(equationtype EquationNodeType, workbook *W
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("EquationComponentNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("EquationComponentNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3851,7 +3851,7 @@ func NewEquationNode(src *FontSetting) ( *EquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_EquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_EquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		equationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(equationnode, DeleteEquationNode)
@@ -3868,7 +3868,7 @@ func NewEquationNode(src *FontSetting) ( *EquationNode, error) {
 //   bool  
 func (instance *EquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3882,7 +3882,7 @@ func (instance *EquationNode) IsNull()  (bool,  error)  {
 //   EquationNode  
 func (instance *EquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3905,7 +3905,7 @@ func (instance *EquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("EquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3918,7 +3918,7 @@ func (instance *EquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *EquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3932,7 +3932,7 @@ func (instance *EquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *EquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3971,7 +3971,7 @@ func (instance *EquationNode) AddChild_EquationNode(node *EquationNode)  error {
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNode_AddChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("EquationNode_AddChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3987,7 +3987,7 @@ func (instance *EquationNode) AddChild_EquationNode(node *EquationNode)  error {
 //   EquationNode  
 func (instance *EquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("EquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("EquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4057,7 +4057,7 @@ func (instance *EquationNode) GetChild(index int32)  (*EquationNode,  error)  {
 //   void  
 func (instance *EquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("EquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("EquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4077,7 +4077,7 @@ func (instance *EquationNode) RemoveChild_EquationNode(node *EquationNode)  erro
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("EquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4092,7 +4092,7 @@ func (instance *EquationNode) RemoveChild_EquationNode(node *EquationNode)  erro
 //   void  
 func (instance *EquationNode) RemoveChild_Int(index int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("EquationNode_RemoveChild_Integer"), instance.ptr, C.int(index))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("EquationNode_RemoveChild_Integer"), instance.ptr, C.int(index))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4105,7 +4105,7 @@ func (instance *EquationNode) RemoveChild_Int(index int32)  error {
 //   void  
 func (instance *EquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("EquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("EquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4125,7 +4125,7 @@ func (instance *EquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("EquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("EquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4139,7 +4139,7 @@ func (instance *EquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *EquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4156,7 +4156,7 @@ func (instance *EquationNode) GetType()  (TextNodeType,  error)  {
 //   int32  
 func (instance *EquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4186,7 +4186,7 @@ func EquationNode_CreateNode(equationtype EquationNodeType, workbook *Workbook, 
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("EquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("EquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4202,7 +4202,7 @@ func EquationNode_CreateNode(equationtype EquationNodeType, workbook *Workbook, 
 //   int32  
 func (instance *EquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("EquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4216,7 +4216,7 @@ func (instance *EquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *EquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("EquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4230,7 +4230,7 @@ func (instance *EquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *EquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4248,7 +4248,7 @@ func (instance *EquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *EquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4261,7 +4261,7 @@ func (instance *EquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 //   TextOptions  
 func (instance *EquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4306,7 +4306,7 @@ func NewEquationNodeParagraph(src *EquationNode) ( *EquationNodeParagraph, error
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_EquationNodeParagraph"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_EquationNodeParagraph"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		equationnodeparagraph.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(equationnodeparagraph, DeleteEquationNodeParagraph)
@@ -4323,7 +4323,7 @@ func NewEquationNodeParagraph(src *EquationNode) ( *EquationNodeParagraph, error
 //   bool  
 func (instance *EquationNodeParagraph) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EquationNodeParagraph_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EquationNodeParagraph_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4337,7 +4337,7 @@ func (instance *EquationNodeParagraph) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *EquationNodeParagraph) GetJustification()  (EquationHorizontalJustificationType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationNodeParagraph_GetJustification"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNodeParagraph_GetJustification"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4356,7 +4356,7 @@ func (instance *EquationNodeParagraph) GetJustification()  (EquationHorizontalJu
 //   void  
 func (instance *EquationNodeParagraph) SetJustification(value EquationHorizontalJustificationType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationNodeParagraph_SetJustification"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationNodeParagraph_SetJustification"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4376,7 +4376,7 @@ func (instance *EquationNodeParagraph) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("EquationNodeParagraph_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("EquationNodeParagraph_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4390,7 +4390,7 @@ func (instance *EquationNodeParagraph) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *EquationNodeParagraph) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("EquationNodeParagraph_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EquationNodeParagraph_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4404,7 +4404,7 @@ func (instance *EquationNodeParagraph) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *EquationNodeParagraph) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("EquationNodeParagraph_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EquationNodeParagraph_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4418,7 +4418,7 @@ func (instance *EquationNodeParagraph) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *EquationNodeParagraph) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNodeParagraph_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNodeParagraph_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4436,7 +4436,7 @@ func (instance *EquationNodeParagraph) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *EquationNodeParagraph) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationNodeParagraph_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationNodeParagraph_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4449,7 +4449,7 @@ func (instance *EquationNodeParagraph) SetWordArtStyle(style PresetWordArtStyle)
 //   TextOptions  
 func (instance *EquationNodeParagraph) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNodeParagraph_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNodeParagraph_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4465,7 +4465,7 @@ func (instance *EquationNodeParagraph) GetTextOptions()  (*TextOptions,  error) 
 //   int32  
 func (instance *EquationNodeParagraph) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationNodeParagraph_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNodeParagraph_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4482,7 +4482,7 @@ func (instance *EquationNodeParagraph) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *EquationNodeParagraph) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNodeParagraph_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNodeParagraph_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4505,7 +4505,7 @@ func (instance *EquationNodeParagraph) SetParentNode(value *EquationNode)  error
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNodeParagraph_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("EquationNodeParagraph_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4518,7 +4518,7 @@ func (instance *EquationNodeParagraph) SetParentNode(value *EquationNode)  error
 //   string  
 func (instance *EquationNodeParagraph) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EquationNodeParagraph_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationNodeParagraph_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4532,7 +4532,7 @@ func (instance *EquationNodeParagraph) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *EquationNodeParagraph) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EquationNodeParagraph_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EquationNodeParagraph_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4567,7 +4567,7 @@ func (instance *EquationNodeParagraph) AddChild_EquationNodeType(equationtype Eq
 //   EquationNode  
 func (instance *EquationNodeParagraph) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("EquationNodeParagraph_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("EquationNodeParagraph_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4637,7 +4637,7 @@ func (instance *EquationNodeParagraph) GetChild(index int32)  (*EquationNode,  e
 //   void  
 func (instance *EquationNodeParagraph) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("EquationNodeParagraph_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("EquationNodeParagraph_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4657,7 +4657,7 @@ func (instance *EquationNodeParagraph) RemoveChild_EquationNode(node *EquationNo
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EquationNodeParagraph_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("EquationNodeParagraph_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4670,7 +4670,7 @@ func (instance *EquationNodeParagraph) RemoveChild_EquationNode(node *EquationNo
 //   void  
 func (instance *EquationNodeParagraph) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("EquationNodeParagraph_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("EquationNodeParagraph_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4683,7 +4683,7 @@ func (instance *EquationNodeParagraph) RemoveAllChildren()  error {
 //   int32  
 func (instance *EquationNodeParagraph) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EquationNodeParagraph_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EquationNodeParagraph_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4713,7 +4713,7 @@ func EquationNodeParagraph_CreateNode(equationtype EquationNodeType, workbook *W
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("EquationNodeParagraph_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("EquationNodeParagraph_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4763,7 +4763,7 @@ func NewFractionEquationNode(src *EquationNode) ( *FractionEquationNode, error) 
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_FractionEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_FractionEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		fractionequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(fractionequationnode, DeleteFractionEquationNode)
@@ -4780,7 +4780,7 @@ func NewFractionEquationNode(src *EquationNode) ( *FractionEquationNode, error) 
 //   bool  
 func (instance *FractionEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("FractionEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("FractionEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4794,7 +4794,7 @@ func (instance *FractionEquationNode) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *FractionEquationNode) GetFractionType()  (EquationFractionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("FractionEquationNode_GetFractionType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FractionEquationNode_GetFractionType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4813,7 +4813,7 @@ func (instance *FractionEquationNode) GetFractionType()  (EquationFractionType, 
 //   void  
 func (instance *FractionEquationNode) SetFractionType(value EquationFractionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FractionEquationNode_SetFractionType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("FractionEquationNode_SetFractionType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4833,7 +4833,7 @@ func (instance *FractionEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("FractionEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("FractionEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4847,7 +4847,7 @@ func (instance *FractionEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *FractionEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("FractionEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("FractionEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4861,7 +4861,7 @@ func (instance *FractionEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *FractionEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("FractionEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("FractionEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4875,7 +4875,7 @@ func (instance *FractionEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *FractionEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FractionEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FractionEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4893,7 +4893,7 @@ func (instance *FractionEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *FractionEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FractionEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("FractionEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4906,7 +4906,7 @@ func (instance *FractionEquationNode) SetWordArtStyle(style PresetWordArtStyle) 
 //   TextOptions  
 func (instance *FractionEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FractionEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FractionEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4922,7 +4922,7 @@ func (instance *FractionEquationNode) GetTextOptions()  (*TextOptions,  error)  
 //   int32  
 func (instance *FractionEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("FractionEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FractionEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4939,7 +4939,7 @@ func (instance *FractionEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *FractionEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FractionEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FractionEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4962,7 +4962,7 @@ func (instance *FractionEquationNode) SetParentNode(value *EquationNode)  error 
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FractionEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("FractionEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4975,7 +4975,7 @@ func (instance *FractionEquationNode) SetParentNode(value *EquationNode)  error 
 //   string  
 func (instance *FractionEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("FractionEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FractionEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4989,7 +4989,7 @@ func (instance *FractionEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *FractionEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("FractionEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FractionEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5024,7 +5024,7 @@ func (instance *FractionEquationNode) AddChild_EquationNodeType(equationtype Equ
 //   EquationNode  
 func (instance *FractionEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("FractionEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("FractionEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5094,7 +5094,7 @@ func (instance *FractionEquationNode) GetChild(index int32)  (*EquationNode,  er
 //   void  
 func (instance *FractionEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("FractionEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("FractionEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5114,7 +5114,7 @@ func (instance *FractionEquationNode) RemoveChild_EquationNode(node *EquationNod
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FractionEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("FractionEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5127,7 +5127,7 @@ func (instance *FractionEquationNode) RemoveChild_EquationNode(node *EquationNod
 //   void  
 func (instance *FractionEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("FractionEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("FractionEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5140,7 +5140,7 @@ func (instance *FractionEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *FractionEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("FractionEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FractionEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5170,7 +5170,7 @@ func FractionEquationNode_CreateNode(equationtype EquationNodeType, workbook *Wo
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("FractionEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("FractionEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5221,7 +5221,7 @@ func NewFunctionEquationNode(src *EquationNode) ( *FunctionEquationNode, error) 
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_FunctionEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_FunctionEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		functionequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(functionequationnode, DeleteFunctionEquationNode)
@@ -5238,7 +5238,7 @@ func NewFunctionEquationNode(src *EquationNode) ( *FunctionEquationNode, error) 
 //   bool  
 func (instance *FunctionEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("FunctionEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("FunctionEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5259,7 +5259,7 @@ func (instance *FunctionEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("FunctionEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("FunctionEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5273,7 +5273,7 @@ func (instance *FunctionEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *FunctionEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("FunctionEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("FunctionEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5287,7 +5287,7 @@ func (instance *FunctionEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *FunctionEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("FunctionEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("FunctionEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5301,7 +5301,7 @@ func (instance *FunctionEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *FunctionEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FunctionEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FunctionEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5319,7 +5319,7 @@ func (instance *FunctionEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *FunctionEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FunctionEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("FunctionEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5332,7 +5332,7 @@ func (instance *FunctionEquationNode) SetWordArtStyle(style PresetWordArtStyle) 
 //   TextOptions  
 func (instance *FunctionEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FunctionEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FunctionEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5348,7 +5348,7 @@ func (instance *FunctionEquationNode) GetTextOptions()  (*TextOptions,  error)  
 //   int32  
 func (instance *FunctionEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("FunctionEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FunctionEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5365,7 +5365,7 @@ func (instance *FunctionEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *FunctionEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FunctionEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FunctionEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5388,7 +5388,7 @@ func (instance *FunctionEquationNode) SetParentNode(value *EquationNode)  error 
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FunctionEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("FunctionEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5401,7 +5401,7 @@ func (instance *FunctionEquationNode) SetParentNode(value *EquationNode)  error 
 //   string  
 func (instance *FunctionEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("FunctionEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FunctionEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5415,7 +5415,7 @@ func (instance *FunctionEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *FunctionEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("FunctionEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("FunctionEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5450,7 +5450,7 @@ func (instance *FunctionEquationNode) AddChild_EquationNodeType(equationtype Equ
 //   EquationNode  
 func (instance *FunctionEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("FunctionEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("FunctionEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5520,7 +5520,7 @@ func (instance *FunctionEquationNode) GetChild(index int32)  (*EquationNode,  er
 //   void  
 func (instance *FunctionEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("FunctionEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("FunctionEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5540,7 +5540,7 @@ func (instance *FunctionEquationNode) RemoveChild_EquationNode(node *EquationNod
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("FunctionEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("FunctionEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5553,7 +5553,7 @@ func (instance *FunctionEquationNode) RemoveChild_EquationNode(node *EquationNod
 //   void  
 func (instance *FunctionEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("FunctionEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("FunctionEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5566,7 +5566,7 @@ func (instance *FunctionEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *FunctionEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("FunctionEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("FunctionEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5596,7 +5596,7 @@ func FunctionEquationNode_CreateNode(equationtype EquationNodeType, workbook *Wo
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("FunctionEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("FunctionEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5646,7 +5646,7 @@ func NewGroupCharacterEquationNode(src *EquationNode) ( *GroupCharacterEquationN
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_GroupCharacterEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_GroupCharacterEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		groupcharacterequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(groupcharacterequationnode, DeleteGroupCharacterEquationNode)
@@ -5663,7 +5663,7 @@ func NewGroupCharacterEquationNode(src *EquationNode) ( *GroupCharacterEquationN
 //   bool  
 func (instance *GroupCharacterEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("GroupCharacterEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("GroupCharacterEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5679,7 +5679,7 @@ func (instance *GroupCharacterEquationNode) IsNull()  (bool,  error)  {
 //   string  
 func (instance *GroupCharacterEquationNode) GetGroupChr()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("GroupCharacterEquationNode_GetGroupChr"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("GroupCharacterEquationNode_GetGroupChr"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5697,7 +5697,7 @@ func (instance *GroupCharacterEquationNode) GetGroupChr()  (string,  error)  {
 //   void  
 func (instance *GroupCharacterEquationNode) SetGroupChr(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("GroupCharacterEquationNode_SetGroupChr"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("GroupCharacterEquationNode_SetGroupChr"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5710,7 +5710,7 @@ func (instance *GroupCharacterEquationNode) SetGroupChr(value string)  error {
 //   int32  
 func (instance *GroupCharacterEquationNode) GetChrType()  (EquationCombiningCharacterType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("GroupCharacterEquationNode_GetChrType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("GroupCharacterEquationNode_GetChrType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5729,7 +5729,7 @@ func (instance *GroupCharacterEquationNode) GetChrType()  (EquationCombiningChar
 //   void  
 func (instance *GroupCharacterEquationNode) SetChrType(value EquationCombiningCharacterType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("GroupCharacterEquationNode_SetChrType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("GroupCharacterEquationNode_SetChrType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5742,7 +5742,7 @@ func (instance *GroupCharacterEquationNode) SetChrType(value EquationCombiningCh
 //   int32  
 func (instance *GroupCharacterEquationNode) GetPosition()  (EquationCharacterPositionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("GroupCharacterEquationNode_GetPosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("GroupCharacterEquationNode_GetPosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5761,7 +5761,7 @@ func (instance *GroupCharacterEquationNode) GetPosition()  (EquationCharacterPos
 //   void  
 func (instance *GroupCharacterEquationNode) SetPosition(value EquationCharacterPositionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("GroupCharacterEquationNode_SetPosition"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("GroupCharacterEquationNode_SetPosition"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5774,7 +5774,7 @@ func (instance *GroupCharacterEquationNode) SetPosition(value EquationCharacterP
 //   int32  
 func (instance *GroupCharacterEquationNode) GetVertJc()  (EquationCharacterPositionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("GroupCharacterEquationNode_GetVertJc"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("GroupCharacterEquationNode_GetVertJc"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5793,7 +5793,7 @@ func (instance *GroupCharacterEquationNode) GetVertJc()  (EquationCharacterPosit
 //   void  
 func (instance *GroupCharacterEquationNode) SetVertJc(value EquationCharacterPositionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("GroupCharacterEquationNode_SetVertJc"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("GroupCharacterEquationNode_SetVertJc"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5813,7 +5813,7 @@ func (instance *GroupCharacterEquationNode) Equals(obj *Object)  (bool,  error) 
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("GroupCharacterEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("GroupCharacterEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5827,7 +5827,7 @@ func (instance *GroupCharacterEquationNode) Equals(obj *Object)  (bool,  error) 
 //   int32  
 func (instance *GroupCharacterEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("GroupCharacterEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("GroupCharacterEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5841,7 +5841,7 @@ func (instance *GroupCharacterEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *GroupCharacterEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("GroupCharacterEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("GroupCharacterEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5855,7 +5855,7 @@ func (instance *GroupCharacterEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *GroupCharacterEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("GroupCharacterEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("GroupCharacterEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5873,7 +5873,7 @@ func (instance *GroupCharacterEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *GroupCharacterEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("GroupCharacterEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("GroupCharacterEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5886,7 +5886,7 @@ func (instance *GroupCharacterEquationNode) SetWordArtStyle(style PresetWordArtS
 //   TextOptions  
 func (instance *GroupCharacterEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("GroupCharacterEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("GroupCharacterEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5902,7 +5902,7 @@ func (instance *GroupCharacterEquationNode) GetTextOptions()  (*TextOptions,  er
 //   int32  
 func (instance *GroupCharacterEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("GroupCharacterEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("GroupCharacterEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5919,7 +5919,7 @@ func (instance *GroupCharacterEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *GroupCharacterEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("GroupCharacterEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("GroupCharacterEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5942,7 +5942,7 @@ func (instance *GroupCharacterEquationNode) SetParentNode(value *EquationNode)  
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("GroupCharacterEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("GroupCharacterEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5955,7 +5955,7 @@ func (instance *GroupCharacterEquationNode) SetParentNode(value *EquationNode)  
 //   string  
 func (instance *GroupCharacterEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("GroupCharacterEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("GroupCharacterEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5969,7 +5969,7 @@ func (instance *GroupCharacterEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *GroupCharacterEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("GroupCharacterEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("GroupCharacterEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6004,7 +6004,7 @@ func (instance *GroupCharacterEquationNode) AddChild_EquationNodeType(equationty
 //   EquationNode  
 func (instance *GroupCharacterEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("GroupCharacterEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("GroupCharacterEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6074,7 +6074,7 @@ func (instance *GroupCharacterEquationNode) GetChild(index int32)  (*EquationNod
 //   void  
 func (instance *GroupCharacterEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("GroupCharacterEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("GroupCharacterEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6094,7 +6094,7 @@ func (instance *GroupCharacterEquationNode) RemoveChild_EquationNode(node *Equat
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("GroupCharacterEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("GroupCharacterEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6107,7 +6107,7 @@ func (instance *GroupCharacterEquationNode) RemoveChild_EquationNode(node *Equat
 //   void  
 func (instance *GroupCharacterEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("GroupCharacterEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("GroupCharacterEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6120,7 +6120,7 @@ func (instance *GroupCharacterEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *GroupCharacterEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("GroupCharacterEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("GroupCharacterEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6150,7 +6150,7 @@ func GroupCharacterEquationNode_CreateNode(equationtype EquationNodeType, workbo
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("GroupCharacterEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("GroupCharacterEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6200,7 +6200,7 @@ func NewLimLowUppEquationNode(src *EquationNode) ( *LimLowUppEquationNode, error
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_LimLowUppEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_LimLowUppEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		limlowuppequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(limlowuppequationnode, DeleteLimLowUppEquationNode)
@@ -6217,7 +6217,7 @@ func NewLimLowUppEquationNode(src *EquationNode) ( *LimLowUppEquationNode, error
 //   bool  
 func (instance *LimLowUppEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("LimLowUppEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("LimLowUppEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6238,7 +6238,7 @@ func (instance *LimLowUppEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("LimLowUppEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("LimLowUppEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6252,7 +6252,7 @@ func (instance *LimLowUppEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *LimLowUppEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("LimLowUppEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LimLowUppEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6266,7 +6266,7 @@ func (instance *LimLowUppEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *LimLowUppEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("LimLowUppEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("LimLowUppEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6280,7 +6280,7 @@ func (instance *LimLowUppEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *LimLowUppEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LimLowUppEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("LimLowUppEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6298,7 +6298,7 @@ func (instance *LimLowUppEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *LimLowUppEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LimLowUppEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LimLowUppEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6311,7 +6311,7 @@ func (instance *LimLowUppEquationNode) SetWordArtStyle(style PresetWordArtStyle)
 //   TextOptions  
 func (instance *LimLowUppEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LimLowUppEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("LimLowUppEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6327,7 +6327,7 @@ func (instance *LimLowUppEquationNode) GetTextOptions()  (*TextOptions,  error) 
 //   int32  
 func (instance *LimLowUppEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LimLowUppEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LimLowUppEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6344,7 +6344,7 @@ func (instance *LimLowUppEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *LimLowUppEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LimLowUppEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("LimLowUppEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6367,7 +6367,7 @@ func (instance *LimLowUppEquationNode) SetParentNode(value *EquationNode)  error
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("LimLowUppEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("LimLowUppEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6380,7 +6380,7 @@ func (instance *LimLowUppEquationNode) SetParentNode(value *EquationNode)  error
 //   string  
 func (instance *LimLowUppEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("LimLowUppEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LimLowUppEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6394,7 +6394,7 @@ func (instance *LimLowUppEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *LimLowUppEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("LimLowUppEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("LimLowUppEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6429,7 +6429,7 @@ func (instance *LimLowUppEquationNode) AddChild_EquationNodeType(equationtype Eq
 //   EquationNode  
 func (instance *LimLowUppEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("LimLowUppEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("LimLowUppEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6499,7 +6499,7 @@ func (instance *LimLowUppEquationNode) GetChild(index int32)  (*EquationNode,  e
 //   void  
 func (instance *LimLowUppEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("LimLowUppEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("LimLowUppEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6519,7 +6519,7 @@ func (instance *LimLowUppEquationNode) RemoveChild_EquationNode(node *EquationNo
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("LimLowUppEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("LimLowUppEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6532,7 +6532,7 @@ func (instance *LimLowUppEquationNode) RemoveChild_EquationNode(node *EquationNo
 //   void  
 func (instance *LimLowUppEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("LimLowUppEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("LimLowUppEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6545,7 +6545,7 @@ func (instance *LimLowUppEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *LimLowUppEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("LimLowUppEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("LimLowUppEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6575,7 +6575,7 @@ func LimLowUppEquationNode_CreateNode(equationtype EquationNodeType, workbook *W
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("LimLowUppEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("LimLowUppEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6625,7 +6625,7 @@ func NewMathematicalEquationNode(src *EquationNode) ( *MathematicalEquationNode,
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_MathematicalEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_MathematicalEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		mathematicalequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(mathematicalequationnode, DeleteMathematicalEquationNode)
@@ -6642,7 +6642,7 @@ func NewMathematicalEquationNode(src *EquationNode) ( *MathematicalEquationNode,
 //   bool  
 func (instance *MathematicalEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("MathematicalEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("MathematicalEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6663,7 +6663,7 @@ func (instance *MathematicalEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("MathematicalEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("MathematicalEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6677,7 +6677,7 @@ func (instance *MathematicalEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *MathematicalEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("MathematicalEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("MathematicalEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6691,7 +6691,7 @@ func (instance *MathematicalEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *MathematicalEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("MathematicalEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("MathematicalEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6705,7 +6705,7 @@ func (instance *MathematicalEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *MathematicalEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MathematicalEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MathematicalEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6723,7 +6723,7 @@ func (instance *MathematicalEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *MathematicalEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("MathematicalEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("MathematicalEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6736,7 +6736,7 @@ func (instance *MathematicalEquationNode) SetWordArtStyle(style PresetWordArtSty
 //   TextOptions  
 func (instance *MathematicalEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MathematicalEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MathematicalEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6752,7 +6752,7 @@ func (instance *MathematicalEquationNode) GetTextOptions()  (*TextOptions,  erro
 //   int32  
 func (instance *MathematicalEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("MathematicalEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MathematicalEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6769,7 +6769,7 @@ func (instance *MathematicalEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *MathematicalEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MathematicalEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MathematicalEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6792,7 +6792,7 @@ func (instance *MathematicalEquationNode) SetParentNode(value *EquationNode)  er
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MathematicalEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("MathematicalEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6805,7 +6805,7 @@ func (instance *MathematicalEquationNode) SetParentNode(value *EquationNode)  er
 //   string  
 func (instance *MathematicalEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("MathematicalEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("MathematicalEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6819,7 +6819,7 @@ func (instance *MathematicalEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *MathematicalEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("MathematicalEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("MathematicalEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6854,7 +6854,7 @@ func (instance *MathematicalEquationNode) AddChild_EquationNodeType(equationtype
 //   EquationNode  
 func (instance *MathematicalEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("MathematicalEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("MathematicalEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6924,7 +6924,7 @@ func (instance *MathematicalEquationNode) GetChild(index int32)  (*EquationNode,
 //   void  
 func (instance *MathematicalEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("MathematicalEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("MathematicalEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6944,7 +6944,7 @@ func (instance *MathematicalEquationNode) RemoveChild_EquationNode(node *Equatio
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MathematicalEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("MathematicalEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6957,7 +6957,7 @@ func (instance *MathematicalEquationNode) RemoveChild_EquationNode(node *Equatio
 //   void  
 func (instance *MathematicalEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("MathematicalEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("MathematicalEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6970,7 +6970,7 @@ func (instance *MathematicalEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *MathematicalEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("MathematicalEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MathematicalEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7000,7 +7000,7 @@ func MathematicalEquationNode_CreateNode(equationtype EquationNodeType, workbook
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("MathematicalEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("MathematicalEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7050,7 +7050,7 @@ func NewMatrixEquationNode(src *EquationNode) ( *MatrixEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_MatrixEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_MatrixEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		matrixequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(matrixequationnode, DeleteMatrixEquationNode)
@@ -7067,7 +7067,7 @@ func NewMatrixEquationNode(src *EquationNode) ( *MatrixEquationNode, error) {
 //   bool  
 func (instance *MatrixEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("MatrixEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("MatrixEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7081,7 +7081,7 @@ func (instance *MatrixEquationNode) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *MatrixEquationNode) GetBaseJc()  (EquationVerticalJustificationType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("MatrixEquationNode_GetBaseJc"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MatrixEquationNode_GetBaseJc"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7100,7 +7100,7 @@ func (instance *MatrixEquationNode) GetBaseJc()  (EquationVerticalJustificationT
 //   void  
 func (instance *MatrixEquationNode) SetBaseJc(value EquationVerticalJustificationType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("MatrixEquationNode_SetBaseJc"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("MatrixEquationNode_SetBaseJc"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7113,7 +7113,7 @@ func (instance *MatrixEquationNode) SetBaseJc(value EquationVerticalJustificatio
 //   bool  
 func (instance *MatrixEquationNode) IsHidePlaceholder()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("MatrixEquationNode_IsHidePlaceholder"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("MatrixEquationNode_IsHidePlaceholder"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7129,7 +7129,7 @@ func (instance *MatrixEquationNode) IsHidePlaceholder()  (bool,  error)  {
 //   void  
 func (instance *MatrixEquationNode) SetIsHidePlaceholder(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("MatrixEquationNode_SetIsHidePlaceholder"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("MatrixEquationNode_SetIsHidePlaceholder"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7149,7 +7149,7 @@ func (instance *MatrixEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("MatrixEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("MatrixEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7163,7 +7163,7 @@ func (instance *MatrixEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *MatrixEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("MatrixEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("MatrixEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7177,7 +7177,7 @@ func (instance *MatrixEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *MatrixEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("MatrixEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("MatrixEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7191,7 +7191,7 @@ func (instance *MatrixEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *MatrixEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MatrixEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MatrixEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7209,7 +7209,7 @@ func (instance *MatrixEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *MatrixEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("MatrixEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("MatrixEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7222,7 +7222,7 @@ func (instance *MatrixEquationNode) SetWordArtStyle(style PresetWordArtStyle)  e
 //   TextOptions  
 func (instance *MatrixEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MatrixEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MatrixEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7238,7 +7238,7 @@ func (instance *MatrixEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *MatrixEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("MatrixEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MatrixEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7255,7 +7255,7 @@ func (instance *MatrixEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *MatrixEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MatrixEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MatrixEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7278,7 +7278,7 @@ func (instance *MatrixEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MatrixEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("MatrixEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7291,7 +7291,7 @@ func (instance *MatrixEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *MatrixEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("MatrixEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("MatrixEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7305,7 +7305,7 @@ func (instance *MatrixEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *MatrixEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("MatrixEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("MatrixEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7340,7 +7340,7 @@ func (instance *MatrixEquationNode) AddChild_EquationNodeType(equationtype Equat
 //   EquationNode  
 func (instance *MatrixEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("MatrixEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("MatrixEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7410,7 +7410,7 @@ func (instance *MatrixEquationNode) GetChild(index int32)  (*EquationNode,  erro
 //   void  
 func (instance *MatrixEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("MatrixEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("MatrixEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7430,7 +7430,7 @@ func (instance *MatrixEquationNode) RemoveChild_EquationNode(node *EquationNode)
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("MatrixEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("MatrixEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7443,7 +7443,7 @@ func (instance *MatrixEquationNode) RemoveChild_EquationNode(node *EquationNode)
 //   void  
 func (instance *MatrixEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("MatrixEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("MatrixEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7456,7 +7456,7 @@ func (instance *MatrixEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *MatrixEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("MatrixEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("MatrixEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7486,7 +7486,7 @@ func MatrixEquationNode_CreateNode(equationtype EquationNodeType, workbook *Work
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("MatrixEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("MatrixEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7536,7 +7536,7 @@ func NewNaryEquationNode(src *EquationNode) ( *NaryEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_NaryEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_NaryEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		naryequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(naryequationnode, DeleteNaryEquationNode)
@@ -7553,7 +7553,7 @@ func NewNaryEquationNode(src *EquationNode) ( *NaryEquationNode, error) {
 //   bool  
 func (instance *NaryEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NaryEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NaryEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7567,7 +7567,7 @@ func (instance *NaryEquationNode) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *NaryEquationNode) IsHideSubscript()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NaryEquationNode_IsHideSubscript"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NaryEquationNode_IsHideSubscript"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7583,7 +7583,7 @@ func (instance *NaryEquationNode) IsHideSubscript()  (bool,  error)  {
 //   void  
 func (instance *NaryEquationNode) SetIsHideSubscript(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NaryEquationNode_SetIsHideSubscript"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NaryEquationNode_SetIsHideSubscript"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7596,7 +7596,7 @@ func (instance *NaryEquationNode) SetIsHideSubscript(value bool)  error {
 //   bool  
 func (instance *NaryEquationNode) IsHideSuperscript()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NaryEquationNode_IsHideSuperscript"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NaryEquationNode_IsHideSuperscript"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7612,7 +7612,7 @@ func (instance *NaryEquationNode) IsHideSuperscript()  (bool,  error)  {
 //   void  
 func (instance *NaryEquationNode) SetIsHideSuperscript(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NaryEquationNode_SetIsHideSuperscript"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NaryEquationNode_SetIsHideSuperscript"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7625,7 +7625,7 @@ func (instance *NaryEquationNode) SetIsHideSuperscript(value bool)  error {
 //   int32  
 func (instance *NaryEquationNode) GetLimitLocation()  (EquationLimitLocationType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NaryEquationNode_GetLimitLocation"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NaryEquationNode_GetLimitLocation"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7644,7 +7644,7 @@ func (instance *NaryEquationNode) GetLimitLocation()  (EquationLimitLocationType
 //   void  
 func (instance *NaryEquationNode) SetLimitLocation(value EquationLimitLocationType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NaryEquationNode_SetLimitLocation"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NaryEquationNode_SetLimitLocation"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7659,7 +7659,7 @@ func (instance *NaryEquationNode) SetLimitLocation(value EquationLimitLocationTy
 //   string  
 func (instance *NaryEquationNode) GetNaryOperator()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("NaryEquationNode_GetNaryOperator"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NaryEquationNode_GetNaryOperator"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7677,7 +7677,7 @@ func (instance *NaryEquationNode) GetNaryOperator()  (string,  error)  {
 //   void  
 func (instance *NaryEquationNode) SetNaryOperator(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("NaryEquationNode_SetNaryOperator"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("NaryEquationNode_SetNaryOperator"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7690,7 +7690,7 @@ func (instance *NaryEquationNode) SetNaryOperator(value string)  error {
 //   int32  
 func (instance *NaryEquationNode) GetNaryOperatorType()  (EquationMathematicalOperatorType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NaryEquationNode_GetNaryOperatorType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NaryEquationNode_GetNaryOperatorType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7709,7 +7709,7 @@ func (instance *NaryEquationNode) GetNaryOperatorType()  (EquationMathematicalOp
 //   void  
 func (instance *NaryEquationNode) SetNaryOperatorType(value EquationMathematicalOperatorType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NaryEquationNode_SetNaryOperatorType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NaryEquationNode_SetNaryOperatorType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7722,7 +7722,7 @@ func (instance *NaryEquationNode) SetNaryOperatorType(value EquationMathematical
 //   bool  
 func (instance *NaryEquationNode) GetNaryGrow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NaryEquationNode_GetNaryGrow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NaryEquationNode_GetNaryGrow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7738,7 +7738,7 @@ func (instance *NaryEquationNode) GetNaryGrow()  (bool,  error)  {
 //   void  
 func (instance *NaryEquationNode) SetNaryGrow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NaryEquationNode_SetNaryGrow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NaryEquationNode_SetNaryGrow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7758,7 +7758,7 @@ func (instance *NaryEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("NaryEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("NaryEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7772,7 +7772,7 @@ func (instance *NaryEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *NaryEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("NaryEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NaryEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7786,7 +7786,7 @@ func (instance *NaryEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *NaryEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("NaryEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NaryEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7800,7 +7800,7 @@ func (instance *NaryEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *NaryEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NaryEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NaryEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7818,7 +7818,7 @@ func (instance *NaryEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *NaryEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NaryEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NaryEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7831,7 +7831,7 @@ func (instance *NaryEquationNode) SetWordArtStyle(style PresetWordArtStyle)  err
 //   TextOptions  
 func (instance *NaryEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NaryEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NaryEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7847,7 +7847,7 @@ func (instance *NaryEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *NaryEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NaryEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NaryEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7864,7 +7864,7 @@ func (instance *NaryEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *NaryEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NaryEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NaryEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7887,7 +7887,7 @@ func (instance *NaryEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NaryEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("NaryEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7900,7 +7900,7 @@ func (instance *NaryEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *NaryEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("NaryEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NaryEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7914,7 +7914,7 @@ func (instance *NaryEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *NaryEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("NaryEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NaryEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7949,7 +7949,7 @@ func (instance *NaryEquationNode) AddChild_EquationNodeType(equationtype Equatio
 //   EquationNode  
 func (instance *NaryEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("NaryEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("NaryEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8019,7 +8019,7 @@ func (instance *NaryEquationNode) GetChild(index int32)  (*EquationNode,  error)
 //   void  
 func (instance *NaryEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("NaryEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("NaryEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8039,7 +8039,7 @@ func (instance *NaryEquationNode) RemoveChild_EquationNode(node *EquationNode)  
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NaryEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("NaryEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8052,7 +8052,7 @@ func (instance *NaryEquationNode) RemoveChild_EquationNode(node *EquationNode)  
 //   void  
 func (instance *NaryEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("NaryEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("NaryEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8065,7 +8065,7 @@ func (instance *NaryEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *NaryEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NaryEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NaryEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8095,7 +8095,7 @@ func NaryEquationNode_CreateNode(equationtype EquationNodeType, workbook *Workbo
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("NaryEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("NaryEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8145,7 +8145,7 @@ func NewRadicalEquationNode(src *EquationNode) ( *RadicalEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RadicalEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RadicalEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		radicalequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(radicalequationnode, DeleteRadicalEquationNode)
@@ -8162,7 +8162,7 @@ func NewRadicalEquationNode(src *EquationNode) ( *RadicalEquationNode, error) {
 //   bool  
 func (instance *RadicalEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadicalEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadicalEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8176,7 +8176,7 @@ func (instance *RadicalEquationNode) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *RadicalEquationNode) IsDegHide()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadicalEquationNode_IsDegHide"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RadicalEquationNode_IsDegHide"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8192,7 +8192,7 @@ func (instance *RadicalEquationNode) IsDegHide()  (bool,  error)  {
 //   void  
 func (instance *RadicalEquationNode) SetIsDegHide(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadicalEquationNode_SetIsDegHide"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RadicalEquationNode_SetIsDegHide"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8212,7 +8212,7 @@ func (instance *RadicalEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("RadicalEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("RadicalEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8226,7 +8226,7 @@ func (instance *RadicalEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *RadicalEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RadicalEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadicalEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8240,7 +8240,7 @@ func (instance *RadicalEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *RadicalEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RadicalEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RadicalEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8254,7 +8254,7 @@ func (instance *RadicalEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *RadicalEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadicalEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RadicalEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8272,7 +8272,7 @@ func (instance *RadicalEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *RadicalEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadicalEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadicalEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8285,7 +8285,7 @@ func (instance *RadicalEquationNode) SetWordArtStyle(style PresetWordArtStyle)  
 //   TextOptions  
 func (instance *RadicalEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadicalEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RadicalEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8301,7 +8301,7 @@ func (instance *RadicalEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *RadicalEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadicalEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadicalEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8318,7 +8318,7 @@ func (instance *RadicalEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *RadicalEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadicalEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RadicalEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8341,7 +8341,7 @@ func (instance *RadicalEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RadicalEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("RadicalEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8354,7 +8354,7 @@ func (instance *RadicalEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *RadicalEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadicalEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadicalEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8368,7 +8368,7 @@ func (instance *RadicalEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *RadicalEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RadicalEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RadicalEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8403,7 +8403,7 @@ func (instance *RadicalEquationNode) AddChild_EquationNodeType(equationtype Equa
 //   EquationNode  
 func (instance *RadicalEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("RadicalEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("RadicalEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8473,7 +8473,7 @@ func (instance *RadicalEquationNode) GetChild(index int32)  (*EquationNode,  err
 //   void  
 func (instance *RadicalEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("RadicalEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("RadicalEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8493,7 +8493,7 @@ func (instance *RadicalEquationNode) RemoveChild_EquationNode(node *EquationNode
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RadicalEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("RadicalEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8506,7 +8506,7 @@ func (instance *RadicalEquationNode) RemoveChild_EquationNode(node *EquationNode
 //   void  
 func (instance *RadicalEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("RadicalEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("RadicalEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8519,7 +8519,7 @@ func (instance *RadicalEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *RadicalEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RadicalEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RadicalEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8549,7 +8549,7 @@ func RadicalEquationNode_CreateNode(equationtype EquationNodeType, workbook *Wor
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("RadicalEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("RadicalEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8600,7 +8600,7 @@ func NewSubSupEquationNode(src *EquationNode) ( *SubSupEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_SubSupEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_SubSupEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		subsupequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(subsupequationnode, DeleteSubSupEquationNode)
@@ -8617,7 +8617,7 @@ func NewSubSupEquationNode(src *EquationNode) ( *SubSupEquationNode, error) {
 //   bool  
 func (instance *SubSupEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SubSupEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SubSupEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8638,7 +8638,7 @@ func (instance *SubSupEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("SubSupEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("SubSupEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8652,7 +8652,7 @@ func (instance *SubSupEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *SubSupEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SubSupEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SubSupEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8666,7 +8666,7 @@ func (instance *SubSupEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *SubSupEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SubSupEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SubSupEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8680,7 +8680,7 @@ func (instance *SubSupEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *SubSupEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SubSupEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SubSupEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8698,7 +8698,7 @@ func (instance *SubSupEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *SubSupEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SubSupEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SubSupEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8711,7 +8711,7 @@ func (instance *SubSupEquationNode) SetWordArtStyle(style PresetWordArtStyle)  e
 //   TextOptions  
 func (instance *SubSupEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SubSupEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SubSupEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8727,7 +8727,7 @@ func (instance *SubSupEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *SubSupEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SubSupEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SubSupEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8744,7 +8744,7 @@ func (instance *SubSupEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *SubSupEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SubSupEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SubSupEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8767,7 +8767,7 @@ func (instance *SubSupEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SubSupEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("SubSupEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8780,7 +8780,7 @@ func (instance *SubSupEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *SubSupEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SubSupEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SubSupEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8794,7 +8794,7 @@ func (instance *SubSupEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *SubSupEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SubSupEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SubSupEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8829,7 +8829,7 @@ func (instance *SubSupEquationNode) AddChild_EquationNodeType(equationtype Equat
 //   EquationNode  
 func (instance *SubSupEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("SubSupEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("SubSupEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8899,7 +8899,7 @@ func (instance *SubSupEquationNode) GetChild(index int32)  (*EquationNode,  erro
 //   void  
 func (instance *SubSupEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("SubSupEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SubSupEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8919,7 +8919,7 @@ func (instance *SubSupEquationNode) RemoveChild_EquationNode(node *EquationNode)
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SubSupEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("SubSupEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8932,7 +8932,7 @@ func (instance *SubSupEquationNode) RemoveChild_EquationNode(node *EquationNode)
 //   void  
 func (instance *SubSupEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("SubSupEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SubSupEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8945,7 +8945,7 @@ func (instance *SubSupEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *SubSupEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SubSupEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SubSupEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8975,7 +8975,7 @@ func SubSupEquationNode_CreateNode(equationtype EquationNodeType, workbook *Work
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("SubSupEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("SubSupEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9026,7 +9026,7 @@ func NewTextRunEquationNode(src *EquationNode) ( *TextRunEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_TextRunEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_TextRunEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		textrunequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(textrunequationnode, DeleteTextRunEquationNode)
@@ -9043,7 +9043,7 @@ func NewTextRunEquationNode(src *EquationNode) ( *TextRunEquationNode, error) {
 //   bool  
 func (instance *TextRunEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TextRunEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TextRunEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9057,7 +9057,7 @@ func (instance *TextRunEquationNode) IsNull()  (bool,  error)  {
 //   string  
 func (instance *TextRunEquationNode) GetText()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextRunEquationNode_GetText"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextRunEquationNode_GetText"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -9073,7 +9073,7 @@ func (instance *TextRunEquationNode) GetText()  (string,  error)  {
 //   void  
 func (instance *TextRunEquationNode) SetText(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("TextRunEquationNode_SetText"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextRunEquationNode_SetText"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9093,7 +9093,7 @@ func (instance *TextRunEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("TextRunEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("TextRunEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9107,7 +9107,7 @@ func (instance *TextRunEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *TextRunEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextRunEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextRunEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9121,7 +9121,7 @@ func (instance *TextRunEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *TextRunEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TextRunEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TextRunEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9135,7 +9135,7 @@ func (instance *TextRunEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *TextRunEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextRunEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextRunEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9153,7 +9153,7 @@ func (instance *TextRunEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *TextRunEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextRunEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextRunEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9166,7 +9166,7 @@ func (instance *TextRunEquationNode) SetWordArtStyle(style PresetWordArtStyle)  
 //   TextOptions  
 func (instance *TextRunEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextRunEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextRunEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9182,7 +9182,7 @@ func (instance *TextRunEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *TextRunEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextRunEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextRunEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9199,7 +9199,7 @@ func (instance *TextRunEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *TextRunEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextRunEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextRunEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9222,7 +9222,7 @@ func (instance *TextRunEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextRunEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("TextRunEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9235,7 +9235,7 @@ func (instance *TextRunEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *TextRunEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextRunEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextRunEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -9249,7 +9249,7 @@ func (instance *TextRunEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *TextRunEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TextRunEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TextRunEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -9284,7 +9284,7 @@ func (instance *TextRunEquationNode) AddChild_EquationNodeType(equationtype Equa
 //   EquationNode  
 func (instance *TextRunEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("TextRunEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("TextRunEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9354,7 +9354,7 @@ func (instance *TextRunEquationNode) GetChild(index int32)  (*EquationNode,  err
 //   void  
 func (instance *TextRunEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("TextRunEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TextRunEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9374,7 +9374,7 @@ func (instance *TextRunEquationNode) RemoveChild_EquationNode(node *EquationNode
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TextRunEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("TextRunEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9387,7 +9387,7 @@ func (instance *TextRunEquationNode) RemoveChild_EquationNode(node *EquationNode
 //   void  
 func (instance *TextRunEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("TextRunEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TextRunEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9400,7 +9400,7 @@ func (instance *TextRunEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *TextRunEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TextRunEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TextRunEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9430,7 +9430,7 @@ func TextRunEquationNode_CreateNode(equationtype EquationNodeType, workbook *Wor
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("TextRunEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("TextRunEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9480,7 +9480,7 @@ func NewUnknowEquationNode(src *EquationNode) ( *UnknowEquationNode, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_UnknowEquationNode"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_UnknowEquationNode"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		unknowequationnode.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(unknowequationnode, DeleteUnknowEquationNode)
@@ -9497,7 +9497,7 @@ func NewUnknowEquationNode(src *EquationNode) ( *UnknowEquationNode, error) {
 //   bool  
 func (instance *UnknowEquationNode) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("UnknowEquationNode_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("UnknowEquationNode_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9518,7 +9518,7 @@ func (instance *UnknowEquationNode) Equals(obj *Object)  (bool,  error)  {
 	  obj_ptr =obj.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("UnknowEquationNode_Equals"), instance.ptr, obj_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("UnknowEquationNode_Equals"), instance.ptr, obj_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9532,7 +9532,7 @@ func (instance *UnknowEquationNode) Equals(obj *Object)  (bool,  error)  {
 //   int32  
 func (instance *UnknowEquationNode) GetStartIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("UnknowEquationNode_GetStartIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknowEquationNode_GetStartIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9546,7 +9546,7 @@ func (instance *UnknowEquationNode) GetStartIndex()  (int32,  error)  {
 //   int32  
 func (instance *UnknowEquationNode) GetLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("UnknowEquationNode_GetLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("UnknowEquationNode_GetLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9560,7 +9560,7 @@ func (instance *UnknowEquationNode) GetLength()  (int32,  error)  {
 //   Font  
 func (instance *UnknowEquationNode) GetFont()  (*Font,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknowEquationNode_GetFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("UnknowEquationNode_GetFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9578,7 +9578,7 @@ func (instance *UnknowEquationNode) GetFont()  (*Font,  error)  {
 //   void  
 func (instance *UnknowEquationNode) SetWordArtStyle(style PresetWordArtStyle)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("UnknowEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknowEquationNode_SetWordArtStyle"), instance.ptr, C.int( int32(style)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9591,7 +9591,7 @@ func (instance *UnknowEquationNode) SetWordArtStyle(style PresetWordArtStyle)  e
 //   TextOptions  
 func (instance *UnknowEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknowEquationNode_GetTextOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("UnknowEquationNode_GetTextOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9607,7 +9607,7 @@ func (instance *UnknowEquationNode) GetTextOptions()  (*TextOptions,  error)  {
 //   int32  
 func (instance *UnknowEquationNode) GetType()  (TextNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknowEquationNode_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknowEquationNode_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9624,7 +9624,7 @@ func (instance *UnknowEquationNode) GetType()  (TextNodeType,  error)  {
 //   EquationNode  
 func (instance *UnknowEquationNode) GetParentNode()  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknowEquationNode_GetParentNode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("UnknowEquationNode_GetParentNode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9647,7 +9647,7 @@ func (instance *UnknowEquationNode) SetParentNode(value *EquationNode)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("UnknowEquationNode_SetParentNode"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("UnknowEquationNode_SetParentNode"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9660,7 +9660,7 @@ func (instance *UnknowEquationNode) SetParentNode(value *EquationNode)  error {
 //   string  
 func (instance *UnknowEquationNode) ToLaTeX()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("UnknowEquationNode_ToLaTeX"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("UnknowEquationNode_ToLaTeX"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -9674,7 +9674,7 @@ func (instance *UnknowEquationNode) ToLaTeX()  (string,  error)  {
 //   string  
 func (instance *UnknowEquationNode) ToMathML()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("UnknowEquationNode_ToMathML"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("UnknowEquationNode_ToMathML"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -9709,7 +9709,7 @@ func (instance *UnknowEquationNode) AddChild_EquationNodeType(equationtype Equat
 //   EquationNode  
 func (instance *UnknowEquationNode) InsertChild(index int32, equationtype EquationNodeType)  (*EquationNode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKL(C.CString("UnknowEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZKM(C.CString("UnknowEquationNode_InsertChild"), instance.ptr, C.int(index), C.int( int32(equationtype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9779,7 +9779,7 @@ func (instance *UnknowEquationNode) GetChild(index int32)  (*EquationNode,  erro
 //   void  
 func (instance *UnknowEquationNode) Remove()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("UnknowEquationNode_Remove"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("UnknowEquationNode_Remove"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9799,7 +9799,7 @@ func (instance *UnknowEquationNode) RemoveChild_EquationNode(node *EquationNode)
 	  node_ptr =node.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("UnknowEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("UnknowEquationNode_RemoveChild_EquationNode"), instance.ptr, node_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9812,7 +9812,7 @@ func (instance *UnknowEquationNode) RemoveChild_EquationNode(node *EquationNode)
 //   void  
 func (instance *UnknowEquationNode) RemoveAllChildren()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("UnknowEquationNode_RemoveAllChildren"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("UnknowEquationNode_RemoveAllChildren"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9825,7 +9825,7 @@ func (instance *UnknowEquationNode) RemoveAllChildren()  error {
 //   int32  
 func (instance *UnknowEquationNode) GetEquationType()  (EquationNodeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("UnknowEquationNode_GetEquationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("UnknowEquationNode_GetEquationType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9855,7 +9855,7 @@ func UnknowEquationNode_CreateNode(equationtype EquationNodeType, workbook *Work
 	  parent_ptr =parent.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKV(C.CString("UnknowEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKW(C.CString("UnknowEquationNode_CreateNode"),C.int( int32(equationtype)), workbook_ptr, parent_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err

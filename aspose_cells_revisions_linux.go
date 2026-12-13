@@ -141,7 +141,7 @@ type HighlightChangesOptions struct {
 //   listOnNewSheet - bool 
 func NewHighlightChangesOptions(highlightonscreen bool, listonnewsheet bool) ( *HighlightChangesOptions, error) {
 	highlightchangesoptions := &HighlightChangesOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZOY(C.CString("New_HighlightChangesOptions"),C.bool(highlightonscreen), C.bool(listonnewsheet))
+	CGoReturnPtr := C.CellsGoFunctoinZZPA(C.CString("New_HighlightChangesOptions"),C.bool(highlightonscreen), C.bool(listonnewsheet))
 	if CGoReturnPtr.error_no == 0 {
 		highlightchangesoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(highlightchangesoptions, DeleteHighlightChangesOptions)
@@ -158,7 +158,7 @@ func NewHighlightChangesOptions(highlightonscreen bool, listonnewsheet bool) ( *
 //   bool  
 func (instance *HighlightChangesOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("HighlightChangesOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("HighlightChangesOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -192,7 +192,7 @@ type Revision struct {
 //   bool  
 func (instance *Revision) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Revision_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Revision_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -206,7 +206,7 @@ func (instance *Revision) IsNull()  (bool,  error)  {
 //   Worksheet  
 func (instance *Revision) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Revision_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("Revision_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -222,7 +222,7 @@ func (instance *Revision) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *Revision) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("Revision_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Revision_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -236,7 +236,7 @@ func (instance *Revision) GetId()  (int32,  error)  {
 //   int32  
 func (instance *Revision) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Revision_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Revision_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -277,7 +277,7 @@ func NewRevisionAutoFormat(src *Revision) ( *RevisionAutoFormat, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionAutoFormat"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionAutoFormat"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisionautoformat.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisionautoformat, DeleteRevisionAutoFormat)
@@ -294,7 +294,7 @@ func NewRevisionAutoFormat(src *Revision) ( *RevisionAutoFormat, error) {
 //   bool  
 func (instance *RevisionAutoFormat) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionAutoFormat_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionAutoFormat_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -308,7 +308,7 @@ func (instance *RevisionAutoFormat) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionAutoFormat) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionAutoFormat_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionAutoFormat_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -325,7 +325,7 @@ func (instance *RevisionAutoFormat) GetType()  (RevisionType,  error)  {
 //   CellArea  
 func (instance *RevisionAutoFormat) GetCellArea()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionAutoFormat_GetCellArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionAutoFormat_GetCellArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -341,7 +341,7 @@ func (instance *RevisionAutoFormat) GetCellArea()  (*CellArea,  error)  {
 //   Worksheet  
 func (instance *RevisionAutoFormat) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionAutoFormat_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionAutoFormat_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -357,7 +357,7 @@ func (instance *RevisionAutoFormat) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionAutoFormat) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionAutoFormat_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionAutoFormat_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -400,7 +400,7 @@ func NewRevisionCellChange(src *Revision) ( *RevisionCellChange, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionCellChange"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionCellChange"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisioncellchange.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisioncellchange, DeleteRevisionCellChange)
@@ -417,7 +417,7 @@ func NewRevisionCellChange(src *Revision) ( *RevisionCellChange, error) {
 //   bool  
 func (instance *RevisionCellChange) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionCellChange_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionCellChange_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -431,7 +431,7 @@ func (instance *RevisionCellChange) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionCellChange) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionCellChange_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellChange_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -448,7 +448,7 @@ func (instance *RevisionCellChange) GetType()  (RevisionType,  error)  {
 //   string  
 func (instance *RevisionCellChange) GetCellName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionCellChange_GetCellName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionCellChange_GetCellName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -462,7 +462,7 @@ func (instance *RevisionCellChange) GetCellName()  (string,  error)  {
 //   int32  
 func (instance *RevisionCellChange) GetRow()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCellChange_GetRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCellChange_GetRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -476,7 +476,7 @@ func (instance *RevisionCellChange) GetRow()  (int32,  error)  {
 //   int32  
 func (instance *RevisionCellChange) GetColumn()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCellChange_GetColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCellChange_GetColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -490,7 +490,7 @@ func (instance *RevisionCellChange) GetColumn()  (int32,  error)  {
 //   bool  
 func (instance *RevisionCellChange) IsNewFormatted()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionCellChange_IsNewFormatted"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionCellChange_IsNewFormatted"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -504,7 +504,7 @@ func (instance *RevisionCellChange) IsNewFormatted()  (bool,  error)  {
 //   bool  
 func (instance *RevisionCellChange) IsOldFormatted()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionCellChange_IsOldFormatted"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionCellChange_IsOldFormatted"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -518,7 +518,7 @@ func (instance *RevisionCellChange) IsOldFormatted()  (bool,  error)  {
 //   string  
 func (instance *RevisionCellChange) GetOldFormula()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionCellChange_GetOldFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionCellChange_GetOldFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -532,7 +532,7 @@ func (instance *RevisionCellChange) GetOldFormula()  (string,  error)  {
 //   Object  
 func (instance *RevisionCellChange) GetOldValue()  (*Object,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellChange_GetOldValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellChange_GetOldValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -548,7 +548,7 @@ func (instance *RevisionCellChange) GetOldValue()  (*Object,  error)  {
 //   Object  
 func (instance *RevisionCellChange) GetNewValue()  (*Object,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellChange_GetNewValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellChange_GetNewValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -564,7 +564,7 @@ func (instance *RevisionCellChange) GetNewValue()  (*Object,  error)  {
 //   string  
 func (instance *RevisionCellChange) GetNewFormula()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionCellChange_GetNewFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionCellChange_GetNewFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -578,7 +578,7 @@ func (instance *RevisionCellChange) GetNewFormula()  (string,  error)  {
 //   Style  
 func (instance *RevisionCellChange) GetNewStyle()  (*Style,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellChange_GetNewStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellChange_GetNewStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -594,7 +594,7 @@ func (instance *RevisionCellChange) GetNewStyle()  (*Style,  error)  {
 //   Style  
 func (instance *RevisionCellChange) GetOldStyle()  (*Style,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellChange_GetOldStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellChange_GetOldStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -610,7 +610,7 @@ func (instance *RevisionCellChange) GetOldStyle()  (*Style,  error)  {
 //   Worksheet  
 func (instance *RevisionCellChange) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellChange_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellChange_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -626,7 +626,7 @@ func (instance *RevisionCellChange) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionCellChange) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCellChange_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCellChange_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -669,7 +669,7 @@ func NewRevisionCellComment(src *Revision) ( *RevisionCellComment, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionCellComment"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionCellComment"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisioncellcomment.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisioncellcomment, DeleteRevisionCellComment)
@@ -686,7 +686,7 @@ func NewRevisionCellComment(src *Revision) ( *RevisionCellComment, error) {
 //   bool  
 func (instance *RevisionCellComment) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionCellComment_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionCellComment_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -700,7 +700,7 @@ func (instance *RevisionCellComment) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionCellComment) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionCellComment_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellComment_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -717,7 +717,7 @@ func (instance *RevisionCellComment) GetType()  (RevisionType,  error)  {
 //   int32  
 func (instance *RevisionCellComment) GetRow()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCellComment_GetRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCellComment_GetRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -731,7 +731,7 @@ func (instance *RevisionCellComment) GetRow()  (int32,  error)  {
 //   int32  
 func (instance *RevisionCellComment) GetColumn()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCellComment_GetColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCellComment_GetColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -745,7 +745,7 @@ func (instance *RevisionCellComment) GetColumn()  (int32,  error)  {
 //   string  
 func (instance *RevisionCellComment) GetCellName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionCellComment_GetCellName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionCellComment_GetCellName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -761,7 +761,7 @@ func (instance *RevisionCellComment) GetCellName()  (string,  error)  {
 //   void  
 func (instance *RevisionCellComment) SetCellName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("RevisionCellComment_SetCellName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionCellComment_SetCellName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -774,7 +774,7 @@ func (instance *RevisionCellComment) SetCellName(value string)  error {
 //   int32  
 func (instance *RevisionCellComment) GetActionType()  (RevisionActionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionCellComment_GetActionType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellComment_GetActionType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -791,7 +791,7 @@ func (instance *RevisionCellComment) GetActionType()  (RevisionActionType,  erro
 //   bool  
 func (instance *RevisionCellComment) IsOldComment()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionCellComment_IsOldComment"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionCellComment_IsOldComment"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -805,7 +805,7 @@ func (instance *RevisionCellComment) IsOldComment()  (bool,  error)  {
 //   int32  
 func (instance *RevisionCellComment) GetOldLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCellComment_GetOldLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCellComment_GetOldLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -819,7 +819,7 @@ func (instance *RevisionCellComment) GetOldLength()  (int32,  error)  {
 //   int32  
 func (instance *RevisionCellComment) GetNewLength()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCellComment_GetNewLength"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCellComment_GetNewLength"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -833,7 +833,7 @@ func (instance *RevisionCellComment) GetNewLength()  (int32,  error)  {
 //   Worksheet  
 func (instance *RevisionCellComment) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellComment_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellComment_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -849,7 +849,7 @@ func (instance *RevisionCellComment) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionCellComment) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCellComment_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCellComment_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -892,7 +892,7 @@ func NewRevisionCellMove(src *Revision) ( *RevisionCellMove, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionCellMove"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionCellMove"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisioncellmove.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisioncellmove, DeleteRevisionCellMove)
@@ -909,7 +909,7 @@ func NewRevisionCellMove(src *Revision) ( *RevisionCellMove, error) {
 //   bool  
 func (instance *RevisionCellMove) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionCellMove_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionCellMove_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -923,7 +923,7 @@ func (instance *RevisionCellMove) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionCellMove) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionCellMove_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellMove_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -940,7 +940,7 @@ func (instance *RevisionCellMove) GetType()  (RevisionType,  error)  {
 //   CellArea  
 func (instance *RevisionCellMove) GetSourceArea()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellMove_GetSourceArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellMove_GetSourceArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -956,7 +956,7 @@ func (instance *RevisionCellMove) GetSourceArea()  (*CellArea,  error)  {
 //   CellArea  
 func (instance *RevisionCellMove) GetDestinationArea()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellMove_GetDestinationArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellMove_GetDestinationArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -972,7 +972,7 @@ func (instance *RevisionCellMove) GetDestinationArea()  (*CellArea,  error)  {
 //   Worksheet  
 func (instance *RevisionCellMove) GetSourceWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellMove_GetSourceWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellMove_GetSourceWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -988,7 +988,7 @@ func (instance *RevisionCellMove) GetSourceWorksheet()  (*Worksheet,  error)  {
 //   Worksheet  
 func (instance *RevisionCellMove) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCellMove_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCellMove_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1004,7 +1004,7 @@ func (instance *RevisionCellMove) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionCellMove) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCellMove_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCellMove_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1043,7 +1043,7 @@ type RevisionCollection struct {
 //   bool  
 func (instance *RevisionCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1075,7 +1075,7 @@ func (instance *RevisionCollection) Get(index int32)  (*Revision,  error)  {
 //   int32  
 func (instance *RevisionCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1113,7 +1113,7 @@ func NewRevisionCustomView(src *Revision) ( *RevisionCustomView, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionCustomView"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionCustomView"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisioncustomview.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisioncustomview, DeleteRevisionCustomView)
@@ -1130,7 +1130,7 @@ func NewRevisionCustomView(src *Revision) ( *RevisionCustomView, error) {
 //   bool  
 func (instance *RevisionCustomView) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionCustomView_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionCustomView_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1144,7 +1144,7 @@ func (instance *RevisionCustomView) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionCustomView) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionCustomView_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCustomView_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1161,7 +1161,7 @@ func (instance *RevisionCustomView) GetType()  (RevisionType,  error)  {
 //   int32  
 func (instance *RevisionCustomView) GetActionType()  (RevisionActionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionCustomView_GetActionType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCustomView_GetActionType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1185,7 +1185,7 @@ func (instance *RevisionCustomView) GetGuid(uuid *UUID)  error {
 	  uuid_ptr =uuid.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCustomView_GetGuid"), instance.ptr, uuid_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("RevisionCustomView_GetGuid"), instance.ptr, uuid_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1198,7 +1198,7 @@ func (instance *RevisionCustomView) GetGuid(uuid *UUID)  error {
 //   Worksheet  
 func (instance *RevisionCustomView) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionCustomView_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionCustomView_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1214,7 +1214,7 @@ func (instance *RevisionCustomView) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionCustomView) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionCustomView_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionCustomView_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1257,7 +1257,7 @@ func NewRevisionDefinedName(src *Revision) ( *RevisionDefinedName, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionDefinedName"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionDefinedName"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisiondefinedname.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisiondefinedname, DeleteRevisionDefinedName)
@@ -1274,7 +1274,7 @@ func NewRevisionDefinedName(src *Revision) ( *RevisionDefinedName, error) {
 //   bool  
 func (instance *RevisionDefinedName) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionDefinedName_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionDefinedName_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1288,7 +1288,7 @@ func (instance *RevisionDefinedName) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionDefinedName) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionDefinedName_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionDefinedName_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1305,7 +1305,7 @@ func (instance *RevisionDefinedName) GetType()  (RevisionType,  error)  {
 //   string  
 func (instance *RevisionDefinedName) GetText()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionDefinedName_GetText"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionDefinedName_GetText"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1319,7 +1319,7 @@ func (instance *RevisionDefinedName) GetText()  (string,  error)  {
 //   string  
 func (instance *RevisionDefinedName) GetOldFormula()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionDefinedName_GetOldFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionDefinedName_GetOldFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1333,7 +1333,7 @@ func (instance *RevisionDefinedName) GetOldFormula()  (string,  error)  {
 //   string  
 func (instance *RevisionDefinedName) GetNewFormula()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionDefinedName_GetNewFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionDefinedName_GetNewFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1347,7 +1347,7 @@ func (instance *RevisionDefinedName) GetNewFormula()  (string,  error)  {
 //   Worksheet  
 func (instance *RevisionDefinedName) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionDefinedName_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionDefinedName_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1363,7 +1363,7 @@ func (instance *RevisionDefinedName) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionDefinedName) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionDefinedName_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionDefinedName_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1406,7 +1406,7 @@ func NewRevisionFormat(src *Revision) ( *RevisionFormat, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionFormat"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionFormat"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisionformat.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisionformat, DeleteRevisionFormat)
@@ -1423,7 +1423,7 @@ func NewRevisionFormat(src *Revision) ( *RevisionFormat, error) {
 //   bool  
 func (instance *RevisionFormat) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionFormat_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionFormat_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1437,7 +1437,7 @@ func (instance *RevisionFormat) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionFormat) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionFormat_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionFormat_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1454,7 +1454,7 @@ func (instance *RevisionFormat) GetType()  (RevisionType,  error)  {
 //   []CellArea  
 func (instance *RevisionFormat) GetAreas()  ([]CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("RevisionFormat_GetAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("RevisionFormat_GetAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1475,7 +1475,7 @@ func (instance *RevisionFormat) GetAreas()  ([]CellArea,  error)  {
 //   Style  
 func (instance *RevisionFormat) GetStyle()  (*Style,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionFormat_GetStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionFormat_GetStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1491,7 +1491,7 @@ func (instance *RevisionFormat) GetStyle()  (*Style,  error)  {
 //   Worksheet  
 func (instance *RevisionFormat) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionFormat_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionFormat_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1507,7 +1507,7 @@ func (instance *RevisionFormat) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionFormat) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionFormat_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionFormat_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1543,7 +1543,7 @@ type RevisionHeader struct {
 // Default constructor.
 func NewRevisionHeader() ( *RevisionHeader, error) {
 	revisionheader := &RevisionHeader{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_RevisionHeader"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_RevisionHeader"),)
 	if CGoReturnPtr.error_no == 0 {
 		revisionheader.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisionheader, DeleteRevisionHeader)
@@ -1560,7 +1560,7 @@ func NewRevisionHeader() ( *RevisionHeader, error) {
 //   bool  
 func (instance *RevisionHeader) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionHeader_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionHeader_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1607,7 +1607,7 @@ func (instance *RevisionHeader) SetSavedTime(value time.Time)  error {
 //   string  
 func (instance *RevisionHeader) Get_UserName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionHeader_Get_UserName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionHeader_Get_UserName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1623,7 +1623,7 @@ func (instance *RevisionHeader) Get_UserName()  (string,  error)  {
 //   void  
 func (instance *RevisionHeader) SetUserName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("RevisionHeader_SetUserName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionHeader_SetUserName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1660,7 +1660,7 @@ func NewRevisionInsertDelete(src *Revision) ( *RevisionInsertDelete, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionInsertDelete"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionInsertDelete"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisioninsertdelete.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisioninsertdelete, DeleteRevisionInsertDelete)
@@ -1677,7 +1677,7 @@ func NewRevisionInsertDelete(src *Revision) ( *RevisionInsertDelete, error) {
 //   bool  
 func (instance *RevisionInsertDelete) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionInsertDelete_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionInsertDelete_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1691,7 +1691,7 @@ func (instance *RevisionInsertDelete) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionInsertDelete) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionInsertDelete_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionInsertDelete_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1708,7 +1708,7 @@ func (instance *RevisionInsertDelete) GetType()  (RevisionType,  error)  {
 //   CellArea  
 func (instance *RevisionInsertDelete) GetCellArea()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionInsertDelete_GetCellArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionInsertDelete_GetCellArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1724,7 +1724,7 @@ func (instance *RevisionInsertDelete) GetCellArea()  (*CellArea,  error)  {
 //   int32  
 func (instance *RevisionInsertDelete) GetActionType()  (RevisionActionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionInsertDelete_GetActionType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionInsertDelete_GetActionType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1741,7 +1741,7 @@ func (instance *RevisionInsertDelete) GetActionType()  (RevisionActionType,  err
 //   RevisionCollection  
 func (instance *RevisionInsertDelete) GetRevisions()  (*RevisionCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionInsertDelete_GetRevisions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionInsertDelete_GetRevisions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1757,7 +1757,7 @@ func (instance *RevisionInsertDelete) GetRevisions()  (*RevisionCollection,  err
 //   Worksheet  
 func (instance *RevisionInsertDelete) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionInsertDelete_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionInsertDelete_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1773,7 +1773,7 @@ func (instance *RevisionInsertDelete) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionInsertDelete) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionInsertDelete_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionInsertDelete_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1816,7 +1816,7 @@ func NewRevisionInsertSheet(src *Revision) ( *RevisionInsertSheet, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionInsertSheet"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionInsertSheet"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisioninsertsheet.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisioninsertsheet, DeleteRevisionInsertSheet)
@@ -1833,7 +1833,7 @@ func NewRevisionInsertSheet(src *Revision) ( *RevisionInsertSheet, error) {
 //   bool  
 func (instance *RevisionInsertSheet) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionInsertSheet_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionInsertSheet_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1847,7 +1847,7 @@ func (instance *RevisionInsertSheet) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionInsertSheet) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionInsertSheet_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionInsertSheet_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1864,7 +1864,7 @@ func (instance *RevisionInsertSheet) GetType()  (RevisionType,  error)  {
 //   int32  
 func (instance *RevisionInsertSheet) GetActionType()  (RevisionActionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionInsertSheet_GetActionType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionInsertSheet_GetActionType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1881,7 +1881,7 @@ func (instance *RevisionInsertSheet) GetActionType()  (RevisionActionType,  erro
 //   string  
 func (instance *RevisionInsertSheet) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionInsertSheet_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionInsertSheet_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1895,7 +1895,7 @@ func (instance *RevisionInsertSheet) GetName()  (string,  error)  {
 //   int32  
 func (instance *RevisionInsertSheet) GetSheetPosition()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionInsertSheet_GetSheetPosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionInsertSheet_GetSheetPosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1909,7 +1909,7 @@ func (instance *RevisionInsertSheet) GetSheetPosition()  (int32,  error)  {
 //   Worksheet  
 func (instance *RevisionInsertSheet) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionInsertSheet_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionInsertSheet_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1925,7 +1925,7 @@ func (instance *RevisionInsertSheet) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionInsertSheet) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionInsertSheet_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionInsertSheet_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1964,7 +1964,7 @@ type RevisionLog struct {
 //   bool  
 func (instance *RevisionLog) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionLog_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionLog_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1979,7 +1979,7 @@ func (instance *RevisionLog) IsNull()  (bool,  error)  {
 //   RevisionHeader  
 func (instance *RevisionLog) GetMetadataTable()  (*RevisionHeader,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionLog_GetMetadataTable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionLog_GetMetadataTable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1995,7 +1995,7 @@ func (instance *RevisionLog) GetMetadataTable()  (*RevisionHeader,  error)  {
 //   RevisionCollection  
 func (instance *RevisionLog) GetRevisions()  (*RevisionCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionLog_GetRevisions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionLog_GetRevisions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2031,7 +2031,7 @@ type RevisionLogCollection struct {
 //   bool  
 func (instance *RevisionLogCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionLogCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionLogCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2045,7 +2045,7 @@ func (instance *RevisionLogCollection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionLogCollection) GetDaysPreservingHistory()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionLogCollection_GetDaysPreservingHistory"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionLogCollection_GetDaysPreservingHistory"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2061,7 +2061,7 @@ func (instance *RevisionLogCollection) GetDaysPreservingHistory()  (int32,  erro
 //   void  
 func (instance *RevisionLogCollection) SetDaysPreservingHistory(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("RevisionLogCollection_SetDaysPreservingHistory"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionLogCollection_SetDaysPreservingHistory"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2099,7 +2099,7 @@ func (instance *RevisionLogCollection) HighlightChanges(options *HighlightChange
 	  options_ptr =options.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionLogCollection_HighlightChanges"), instance.ptr, options_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("RevisionLogCollection_HighlightChanges"), instance.ptr, options_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2112,7 +2112,7 @@ func (instance *RevisionLogCollection) HighlightChanges(options *HighlightChange
 //   int32  
 func (instance *RevisionLogCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionLogCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionLogCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2150,7 +2150,7 @@ func NewRevisionMergeConflict(src *Revision) ( *RevisionMergeConflict, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionMergeConflict"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionMergeConflict"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisionmergeconflict.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisionmergeconflict, DeleteRevisionMergeConflict)
@@ -2167,7 +2167,7 @@ func NewRevisionMergeConflict(src *Revision) ( *RevisionMergeConflict, error) {
 //   bool  
 func (instance *RevisionMergeConflict) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionMergeConflict_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionMergeConflict_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2181,7 +2181,7 @@ func (instance *RevisionMergeConflict) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionMergeConflict) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionMergeConflict_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionMergeConflict_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2198,7 +2198,7 @@ func (instance *RevisionMergeConflict) GetType()  (RevisionType,  error)  {
 //   Worksheet  
 func (instance *RevisionMergeConflict) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionMergeConflict_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionMergeConflict_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2214,7 +2214,7 @@ func (instance *RevisionMergeConflict) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionMergeConflict) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionMergeConflict_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionMergeConflict_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2257,7 +2257,7 @@ func NewRevisionQueryTable(src *Revision) ( *RevisionQueryTable, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionQueryTable"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionQueryTable"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisionquerytable.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisionquerytable, DeleteRevisionQueryTable)
@@ -2274,7 +2274,7 @@ func NewRevisionQueryTable(src *Revision) ( *RevisionQueryTable, error) {
 //   bool  
 func (instance *RevisionQueryTable) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionQueryTable_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionQueryTable_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2288,7 +2288,7 @@ func (instance *RevisionQueryTable) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionQueryTable) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionQueryTable_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionQueryTable_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2305,7 +2305,7 @@ func (instance *RevisionQueryTable) GetType()  (RevisionType,  error)  {
 //   CellArea  
 func (instance *RevisionQueryTable) GetCellArea()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionQueryTable_GetCellArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionQueryTable_GetCellArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2321,7 +2321,7 @@ func (instance *RevisionQueryTable) GetCellArea()  (*CellArea,  error)  {
 //   int32  
 func (instance *RevisionQueryTable) GetFieldId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionQueryTable_GetFieldId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionQueryTable_GetFieldId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2335,7 +2335,7 @@ func (instance *RevisionQueryTable) GetFieldId()  (int32,  error)  {
 //   Worksheet  
 func (instance *RevisionQueryTable) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionQueryTable_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionQueryTable_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2351,7 +2351,7 @@ func (instance *RevisionQueryTable) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionQueryTable) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionQueryTable_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionQueryTable_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2394,7 +2394,7 @@ func NewRevisionRenameSheet(src *Revision) ( *RevisionRenameSheet, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_RevisionRenameSheet"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_RevisionRenameSheet"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		revisionrenamesheet.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(revisionrenamesheet, DeleteRevisionRenameSheet)
@@ -2411,7 +2411,7 @@ func NewRevisionRenameSheet(src *Revision) ( *RevisionRenameSheet, error) {
 //   bool  
 func (instance *RevisionRenameSheet) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("RevisionRenameSheet_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("RevisionRenameSheet_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2425,7 +2425,7 @@ func (instance *RevisionRenameSheet) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *RevisionRenameSheet) GetType()  (RevisionType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("RevisionRenameSheet_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionRenameSheet_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2442,7 +2442,7 @@ func (instance *RevisionRenameSheet) GetType()  (RevisionType,  error)  {
 //   string  
 func (instance *RevisionRenameSheet) GetOldName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionRenameSheet_GetOldName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionRenameSheet_GetOldName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2456,7 +2456,7 @@ func (instance *RevisionRenameSheet) GetOldName()  (string,  error)  {
 //   string  
 func (instance *RevisionRenameSheet) GetNewName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("RevisionRenameSheet_GetNewName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("RevisionRenameSheet_GetNewName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2470,7 +2470,7 @@ func (instance *RevisionRenameSheet) GetNewName()  (string,  error)  {
 //   Worksheet  
 func (instance *RevisionRenameSheet) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("RevisionRenameSheet_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("RevisionRenameSheet_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2486,7 +2486,7 @@ func (instance *RevisionRenameSheet) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *RevisionRenameSheet) GetId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("RevisionRenameSheet_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("RevisionRenameSheet_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err

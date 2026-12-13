@@ -657,32 +657,6 @@ func Int32ToPivotGroupByType(value int32)(PivotGroupByType ,error){
 	}
 }
 
-/**************Enum PivotItemPosition *****************/
-
-// Represents base item Next/Previous/All position in the base field .
-type PivotItemPosition int32
-
-const(
-// Represents the previous pivot item in the PivotField.
-PivotItemPosition_Previous PivotItemPosition = 0 
-
-// Represents the next pivot item in the PivotField.
-PivotItemPosition_Next PivotItemPosition = 1 
-
-// Shows values as the different format based the index of pivot item in the PivotField.
-PivotItemPosition_Custom PivotItemPosition = 2 
-)
-
-func Int32ToPivotItemPosition(value int32)(PivotItemPosition ,error){
-	switch value {
-		case 0:  return PivotItemPosition_Previous, nil  
-		case 1:  return PivotItemPosition_Next, nil  
-		case 2:  return PivotItemPosition_Custom, nil  
-		default:
-			return 0 ,fmt.Errorf("invalid PivotItemPosition value: %d", value)
-	}
-}
-
 /**************Enum PivotItemPositionType *****************/
 
 // Represents the position type of the pivot base item in the base field when the ShowDataAs calculation is in use.
@@ -784,6 +758,80 @@ func Int32ToPivotRefreshState(value int32)(PivotRefreshState ,error){
 		case 1:  return PivotRefreshState_UnsupportedExternalDataSource, nil  
 		default:
 			return 0 ,fmt.Errorf("invalid PivotRefreshState value: %d", value)
+	}
+}
+
+/**************Enum PivotShowValuesAsType *****************/
+
+// Represents the calculation type for the "Show Values As" feature of pivot field values.
+type PivotShowValuesAsType int32
+
+const(
+// Represents raw value, no custom calculation.
+PivotShowValuesAsType_Normal PivotShowValuesAsType = 0 
+
+// Shows the value as the difference from a specified base item.
+PivotShowValuesAsType_DifferenceFrom PivotShowValuesAsType = 1 
+
+// Shows the value as a percentage of a specified base item.
+PivotShowValuesAsType_PercentageOf PivotShowValuesAsType = 2 
+
+// Shows the value as percentage difference from a specified base item.
+PivotShowValuesAsType_PercentageDifferenceFrom PivotShowValuesAsType = 3 
+
+// Shows the value as a running total along the specified base field.
+PivotShowValuesAsType_RunningTotalIn PivotShowValuesAsType = 4 
+
+// Shows the value as percentage of the row total.
+PivotShowValuesAsType_PercentageOfRow PivotShowValuesAsType = 5 
+
+// Shows the value as percentage of the column total.
+PivotShowValuesAsType_PercentageOfColumn PivotShowValuesAsType = 6 
+
+// Shows the value as percentage of the grand total.
+PivotShowValuesAsType_PercentageOfTotal PivotShowValuesAsType = 7 
+
+// Index calculation: (Cell Value × Grand Total of Grand Totals) / (Row Grand Total × Column Grand Total).
+PivotShowValuesAsType_Index PivotShowValuesAsType = 8 
+
+// Shows the value as percentage of its parent row item total.
+PivotShowValuesAsType_PercentageOfParentRowTotal PivotShowValuesAsType = 9 
+
+// Shows the value as percentage of its parent column item total.
+PivotShowValuesAsType_PercentageOfParentColumnTotal PivotShowValuesAsType = 10 
+
+// Shows the value as percentage of its parent item total in the specified base field.
+PivotShowValuesAsType_PercentageOfParentTotal PivotShowValuesAsType = 11 
+
+// Shows the value as percentage running total along the specified base field.
+PivotShowValuesAsType_PercentageOfRunningTotalIn PivotShowValuesAsType = 12 
+
+// Ranks values from smallest to largest within the specified base field.
+PivotShowValuesAsType_RankSmallestToLargest PivotShowValuesAsType = 13 
+
+// Ranks values from largest to smallest within the specified base field.
+PivotShowValuesAsType_RankLargestToSmallest PivotShowValuesAsType = 14 
+)
+
+func Int32ToPivotShowValuesAsType(value int32)(PivotShowValuesAsType ,error){
+	switch value {
+		case 0:  return PivotShowValuesAsType_Normal, nil  
+		case 1:  return PivotShowValuesAsType_DifferenceFrom, nil  
+		case 2:  return PivotShowValuesAsType_PercentageOf, nil  
+		case 3:  return PivotShowValuesAsType_PercentageDifferenceFrom, nil  
+		case 4:  return PivotShowValuesAsType_RunningTotalIn, nil  
+		case 5:  return PivotShowValuesAsType_PercentageOfRow, nil  
+		case 6:  return PivotShowValuesAsType_PercentageOfColumn, nil  
+		case 7:  return PivotShowValuesAsType_PercentageOfTotal, nil  
+		case 8:  return PivotShowValuesAsType_Index, nil  
+		case 9:  return PivotShowValuesAsType_PercentageOfParentRowTotal, nil  
+		case 10:  return PivotShowValuesAsType_PercentageOfParentColumnTotal, nil  
+		case 11:  return PivotShowValuesAsType_PercentageOfParentTotal, nil  
+		case 12:  return PivotShowValuesAsType_PercentageOfRunningTotalIn, nil  
+		case 13:  return PivotShowValuesAsType_RankSmallestToLargest, nil  
+		case 14:  return PivotShowValuesAsType_RankLargestToSmallest, nil  
+		default:
+			return 0 ,fmt.Errorf("invalid PivotShowValuesAsType value: %d", value)
 	}
 }
 
@@ -1345,7 +1393,7 @@ type CustomPiovtFieldGroupItem struct {
 //   itemIndexes - []int32_t 
 func NewCustomPiovtFieldGroupItem(name string, itemindexes []int32) ( *CustomPiovtFieldGroupItem, error) {
 	custompiovtfieldgroupitem := &CustomPiovtFieldGroupItem{}
-	CGoReturnPtr := C.CellsGoFunctoinZZNO(C.CString("New_CustomPiovtFieldGroupItem"),C.CString(name), unsafe.Pointer(&itemindexes[0]), C.int( len(itemindexes)))
+	CGoReturnPtr := C.CellsGoFunctoinZZNQ(C.CString("New_CustomPiovtFieldGroupItem"),C.CString(name), unsafe.Pointer(&itemindexes[0]), C.int( len(itemindexes)))
 	if CGoReturnPtr.error_no == 0 {
 		custompiovtfieldgroupitem.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(custompiovtfieldgroupitem, DeleteCustomPiovtFieldGroupItem)
@@ -1362,7 +1410,7 @@ func NewCustomPiovtFieldGroupItem(name string, itemindexes []int32) ( *CustomPio
 //   bool  
 func (instance *CustomPiovtFieldGroupItem) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("CustomPiovtFieldGroupItem_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("CustomPiovtFieldGroupItem_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1395,9 +1443,33 @@ type DiscreteGroupItem struct {
 // Parameters:
 //   name - string 
 //   itemIndexes - []int32_t 
-func NewDiscreteGroupItem(name string, itemindexes []int32) ( *DiscreteGroupItem, error) {
+func NewDiscreteGroupItem_String_int32Array(name string, itemindexes []int32) ( *DiscreteGroupItem, error) {
 	discretegroupitem := &DiscreteGroupItem{}
-	CGoReturnPtr := C.CellsGoFunctoinZZNO(C.CString("New_DiscreteGroupItem"),C.CString(name), unsafe.Pointer(&itemindexes[0]), C.int( len(itemindexes)))
+	CGoReturnPtr := C.CellsGoFunctoinZZNQ(C.CString("New_DiscreteGroupItem_String_int32_tArray"),C.CString(name), unsafe.Pointer(&itemindexes[0]), C.int( len(itemindexes)))
+	if CGoReturnPtr.error_no == 0 {
+		discretegroupitem.ptr = CGoReturnPtr.return_value
+		runtime.SetFinalizer(discretegroupitem, DeleteDiscreteGroupItem)
+		return discretegroupitem, nil
+	} else {
+		discretegroupitem.ptr = nil
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))
+		return discretegroupitem, err
+	}	
+}
+// The constructor of custom group item of pivot field.
+// Parameters:
+//   name - string 
+//   items - []U16String 
+func NewDiscreteGroupItem_String_stringArray(name string, items []string) ( *DiscreteGroupItem, error) {
+	discretegroupitem := &DiscreteGroupItem{}
+	vector_items := make([]*C.char, len(items))
+	for i, str := range items {
+	cStr := C.CString(str)
+	defer C.free(unsafe.Pointer(cStr))
+	vector_items[i] = cStr
+	}
+
+	CGoReturnPtr := C.CellsGoFunctoinZZNQ(C.CString("New_DiscreteGroupItem_String_U16StringArray"),C.CString(name), unsafe.Pointer(&vector_items[0]), C.int( len(items)))
 	if CGoReturnPtr.error_no == 0 {
 		discretegroupitem.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(discretegroupitem, DeleteDiscreteGroupItem)
@@ -1414,7 +1486,7 @@ func NewDiscreteGroupItem(name string, itemindexes []int32) ( *DiscreteGroupItem
 //   bool  
 func (instance *DiscreteGroupItem) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DiscreteGroupItem_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DiscreteGroupItem_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1453,7 +1525,7 @@ func NewPivotArea(table *PivotTable) ( *PivotArea, error) {
 	  table_ptr =table.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_PivotArea"),table_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_PivotArea"),table_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		pivotarea.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotarea, DeletePivotArea)
@@ -1470,7 +1542,7 @@ func NewPivotArea(table *PivotTable) ( *PivotArea, error) {
 //   bool  
 func (instance *PivotArea) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotArea_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1484,7 +1556,7 @@ func (instance *PivotArea) IsNull()  (bool,  error)  {
 //   PivotAreaFilterCollection  
 func (instance *PivotArea) GetFilters()  (*PivotAreaFilterCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotArea_GetFilters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotArea_GetFilters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1504,7 +1576,7 @@ func (instance *PivotArea) GetFilters()  (*PivotAreaFilterCollection,  error)  {
 //   void  
 func (instance *PivotArea) Select(axistype PivotFieldType, fieldposition int32, selectiontype PivotTableSelectionType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZNP(C.CString("PivotArea_Select"), instance.ptr, C.int( int32(axistype)), C.int(fieldposition), C.int( int32(selectiontype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZNR(C.CString("PivotArea_Select"), instance.ptr, C.int( int32(axistype)), C.int(fieldposition), C.int( int32(selectiontype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1520,7 +1592,7 @@ func (instance *PivotArea) Select(axistype PivotFieldType, fieldposition int32, 
 //   void  
 func (instance *PivotArea) SelectField_PivotFieldType_String(axistype PivotFieldType, fieldname string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZIR(C.CString("PivotArea_SelectField_PivotFieldType_String"), instance.ptr, C.int( int32(axistype)), C.CString(fieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZIS(C.CString("PivotArea_SelectField_PivotFieldType_String"), instance.ptr, C.int( int32(axistype)), C.CString(fieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1555,7 +1627,7 @@ func (instance *PivotArea) SelectField_PivotFieldType_PivotField(axistype PivotF
 //   bool  
 func (instance *PivotArea) GetOnlyData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_GetOnlyData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotArea_GetOnlyData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1572,7 +1644,7 @@ func (instance *PivotArea) GetOnlyData()  (bool,  error)  {
 //   void  
 func (instance *PivotArea) SetOnlyData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotArea_SetOnlyData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_SetOnlyData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1585,7 +1657,7 @@ func (instance *PivotArea) SetOnlyData(value bool)  error {
 //   bool  
 func (instance *PivotArea) GetOnlyLabel()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_GetOnlyLabel"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotArea_GetOnlyLabel"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1601,7 +1673,7 @@ func (instance *PivotArea) GetOnlyLabel()  (bool,  error)  {
 //   void  
 func (instance *PivotArea) SetOnlyLabel(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotArea_SetOnlyLabel"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_SetOnlyLabel"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1614,7 +1686,7 @@ func (instance *PivotArea) SetOnlyLabel(value bool)  error {
 //   bool  
 func (instance *PivotArea) IsRowGrandIncluded()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_IsRowGrandIncluded"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotArea_IsRowGrandIncluded"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1630,7 +1702,7 @@ func (instance *PivotArea) IsRowGrandIncluded()  (bool,  error)  {
 //   void  
 func (instance *PivotArea) SetIsRowGrandIncluded(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotArea_SetIsRowGrandIncluded"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_SetIsRowGrandIncluded"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1643,7 +1715,7 @@ func (instance *PivotArea) SetIsRowGrandIncluded(value bool)  error {
 //   bool  
 func (instance *PivotArea) IsColumnGrandIncluded()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_IsColumnGrandIncluded"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotArea_IsColumnGrandIncluded"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1659,7 +1731,7 @@ func (instance *PivotArea) IsColumnGrandIncluded()  (bool,  error)  {
 //   void  
 func (instance *PivotArea) SetIsColumnGrandIncluded(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotArea_SetIsColumnGrandIncluded"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_SetIsColumnGrandIncluded"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1672,7 +1744,7 @@ func (instance *PivotArea) SetIsColumnGrandIncluded(value bool)  error {
 //   int32  
 func (instance *PivotArea) GetAxisType()  (PivotFieldType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotArea_GetAxisType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotArea_GetAxisType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1691,7 +1763,7 @@ func (instance *PivotArea) GetAxisType()  (PivotFieldType,  error)  {
 //   void  
 func (instance *PivotArea) SetAxisType(value PivotFieldType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotArea_SetAxisType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotArea_SetAxisType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1704,7 +1776,7 @@ func (instance *PivotArea) SetAxisType(value PivotFieldType)  error {
 //   int32  
 func (instance *PivotArea) GetRuleType()  (PivotAreaType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotArea_GetRuleType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotArea_GetRuleType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1723,7 +1795,7 @@ func (instance *PivotArea) GetRuleType()  (PivotAreaType,  error)  {
 //   void  
 func (instance *PivotArea) SetRuleType(value PivotAreaType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotArea_SetRuleType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotArea_SetRuleType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1736,7 +1808,7 @@ func (instance *PivotArea) SetRuleType(value PivotAreaType)  error {
 //   bool  
 func (instance *PivotArea) IsOutline()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_IsOutline"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotArea_IsOutline"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1752,7 +1824,7 @@ func (instance *PivotArea) IsOutline()  (bool,  error)  {
 //   void  
 func (instance *PivotArea) SetIsOutline(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotArea_SetIsOutline"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotArea_SetIsOutline"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1765,7 +1837,7 @@ func (instance *PivotArea) SetIsOutline(value bool)  error {
 //   []CellArea  
 func (instance *PivotArea) GetCellAreas()  ([]CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotArea_GetCellAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotArea_GetCellAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1807,7 +1879,7 @@ type PivotAreaCollection struct {
 //   bool  
 func (instance *PivotAreaCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotAreaCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotAreaCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1844,7 +1916,7 @@ func (instance *PivotAreaCollection) AddPivotArea(pivotarea *PivotArea)  (int32,
 //   void  
 func (instance *PivotAreaCollection) RemoveAt(index int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotAreaCollection_RemoveAt"), instance.ptr, C.int(index))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotAreaCollection_RemoveAt"), instance.ptr, C.int(index))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1882,7 +1954,7 @@ func (instance *PivotAreaCollection) Add(cellarea *CellArea)  error {
 	  cellarea_ptr =cellarea.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotAreaCollection_Add"), instance.ptr, cellarea_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotAreaCollection_Add"), instance.ptr, cellarea_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1895,7 +1967,7 @@ func (instance *PivotAreaCollection) Add(cellarea *CellArea)  error {
 //   int32  
 func (instance *PivotAreaCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotAreaCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotAreaCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1927,7 +1999,7 @@ type PivotAreaFilter struct {
 // Default constructor.
 func NewPivotAreaFilter() ( *PivotAreaFilter, error) {
 	pivotareafilter := &PivotAreaFilter{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotAreaFilter"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotAreaFilter"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivotareafilter.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotareafilter, DeletePivotAreaFilter)
@@ -1944,7 +2016,7 @@ func NewPivotAreaFilter() ( *PivotAreaFilter, error) {
 //   bool  
 func (instance *PivotAreaFilter) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotAreaFilter_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotAreaFilter_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1991,7 +2063,7 @@ func (instance *PivotAreaFilter) SetSubtotals(subtotaltype PivotFieldSubtotalTyp
 //   int32  
 func (instance *PivotAreaFilter) GetFieldIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotAreaFilter_GetFieldIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotAreaFilter_GetFieldIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2006,7 +2078,7 @@ func (instance *PivotAreaFilter) GetFieldIndex()  (int32,  error)  {
 //   bool  
 func (instance *PivotAreaFilter) GetSelected()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotAreaFilter_GetSelected"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotAreaFilter_GetSelected"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2023,7 +2095,7 @@ func (instance *PivotAreaFilter) GetSelected()  (bool,  error)  {
 //   void  
 func (instance *PivotAreaFilter) SetSelected(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotAreaFilter_SetSelected"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotAreaFilter_SetSelected"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2054,7 +2126,7 @@ type PivotAreaFilterCollection struct {
 // Default constructor.
 func NewPivotAreaFilterCollection() ( *PivotAreaFilterCollection, error) {
 	pivotareafiltercollection := &PivotAreaFilterCollection{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotAreaFilterCollection"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotAreaFilterCollection"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivotareafiltercollection.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotareafiltercollection, DeletePivotAreaFilterCollection)
@@ -2071,7 +2143,7 @@ func NewPivotAreaFilterCollection() ( *PivotAreaFilterCollection, error) {
 //   bool  
 func (instance *PivotAreaFilterCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotAreaFilterCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotAreaFilterCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2103,7 +2175,7 @@ func (instance *PivotAreaFilterCollection) Get(index int32)  (*PivotAreaFilter, 
 //   int32  
 func (instance *PivotAreaFilterCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotAreaFilterCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotAreaFilterCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2138,7 +2210,7 @@ type PivotCache struct {
 //   bool  
 func (instance *PivotCache) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotCache_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotCache_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2147,6 +2219,64 @@ func (instance *PivotCache) IsNull()  (bool,  error)  {
 
 	return result, nil 
 }
+// Gets or sets a value indicating whether the PivotTable refreshes automatically.
+// Returns:
+//   bool  
+func (instance *PivotCache) GetAutoRefresh()  (bool,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotCache_GetAutoRefresh"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  true, err
+	}
+	result := bool(CGoReturnPtr.return_value) 
+
+	return result, nil 
+}
+// Gets or sets a value indicating whether the PivotTable refreshes automatically.
+// Parameters:
+//   value - bool 
+// Returns:
+//   void  
+func (instance *PivotCache) SetAutoRefresh(value bool)  error {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotCache_SetAutoRefresh"), instance.ptr, C.bool(value))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
+// Gets or sets a value indicating whether to clear all existing records from the pivot cache before refresh.
+// Returns:
+//   bool  
+func (instance *PivotCache) GetDataSourceClean()  (bool,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotCache_GetDataSourceClean"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  true, err
+	}
+	result := bool(CGoReturnPtr.return_value) 
+
+	return result, nil 
+}
+// Gets or sets a value indicating whether to clear all existing records from the pivot cache before refresh.
+// Parameters:
+//   value - bool 
+// Returns:
+//   void  
+func (instance *PivotCache) SetDataSourceClean(value bool)  error {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotCache_SetDataSourceClean"), instance.ptr, C.bool(value))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
 // Gets and sets the number of unused items to allow before discarding unused items.
 // This value MUST be greater than -2 and less than 1048577.
 // <see cref="PivotCacheMissingItemsLimitConst"/>;
@@ -2154,7 +2284,7 @@ func (instance *PivotCache) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotCache) GetMissingItemsLimit()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotCache_GetMissingItemsLimit"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotCache_GetMissingItemsLimit"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2172,7 +2302,7 @@ func (instance *PivotCache) GetMissingItemsLimit()  (int32,  error)  {
 //   void  
 func (instance *PivotCache) SetMissingItemsLimit(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotCache_SetMissingItemsLimit"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotCache_SetMissingItemsLimit"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2192,7 +2322,7 @@ func (instance *PivotCache) Refresh_PivotTableRefreshOption(option *PivotTableRe
 	  option_ptr =option.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZNQ(C.CString("PivotCache_Refresh_PivotTableRefreshOption"), instance.ptr, option_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZNS(C.CString("PivotCache_Refresh_PivotTableRefreshOption"), instance.ptr, option_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2209,7 +2339,7 @@ func (instance *PivotCache) Refresh_PivotTableRefreshOption(option *PivotTableRe
 //   int32  
 func (instance *PivotCache) Refresh()  (PivotRefreshState,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotCache_Refresh"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotCache_Refresh"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2226,7 +2356,7 @@ func (instance *PivotCache) Refresh()  (PivotRefreshState,  error)  {
 //   []PivotTable  
 func (instance *PivotCache) GetPivotTables()  ([]PivotTable,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotCache_GetPivotTables"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotCache_GetPivotTables"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2247,7 +2377,7 @@ func (instance *PivotCache) GetPivotTables()  ([]PivotTable,  error)  {
 //   void  
 func (instance *PivotCache) Dispose()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotCache_Dispose"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotCache_Dispose"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2260,7 +2390,7 @@ func (instance *PivotCache) Dispose()  error {
 //   int32  
 func (instance *PivotCache) GetSourceType()  (PivotTableSourceType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotCache_GetSourceType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotCache_GetSourceType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2298,7 +2428,7 @@ type PivotCacheCollection struct {
 //   bool  
 func (instance *PivotCacheCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotCacheCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotCacheCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2313,7 +2443,7 @@ func (instance *PivotCacheCollection) IsNull()  (bool,  error)  {
 //   void  
 func (instance *PivotCacheCollection) Dispose()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotCacheCollection_Dispose"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotCacheCollection_Dispose"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2344,7 +2474,7 @@ func (instance *PivotCacheCollection) Get(index int32)  (*PivotCache,  error)  {
 //   int32  
 func (instance *PivotCacheCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotCacheCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotCacheCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2377,7 +2507,7 @@ type PivotCacheMissingItemsLimitConst struct {
 // Default constructor.
 func NewPivotCacheMissingItemsLimitConst() ( *PivotCacheMissingItemsLimitConst, error) {
 	pivotcachemissingitemslimitconst := &PivotCacheMissingItemsLimitConst{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotCacheMissingItemsLimitConst"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotCacheMissingItemsLimitConst"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivotcachemissingitemslimitconst.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotcachemissingitemslimitconst, DeletePivotCacheMissingItemsLimitConst)
@@ -2394,7 +2524,7 @@ func NewPivotCacheMissingItemsLimitConst() ( *PivotCacheMissingItemsLimitConst, 
 //   bool  
 func (instance *PivotCacheMissingItemsLimitConst) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotCacheMissingItemsLimitConst_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotCacheMissingItemsLimitConst_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2418,7 +2548,7 @@ func DeletePivotCacheMissingItemsLimitConst(pivotcachemissingitemslimitconst *Pi
 
 // Class PivotConditionalFormat 
 
-// Represents a PivotTable Format Condition in PivotFormatCondition Collection.
+// Represents the conditional format of pivot table.
 type PivotConditionalFormat struct {
 	ptr unsafe.Pointer
 }
@@ -2429,7 +2559,7 @@ type PivotConditionalFormat struct {
 //   bool  
 func (instance *PivotConditionalFormat) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotConditionalFormat_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotConditionalFormat_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2443,7 +2573,7 @@ func (instance *PivotConditionalFormat) IsNull()  (bool,  error)  {
 //   []CellArea  
 func (instance *PivotConditionalFormat) GetCellAreas()  ([]CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotConditionalFormat_GetCellAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotConditionalFormat_GetCellAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2464,7 +2594,7 @@ func (instance *PivotConditionalFormat) GetCellAreas()  ([]CellArea,  error)  {
 //   PivotAreaCollection  
 func (instance *PivotConditionalFormat) GetPivotAreas()  (*PivotAreaCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotConditionalFormat_GetPivotAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotConditionalFormat_GetPivotAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2487,7 +2617,7 @@ func (instance *PivotConditionalFormat) AddCellArea(ca *CellArea)  error {
 	  ca_ptr =ca.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotConditionalFormat_AddCellArea"), instance.ptr, ca_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotConditionalFormat_AddCellArea"), instance.ptr, ca_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2495,8 +2625,7 @@ func (instance *PivotConditionalFormat) AddCellArea(ca *CellArea)  error {
 
 	return nil 
 }
-// Applies the conditional format to range.
-// Only for the data region.
+// Applies the conditional format to range which must in data region.
 // Parameters:
 //   row - int32 
 //   column - int32 
@@ -2505,7 +2634,7 @@ func (instance *PivotConditionalFormat) AddCellArea(ca *CellArea)  error {
 //   void  
 func (instance *PivotConditionalFormat) ApplyTo(row int32, column int32, scope PivotConditionFormatScopeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZNR(C.CString("PivotConditionalFormat_ApplyTo"), instance.ptr, C.int(row), C.int(column), C.int( int32(scope)))
+	CGoReturnPtr := C.CellsGoFunctoinZZNT(C.CString("PivotConditionalFormat_ApplyTo"), instance.ptr, C.int(row), C.int(column), C.int( int32(scope)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2521,7 +2650,7 @@ func (instance *PivotConditionalFormat) ApplyTo(row int32, column int32, scope P
 //   void  
 func (instance *PivotConditionalFormat) AddFieldArea_PivotFieldType_String(axistype PivotFieldType, fieldname string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZIR(C.CString("PivotConditionalFormat_AddFieldArea_PivotFieldType_String"), instance.ptr, C.int( int32(axistype)), C.CString(fieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZIS(C.CString("PivotConditionalFormat_AddFieldArea_PivotFieldType_String"), instance.ptr, C.int( int32(axistype)), C.CString(fieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2555,7 +2684,7 @@ func (instance *PivotConditionalFormat) AddFieldArea_PivotFieldType_PivotField(a
 //   FormatConditionCollection  
 func (instance *PivotConditionalFormat) GetFormatConditions()  (*FormatConditionCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotConditionalFormat_GetFormatConditions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotConditionalFormat_GetFormatConditions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2571,7 +2700,7 @@ func (instance *PivotConditionalFormat) GetFormatConditions()  (*FormatCondition
 //   int32  
 func (instance *PivotConditionalFormat) GetScopeType()  (PivotConditionFormatScopeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotConditionalFormat_GetScopeType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotConditionalFormat_GetScopeType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2590,7 +2719,7 @@ func (instance *PivotConditionalFormat) GetScopeType()  (PivotConditionFormatSco
 //   void  
 func (instance *PivotConditionalFormat) SetScopeType(value PivotConditionFormatScopeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotConditionalFormat_SetScopeType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotConditionalFormat_SetScopeType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2603,7 +2732,7 @@ func (instance *PivotConditionalFormat) SetScopeType(value PivotConditionFormatS
 //   int32  
 func (instance *PivotConditionalFormat) GetRuleType()  (PivotConditionFormatRuleType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotConditionalFormat_GetRuleType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotConditionalFormat_GetRuleType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2622,7 +2751,7 @@ func (instance *PivotConditionalFormat) GetRuleType()  (PivotConditionFormatRule
 //   void  
 func (instance *PivotConditionalFormat) SetRuleType(value PivotConditionFormatRuleType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotConditionalFormat_SetRuleType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotConditionalFormat_SetRuleType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2656,7 +2785,7 @@ type PivotConditionalFormatCollection struct {
 //   bool  
 func (instance *PivotConditionalFormatCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotConditionalFormatCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotConditionalFormatCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2670,12 +2799,32 @@ func (instance *PivotConditionalFormatCollection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotConditionalFormatCollection) Add()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotConditionalFormatCollection_Add"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotConditionalFormatCollection_Add"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
 	}
 	result := int32(CGoReturnPtr.return_value) 
+
+	return result, nil 
+}
+// Applies the conditional format to range which must in data region.
+// Parameters:
+//   row - int32 
+//   column - int32 
+//   scope - int32 
+// Returns:
+//   PivotConditionalFormat  
+func (instance *PivotConditionalFormatCollection) Add_Int_Int_PivotConditionFormatScopeType(row int32, column int32, scope PivotConditionFormatScopeType)  (*PivotConditionalFormat,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZDQ(C.CString("PivotConditionalFormatCollection_Add_Integer_Integer_PivotConditionFormatScopeType"), instance.ptr, C.int(row), C.int(column), C.int( int32(scope)))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  nil, err
+	}
+	result := &PivotConditionalFormat{}
+	result.ptr = CGoReturnPtr.return_value 
+	 runtime.SetFinalizer(result, DeletePivotConditionalFormat) 
 
 	return result, nil 
 }
@@ -2702,7 +2851,7 @@ func (instance *PivotConditionalFormatCollection) Get(index int32)  (*PivotCondi
 //   int32  
 func (instance *PivotConditionalFormatCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotConditionalFormatCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotConditionalFormatCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2741,7 +2890,7 @@ func NewPivotDateTimeRangeGroupSettings(src *PivotFieldGroupSettings) ( *PivotDa
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_PivotDateTimeRangeGroupSettings"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_PivotDateTimeRangeGroupSettings"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		pivotdatetimerangegroupsettings.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotdatetimerangegroupsettings, DeletePivotDateTimeRangeGroupSettings)
@@ -2758,7 +2907,7 @@ func NewPivotDateTimeRangeGroupSettings(src *PivotFieldGroupSettings) ( *PivotDa
 //   bool  
 func (instance *PivotDateTimeRangeGroupSettings) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotDateTimeRangeGroupSettings_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotDateTimeRangeGroupSettings_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2772,7 +2921,7 @@ func (instance *PivotDateTimeRangeGroupSettings) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotDateTimeRangeGroupSettings) GetType()  (PivotFieldGroupType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotDateTimeRangeGroupSettings_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotDateTimeRangeGroupSettings_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2831,7 +2980,7 @@ func (instance *PivotDateTimeRangeGroupSettings) GetInterval()  (float64,  error
 //   []PivotGroupByType  
 func (instance *PivotDateTimeRangeGroupSettings) GetGroupByTypes()  ([]PivotGroupByType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotDateTimeRangeGroupSettings_GetGroupByTypes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotDateTimeRangeGroupSettings_GetGroupByTypes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2897,7 +3046,7 @@ func NewPivotDiscreteGroupSettings(src *PivotFieldGroupSettings) ( *PivotDiscret
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_PivotDiscreteGroupSettings"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_PivotDiscreteGroupSettings"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		pivotdiscretegroupsettings.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotdiscretegroupsettings, DeletePivotDiscreteGroupSettings)
@@ -2914,7 +3063,7 @@ func NewPivotDiscreteGroupSettings(src *PivotFieldGroupSettings) ( *PivotDiscret
 //   bool  
 func (instance *PivotDiscreteGroupSettings) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotDiscreteGroupSettings_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotDiscreteGroupSettings_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2928,7 +3077,7 @@ func (instance *PivotDiscreteGroupSettings) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotDiscreteGroupSettings) GetType()  (PivotFieldGroupType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotDiscreteGroupSettings_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotDiscreteGroupSettings_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2945,7 +3094,7 @@ func (instance *PivotDiscreteGroupSettings) GetType()  (PivotFieldGroupType,  er
 //   []DiscreteGroupItem  
 func (instance *PivotDiscreteGroupSettings) GetDiscreteItems()  ([]DiscreteGroupItem,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotDiscreteGroupSettings_GetDiscreteItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotDiscreteGroupSettings_GetDiscreteItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2992,7 +3141,7 @@ type PivotField struct {
 //   bool  
 func (instance *PivotField) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3001,12 +3150,26 @@ func (instance *PivotField) IsNull()  (bool,  error)  {
 
 	return result, nil 
 }
+// Performs application-defined tasks associated with freeing, releasing, or
+// resetting unmanaged resources.
+// Returns:
+//   void  
+func (instance *PivotField) Dispose()  error {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotField_Dispose"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
 // Gets the pivot items of the pivot field
 // Returns:
 //   PivotItemCollection  
 func (instance *PivotField) GetPivotItems()  (*PivotItemCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetPivotItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotField_GetPivotItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3022,7 +3185,7 @@ func (instance *PivotField) GetPivotItems()  (*PivotItemCollection,  error)  {
 //   CellValue  
 func (instance *PivotField) GetMaxValue()  (*CellValue,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetMaxValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotField_GetMaxValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3038,7 +3201,7 @@ func (instance *PivotField) GetMaxValue()  (*CellValue,  error)  {
 //   CellValue  
 func (instance *PivotField) GetMinValue()  (*CellValue,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetMinValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotField_GetMinValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3054,7 +3217,7 @@ func (instance *PivotField) GetMinValue()  (*CellValue,  error)  {
 //   PivotFieldGroupSettings  
 func (instance *PivotField) GetGroupSettings()  (*PivotFieldGroupSettings,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetGroupSettings"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotField_GetGroupSettings"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3065,25 +3228,12 @@ func (instance *PivotField) GetGroupSettings()  (*PivotFieldGroupSettings,  erro
 
 	return result, nil 
 }
-// Init the pivot items of the pivot field
-// Returns:
-//   void  
-func (instance *PivotField) InitPivotItems()  error {
-	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotField_InitPivotItems"), instance.ptr)
-	if CGoReturnPtr.error_no != 0 {
-		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  err
-	}
-
-	return nil 
-}
 // Automatically group the field.
 // Returns:
 //   bool  
 func (instance *PivotField) Group()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_Group"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_Group"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3104,31 +3254,7 @@ func (instance *PivotField) Group_PivotFieldGroupOptions(options *PivotFieldGrou
 	  options_ptr =options.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZBJ(C.CString("PivotField_Group_PivotFieldGroupOptions"), instance.ptr, options_ptr)
-	if CGoReturnPtr.error_no != 0 {
-		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  true, err
-	}
-	result := bool(CGoReturnPtr.return_value) 
-
-	return result, nil 
-}
-// Custom group the field.
-// Parameters:
-//   customGroupItems - []DiscreteGroupItem 
-//   newField - bool 
-// Returns:
-//   bool  
-func (instance *PivotField) GroupBy(customgroupitems []DiscreteGroupItem, newfield bool)  (bool,  error)  {
-	
-	customgroupitems_length := len(customgroupitems)
-	vector_customgroupitems:= make([]unsafe.Pointer, customgroupitems_length)
-	for i := 0; i < customgroupitems_length; i++ {
-		vector_customgroupitems[i] = customgroupitems[i].ptr
-	}
-
-
-	CGoReturnPtr := C.CellsGoFunctoinZZNS(C.CString("PivotField_GroupBy"), instance.ptr, unsafe.Pointer(&vector_customgroupitems[0]), C.int( len(customgroupitems)), C.bool(newfield))
+	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("PivotField_Group_PivotFieldGroupOptions"), instance.ptr, options_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3142,7 +3268,7 @@ func (instance *PivotField) GroupBy(customgroupitems []DiscreteGroupItem, newfie
 //   void  
 func (instance *PivotField) Ungroup()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotField_Ungroup"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotField_Ungroup"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3173,7 +3299,7 @@ func (instance *PivotField) GetPivotFilterByType(type_ PivotFilterType)  (*Pivot
 //   []PivotFilter  
 func (instance *PivotField) GetFilters()  ([]PivotFilter,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotField_GetFilters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotField_GetFilters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3194,7 +3320,7 @@ func (instance *PivotField) GetFilters()  ([]PivotFilter,  error)  {
 //   void  
 func (instance *PivotField) ClearFilter()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotField_ClearFilter"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotField_ClearFilter"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3212,7 +3338,7 @@ func (instance *PivotField) ClearFilter()  error {
 //   PivotFilter  
 func (instance *PivotField) FilterTop10(valuefieldindex int32, type_ PivotFilterType, istop bool, itemcount int32)  (*PivotFilter,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZNT(C.CString("PivotField_FilterTop10"), instance.ptr, C.int(valuefieldindex), C.int( int32(type_)), C.bool(istop), C.int(itemcount))
+	CGoReturnPtr := C.CellsGoFunctoinZZNU(C.CString("PivotField_FilterTop10"), instance.ptr, C.int(valuefieldindex), C.int( int32(type_)), C.bool(istop), C.int(itemcount))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3233,7 +3359,7 @@ func (instance *PivotField) FilterTop10(valuefieldindex int32, type_ PivotFilter
 //   PivotFilter  
 func (instance *PivotField) FilterByValue(valuefieldindex int32, type_ PivotFilterType, value1 float64, value2 float64)  (*PivotFilter,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZNU(C.CString("PivotField_FilterByValue"), instance.ptr, C.int(valuefieldindex), C.int( int32(type_)), C.double(value1), C.double(value2))
+	CGoReturnPtr := C.CellsGoFunctoinZZNV(C.CString("PivotField_FilterByValue"), instance.ptr, C.int(valuefieldindex), C.int( int32(type_)), C.double(value1), C.double(value2))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3253,7 +3379,7 @@ func (instance *PivotField) FilterByValue(valuefieldindex int32, type_ PivotFilt
 //   PivotFilter  
 func (instance *PivotField) FilterByLabel(type_ PivotFilterType, label1 string, label2 string)  (*PivotFilter,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZNV(C.CString("PivotField_FilterByLabel"), instance.ptr, C.int( int32(type_)), C.CString(label1), C.CString(label2))
+	CGoReturnPtr := C.CellsGoFunctoinZZNW(C.CString("PivotField_FilterByLabel"), instance.ptr, C.int( int32(type_)), C.CString(label1), C.CString(label2))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3276,7 +3402,7 @@ func (instance *PivotField) FilterByDate(type_ PivotFilterType, datetime1 time.T
 	time_datetime1 := C.Get_Date( C.int(datetime1.Year()), C.int(datetime1.Month()) , C.int(datetime1.Day()) , C.int(datetime1.Hour()) , C.int(datetime1.Minute()) , C.int(datetime1.Second())  )
 	time_datetime2 := C.Get_Date( C.int(datetime2.Year()), C.int(datetime2.Month()) , C.int(datetime2.Day()) , C.int(datetime2.Hour()) , C.int(datetime2.Minute()) , C.int(datetime2.Second())  )
 
-	CGoReturnPtr := C.CellsGoFunctoinZZNW(C.CString("PivotField_FilterByDate"), instance.ptr, C.int( int32(type_)), time_datetime1, time_datetime2)
+	CGoReturnPtr := C.CellsGoFunctoinZZNX(C.CString("PivotField_FilterByDate"), instance.ptr, C.int( int32(type_)), time_datetime1, time_datetime2)
 	C.Delete_GetDate( time_datetime1)
 	C.Delete_GetDate( time_datetime2)
 
@@ -3290,12 +3416,12 @@ func (instance *PivotField) FilterByDate(type_ PivotFilterType, datetime1 time.T
 
 	return result, nil 
 }
-// Indicates whether the this pivot field is calculated field.
+// Indicates whether the this pivot field is a calculated field.
 // Returns:
 //   bool  
 func (instance *PivotField) IsCalculatedField()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_IsCalculatedField"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_IsCalculatedField"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3305,12 +3431,12 @@ func (instance *PivotField) IsCalculatedField()  (bool,  error)  {
 	return result, nil 
 }
 // Gets the formula of the calculated field .
-// Only works for calculated field.
+// Only works for the calculated field.
 // Returns:
 //   string  
 func (instance *PivotField) GetFormula()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotField_GetFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotField_GetFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3324,7 +3450,7 @@ func (instance *PivotField) GetFormula()  (string,  error)  {
 //   bool  
 func (instance *PivotField) IsValuesField()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_IsValuesField"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_IsValuesField"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3338,7 +3464,7 @@ func (instance *PivotField) IsValuesField()  (bool,  error)  {
 //   int32  
 func (instance *PivotField) GetBaseIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotField_GetBaseIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_GetBaseIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3354,7 +3480,7 @@ func (instance *PivotField) GetBaseIndex()  (int32,  error)  {
 //   void  
 func (instance *PivotField) SetBaseIndex(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotField_SetBaseIndex"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotField_SetBaseIndex"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3367,7 +3493,7 @@ func (instance *PivotField) SetBaseIndex(value int32)  error {
 //   int32  
 func (instance *PivotField) GetPosition()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotField_GetPosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_GetPosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3381,7 +3507,7 @@ func (instance *PivotField) GetPosition()  (int32,  error)  {
 //   int32  
 func (instance *PivotField) GetRegionType()  (PivotFieldType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotField_GetRegionType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetRegionType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3398,7 +3524,7 @@ func (instance *PivotField) GetRegionType()  (PivotFieldType,  error)  {
 //   string  
 func (instance *PivotField) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotField_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotField_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3414,7 +3540,7 @@ func (instance *PivotField) GetName()  (string,  error)  {
 //   void  
 func (instance *PivotField) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotField_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotField_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3427,7 +3553,7 @@ func (instance *PivotField) SetName(value string)  error {
 //   string  
 func (instance *PivotField) GetDisplayName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotField_GetDisplayName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotField_GetDisplayName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3443,7 +3569,7 @@ func (instance *PivotField) GetDisplayName()  (string,  error)  {
 //   void  
 func (instance *PivotField) SetDisplayName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotField_SetDisplayName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotField_SetDisplayName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3488,7 +3614,7 @@ func (instance *PivotField) GetSubtotals_PivotFieldSubtotalType(subtotaltype Piv
 //   int32  
 func (instance *PivotField) GetSubtotals()  (PivotFieldSubtotalType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotField_GetSubtotals"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetSubtotals"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3507,7 +3633,7 @@ func (instance *PivotField) GetSubtotals()  (PivotFieldSubtotalType,  error)  {
 //   void  
 func (instance *PivotField) SetSubtotals_PivotFieldSubtotalType(value PivotFieldSubtotalType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotField_SetSubtotals_PivotFieldSubtotalType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotField_SetSubtotals_PivotFieldSubtotalType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3520,7 +3646,7 @@ func (instance *PivotField) SetSubtotals_PivotFieldSubtotalType(value PivotField
 //   bool  
 func (instance *PivotField) IsAutoSubtotals()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_IsAutoSubtotals"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_IsAutoSubtotals"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3536,7 +3662,7 @@ func (instance *PivotField) IsAutoSubtotals()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetIsAutoSubtotals(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetIsAutoSubtotals"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetIsAutoSubtotals"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3550,7 +3676,7 @@ func (instance *PivotField) SetIsAutoSubtotals(value bool)  error {
 //   bool  
 func (instance *PivotField) GetAllowDraggingToRow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetAllowDraggingToRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetAllowDraggingToRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3567,7 +3693,7 @@ func (instance *PivotField) GetAllowDraggingToRow()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetAllowDraggingToRow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetAllowDraggingToRow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetAllowDraggingToRow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3581,7 +3707,7 @@ func (instance *PivotField) SetAllowDraggingToRow(value bool)  error {
 //   bool  
 func (instance *PivotField) GetAllowDraggingToColumn()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetAllowDraggingToColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetAllowDraggingToColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3598,7 +3724,7 @@ func (instance *PivotField) GetAllowDraggingToColumn()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetAllowDraggingToColumn(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetAllowDraggingToColumn"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetAllowDraggingToColumn"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3612,7 +3738,7 @@ func (instance *PivotField) SetAllowDraggingToColumn(value bool)  error {
 //   bool  
 func (instance *PivotField) GetAllowDraggingToPage()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetAllowDraggingToPage"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetAllowDraggingToPage"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3629,7 +3755,7 @@ func (instance *PivotField) GetAllowDraggingToPage()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetAllowDraggingToPage(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetAllowDraggingToPage"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetAllowDraggingToPage"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3643,7 +3769,7 @@ func (instance *PivotField) SetAllowDraggingToPage(value bool)  error {
 //   bool  
 func (instance *PivotField) GetAllowRemovingFromView()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetAllowRemovingFromView"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetAllowRemovingFromView"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3660,7 +3786,7 @@ func (instance *PivotField) GetAllowRemovingFromView()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetAllowRemovingFromView(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetAllowRemovingFromView"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetAllowRemovingFromView"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3674,7 +3800,7 @@ func (instance *PivotField) SetAllowRemovingFromView(value bool)  error {
 //   bool  
 func (instance *PivotField) GetAllowDraggingToData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetAllowDraggingToData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetAllowDraggingToData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3691,7 +3817,7 @@ func (instance *PivotField) GetAllowDraggingToData()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetAllowDraggingToData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetAllowDraggingToData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetAllowDraggingToData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3699,44 +3825,13 @@ func (instance *PivotField) SetAllowDraggingToData(value bool)  error {
 
 	return nil 
 }
-// Indicates whether multiple items could be selected in the page field.
-// The default value is false.
-// Returns:
-//   bool  
-func (instance *PivotField) IsMultipleItemSelectionAllowed()  (bool,  error)  {
-	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_IsMultipleItemSelectionAllowed"), instance.ptr)
-	if CGoReturnPtr.error_no != 0 {
-		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  true, err
-	}
-	result := bool(CGoReturnPtr.return_value) 
-
-	return result, nil 
-}
-// Indicates whether multiple items could be selected in the page field.
-// The default value is false.
-// Parameters:
-//   value - bool 
-// Returns:
-//   void  
-func (instance *PivotField) SetIsMultipleItemSelectionAllowed(value bool)  error {
-	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetIsMultipleItemSelectionAllowed"), instance.ptr, C.bool(value))
-	if CGoReturnPtr.error_no != 0 {
-		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  err
-	}
-
-	return nil 
-}
-// Indicates whether to repeat labels of the field in the region.
+// Indicates whether to repeat labels of the field in the row or column region.
 // The default value is false.
 // Returns:
 //   bool  
 func (instance *PivotField) IsRepeatItemLabels()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_IsRepeatItemLabels"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_IsRepeatItemLabels"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3745,7 +3840,7 @@ func (instance *PivotField) IsRepeatItemLabels()  (bool,  error)  {
 
 	return result, nil 
 }
-// Indicates whether to repeat labels of the field in the region.
+// Indicates whether to repeat labels of the field in the row or column region.
 // The default value is false.
 // Parameters:
 //   value - bool 
@@ -3753,7 +3848,7 @@ func (instance *PivotField) IsRepeatItemLabels()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetIsRepeatItemLabels(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetIsRepeatItemLabels"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetIsRepeatItemLabels"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3767,7 +3862,7 @@ func (instance *PivotField) SetIsRepeatItemLabels(value bool)  error {
 //   bool  
 func (instance *PivotField) IsIncludeNewItemsInFilter()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_IsIncludeNewItemsInFilter"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_IsIncludeNewItemsInFilter"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3784,7 +3879,7 @@ func (instance *PivotField) IsIncludeNewItemsInFilter()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetIsIncludeNewItemsInFilter(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetIsIncludeNewItemsInFilter"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetIsIncludeNewItemsInFilter"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3798,7 +3893,7 @@ func (instance *PivotField) SetIsIncludeNewItemsInFilter(value bool)  error {
 //   bool  
 func (instance *PivotField) IsInsertPageBreaksBetweenItems()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_IsInsertPageBreaksBetweenItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_IsInsertPageBreaksBetweenItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3815,7 +3910,7 @@ func (instance *PivotField) IsInsertPageBreaksBetweenItems()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetIsInsertPageBreaksBetweenItems(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetIsInsertPageBreaksBetweenItems"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetIsInsertPageBreaksBetweenItems"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3830,7 +3925,7 @@ func (instance *PivotField) SetIsInsertPageBreaksBetweenItems(value bool)  error
 //   bool  
 func (instance *PivotField) GetShowAllItems()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetShowAllItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetShowAllItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3848,7 +3943,7 @@ func (instance *PivotField) GetShowAllItems()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetShowAllItems(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetShowAllItems"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetShowAllItems"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3863,7 +3958,7 @@ func (instance *PivotField) SetShowAllItems(value bool)  error {
 //   void  
 func (instance *PivotField) SortBy_SortOrder(sorttype SortOrder)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotField_SortBy_SortOrder"), instance.ptr, C.int( int32(sorttype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotField_SortBy_SortOrder"), instance.ptr, C.int( int32(sorttype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3880,7 +3975,24 @@ func (instance *PivotField) SortBy_SortOrder(sorttype SortOrder)  error {
 //   void  
 func (instance *PivotField) SortBy_SortOrder_Int_String(sorttype SortOrder, fieldsortedby int32, cellname string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZNX(C.CString("PivotField_SortBy_SortOrder_Integer_String"), instance.ptr, C.int( int32(sorttype)), C.int(fieldsortedby), C.CString(cellname))
+	CGoReturnPtr := C.CellsGoFunctoinZZIC(C.CString("PivotField_SortBy_SortOrder_Integer_String"), instance.ptr, C.int( int32(sorttype)), C.int(fieldsortedby), C.CString(cellname))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
+// Sorts this pivot field.
+// Parameters:
+//   sortType - int32 
+//   fieldSortedBy - string 
+//   cellName - string 
+// Returns:
+//   void  
+func (instance *PivotField) SortBy_SortOrder_String_String(sorttype SortOrder, fieldsortedby string, cellname string)  error {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZKD(C.CString("PivotField_SortBy_SortOrder_String_String"), instance.ptr, C.int( int32(sorttype)), C.CString(fieldsortedby), C.CString(cellname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3893,7 +4005,7 @@ func (instance *PivotField) SortBy_SortOrder_Int_String(sorttype SortOrder, fiel
 //   PivotFieldSortSetting  
 func (instance *PivotField) GetSortSetting()  (*PivotFieldSortSetting,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetSortSetting"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotField_GetSortSetting"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3909,7 +4021,7 @@ func (instance *PivotField) GetSortSetting()  (*PivotFieldSortSetting,  error)  
 //   PivotFieldTop10AutoShowSettings  
 func (instance *PivotField) GetTop10AutoShowSettings()  (*PivotFieldTop10AutoShowSettings,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetTop10AutoShowSettings"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotField_GetTop10AutoShowSettings"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3943,7 +4055,7 @@ func (instance *PivotField) Top10AutoShow(isautoshow bool, istop bool, count int
 //   int32  
 func (instance *PivotField) GetFunction()  (ConsolidationFunction,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotField_GetFunction"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetFunction"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3962,7 +4074,7 @@ func (instance *PivotField) GetFunction()  (ConsolidationFunction,  error)  {
 //   void  
 func (instance *PivotField) SetFunction(value ConsolidationFunction)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotField_SetFunction"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotField_SetFunction"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3970,17 +4082,33 @@ func (instance *PivotField) SetFunction(value ConsolidationFunction)  error {
 
 	return nil 
 }
-// Shows values of data field as different display format when the ShowDataAs calculation is in use.
+// Sets the "Show Values As" calculation for this pivot field.
 // Parameters:
-//   displayFormat - int32 
+//   showValuesAsType - int32 
 //   baseField - int32 
-//   baseItemPositionType - int32 
 //   baseItem - int32 
 // Returns:
 //   void  
-func (instance *PivotField) ShowValuesAs(displayformat PivotFieldDataDisplayFormat, basefield int32, baseitempositiontype PivotItemPositionType, baseitem int32)  error {
+func (instance *PivotField) ShowValuesAs_PivotShowValuesAsType_Int_Int(showvaluesastype PivotShowValuesAsType, basefield int32, baseitem int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZOA(C.CString("PivotField_ShowValuesAs"), instance.ptr, C.int( int32(displayformat)), C.int(basefield), C.int( int32(baseitempositiontype)), C.int(baseitem))
+	CGoReturnPtr := C.CellsGoFunctoinZZOA(C.CString("PivotField_ShowValuesAs_PivotShowValuesAsType_Integer_Integer"), instance.ptr, C.int( int32(showvaluesastype)), C.int(basefield), C.int(baseitem))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
+// Configures the "Show Values As" calculation for this data field.
+// Parameters:
+//   showValuesAsType - int32 
+//   baseField - string 
+//   baseItem - string 
+// Returns:
+//   void  
+func (instance *PivotField) ShowValuesAs_PivotShowValuesAsType_String_String(showvaluesastype PivotShowValuesAsType, basefield string, baseitem string)  error {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZKD(C.CString("PivotField_ShowValuesAs_PivotShowValuesAsType_String_String"), instance.ptr, C.int( int32(showvaluesastype)), C.CString(basefield), C.CString(baseitem))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3993,7 +4121,7 @@ func (instance *PivotField) ShowValuesAs(displayformat PivotFieldDataDisplayForm
 //   PivotShowValuesSetting  
 func (instance *PivotField) GetShowValuesSetting()  (*PivotShowValuesSetting,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotField_GetShowValuesSetting"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotField_GetShowValuesSetting"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4004,30 +4132,90 @@ func (instance *PivotField) GetShowValuesSetting()  (*PivotShowValuesSetting,  e
 
 	return result, nil 
 }
-// Represents the current selected page item of the page field to filter data.
-// Only valid for page fields.
+// Gets the display text of the current page item for this pivot field (page field only).
 // Returns:
-//   int16  
-func (instance *PivotField) GetCurrentPageItem()  (int16,  error)  {
+//   string  
+func (instance *PivotField) GetCurrentPageItemText()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZHW(C.CString("PivotField_GetCurrentPageItem"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotField_GetCurrentPageItemText"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  "", err
+	}
+	result := C.GoString(CGoReturnPtr.return_value) 
+
+	return result, nil 
+}
+// Gets the display text of the current page item for this pivot field (page field only).
+// Parameters:
+//   value - string 
+// Returns:
+//   void  
+func (instance *PivotField) SetCurrentPageItemText(value string)  error {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotField_SetCurrentPageItemText"), instance.ptr, C.CString(value))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
+// Indicates whether multiple items could be selected in the page field.
+// The default value is false.
+// Returns:
+//   bool  
+func (instance *PivotField) IsMultipleItemSelection()  (bool,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_IsMultipleItemSelection"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  true, err
+	}
+	result := bool(CGoReturnPtr.return_value) 
+
+	return result, nil 
+}
+// Indicates whether multiple items could be selected in the page field.
+// The default value is false.
+// Parameters:
+//   value - bool 
+// Returns:
+//   void  
+func (instance *PivotField) SetIsMultipleItemSelection(value bool)  error {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetIsMultipleItemSelection"), instance.ptr, C.bool(value))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
+// Identifies the selected entry for the page filter.
+// If equal to <see cref="PivotItem.PageFilterAllItems"/>, all items are selected.
+// Returns:
+//   int32  
+func (instance *PivotField) GetPageFilterItem()  (int32,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_GetPageFilterItem"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
 	}
-	result := int16(CGoReturnPtr.return_value) 
+	result := int32(CGoReturnPtr.return_value) 
 
 	return result, nil 
 }
-// Represents the current selected page item of the page field to filter data.
-// Only valid for page fields.
+// Identifies the selected entry for the page filter.
+// If equal to <see cref="PivotItem.PageFilterAllItems"/>, all items are selected.
 // Parameters:
-//   value - int16 
+//   value - int32 
 // Returns:
 //   void  
-func (instance *PivotField) SetCurrentPageItem(value int16)  error {
+func (instance *PivotField) SetPageFilterItem(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZMT(C.CString("PivotField_SetCurrentPageItem"), instance.ptr, C.short(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotField_SetPageFilterItem"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4041,7 +4229,7 @@ func (instance *PivotField) SetCurrentPageItem(value int16)  error {
 //   bool  
 func (instance *PivotField) GetInsertBlankRow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetInsertBlankRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetInsertBlankRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4058,7 +4246,7 @@ func (instance *PivotField) GetInsertBlankRow()  (bool,  error)  {
 //   void  
 func (instance *PivotField) SetInsertBlankRow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetInsertBlankRow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetInsertBlankRow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4066,12 +4254,12 @@ func (instance *PivotField) SetInsertBlankRow(value bool)  error {
 
 	return nil 
 }
-// Indicates whether to display subtotals at the top or bottom of items when ShowInOutlineForm is true, then
+// Indicates whether to display subtotals at the top or bottom of items.
 // Returns:
 //   bool  
 func (instance *PivotField) GetShowSubtotalAtTop()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetShowSubtotalAtTop"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetShowSubtotalAtTop"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4080,14 +4268,14 @@ func (instance *PivotField) GetShowSubtotalAtTop()  (bool,  error)  {
 
 	return result, nil 
 }
-// Indicates whether to display subtotals at the top or bottom of items when ShowInOutlineForm is true, then
+// Indicates whether to display subtotals at the top or bottom of items.
 // Parameters:
 //   value - bool 
 // Returns:
 //   void  
 func (instance *PivotField) SetShowSubtotalAtTop(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetShowSubtotalAtTop"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetShowSubtotalAtTop"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4095,12 +4283,13 @@ func (instance *PivotField) SetShowSubtotalAtTop(value bool)  error {
 
 	return nil 
 }
-// Indicates whether to layout this field in outline form on the Pivot Table view.
+// Gets or sets a value indicating whether this row field uses outline layout.
+// Only applies to row fields.
 // Returns:
 //   bool  
 func (instance *PivotField) GetShowInOutlineForm()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetShowInOutlineForm"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetShowInOutlineForm"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4109,14 +4298,46 @@ func (instance *PivotField) GetShowInOutlineForm()  (bool,  error)  {
 
 	return result, nil 
 }
-// Indicates whether to layout this field in outline form on the Pivot Table view.
+// Gets or sets a value indicating whether this row field uses outline layout.
+// Only applies to row fields.
 // Parameters:
 //   value - bool 
 // Returns:
 //   void  
 func (instance *PivotField) SetShowInOutlineForm(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetShowInOutlineForm"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetShowInOutlineForm"), instance.ptr, C.bool(value))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
+// Gets or sets a value indicating whether this row field uses compact form layout.
+// Only applies to row fields.
+// Returns:
+//   bool  
+func (instance *PivotField) GetShowInCompactForm()  (bool,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotField_GetShowInCompactForm"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  true, err
+	}
+	result := bool(CGoReturnPtr.return_value) 
+
+	return result, nil 
+}
+// Gets or sets a value indicating whether this row field uses compact form layout.
+// Only applies to row fields.
+// Parameters:
+//   value - bool 
+// Returns:
+//   void  
+func (instance *PivotField) SetShowInCompactForm(value bool)  error {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_SetShowInCompactForm"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4129,7 +4350,7 @@ func (instance *PivotField) SetShowInOutlineForm(value bool)  error {
 //   int32  
 func (instance *PivotField) GetNumber()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotField_GetNumber"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_GetNumber"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4145,7 +4366,7 @@ func (instance *PivotField) GetNumber()  (int32,  error)  {
 //   void  
 func (instance *PivotField) SetNumber(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotField_SetNumber"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotField_SetNumber"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4158,7 +4379,7 @@ func (instance *PivotField) SetNumber(value int32)  error {
 //   string  
 func (instance *PivotField) Get_NumberFormat()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotField_Get_NumberFormat"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotField_Get_NumberFormat"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -4174,7 +4395,7 @@ func (instance *PivotField) Get_NumberFormat()  (string,  error)  {
 //   void  
 func (instance *PivotField) SetNumberFormat(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotField_SetNumberFormat"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotField_SetNumberFormat"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4182,12 +4403,12 @@ func (instance *PivotField) SetNumberFormat(value string)  error {
 
 	return nil 
 }
-// Hides all details
+// Hides all details of each pivot item.
 // Returns:
 //   void  
 func (instance *PivotField) HideAllDetails()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotField_HideAllDetails"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotField_HideAllDetails"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4195,12 +4416,12 @@ func (instance *PivotField) HideAllDetails()  error {
 
 	return nil 
 }
-// Show all details
+// Show all details of each pivot item.
 // Returns:
 //   void  
 func (instance *PivotField) ShowAllDetails()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotField_ShowAllDetails"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotField_ShowAllDetails"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4213,7 +4434,7 @@ func (instance *PivotField) ShowAllDetails()  error {
 //   []string  
 func (instance *PivotField) GetItems()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotField_GetItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotField_GetItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4234,7 +4455,7 @@ func (instance *PivotField) GetItems()  ([]string,  error)  {
 //   []string  
 func (instance *PivotField) GetOriginalItems()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotField_GetOriginalItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotField_GetOriginalItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4259,35 +4480,6 @@ func (instance *PivotField) GetOriginalItems()  ([]string,  error)  {
 func (instance *PivotField) AddCalculatedItem(name string, formula string)  error {
 	
 	CGoReturnPtr := C.CellsGoFunctoinZZFO(C.CString("PivotField_AddCalculatedItem"), instance.ptr, C.CString(name), C.CString(formula))
-	if CGoReturnPtr.error_no != 0 {
-		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  err
-	}
-
-	return nil 
-}
-// Indicates whether to display labels of the next field in the same column on the Pivot Table view
-// Returns:
-//   bool  
-func (instance *PivotField) GetShowCompact()  (bool,  error)  {
-	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotField_GetShowCompact"), instance.ptr)
-	if CGoReturnPtr.error_no != 0 {
-		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  true, err
-	}
-	result := bool(CGoReturnPtr.return_value) 
-
-	return result, nil 
-}
-// Indicates whether to display labels of the next field in the same column on the Pivot Table view
-// Parameters:
-//   value - bool 
-// Returns:
-//   void  
-func (instance *PivotField) SetShowCompact(value bool)  error {
-	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotField_SetShowCompact"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4321,7 +4513,7 @@ type PivotFieldCollection struct {
 //   bool  
 func (instance *PivotFieldCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4335,7 +4527,7 @@ func (instance *PivotFieldCollection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotFieldCollection) GetType()  (PivotFieldType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFieldCollection_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFieldCollection_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4391,7 +4583,7 @@ func (instance *PivotFieldCollection) Get_String(name string)  (*PivotField,  er
 //   void  
 func (instance *PivotFieldCollection) RemoveAt(index int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFieldCollection_RemoveAt"), instance.ptr, C.int(index))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFieldCollection_RemoveAt"), instance.ptr, C.int(index))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4417,17 +4609,33 @@ func (instance *PivotFieldCollection) AddByBaseIndex(basefieldindex int32)  (int
 }
 // Adds a PivotField Object to the specific type PivotFields.
 // Parameters:
+//   baseFieldName - string 
+// Returns:
+//   int32  
+func (instance *PivotFieldCollection) Add_String(basefieldname string)  (int32,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZEM(C.CString("PivotFieldCollection_Add_String"), instance.ptr, C.CString(basefieldname))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  0, err
+	}
+	result := int32(CGoReturnPtr.return_value) 
+
+	return result, nil 
+}
+// Adds a PivotField Object to the specific type PivotFields.
+// Parameters:
 //   pivotField - PivotField 
 // Returns:
 //   int32  
-func (instance *PivotFieldCollection) Add(pivotfield *PivotField)  (int32,  error)  {
+func (instance *PivotFieldCollection) Add_PivotField(pivotfield *PivotField)  (int32,  error)  {
 	
 	var pivotfield_ptr unsafe.Pointer = nil
 	if pivotfield != nil {
 	  pivotfield_ptr =pivotfield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZFN(C.CString("PivotFieldCollection_Add"), instance.ptr, pivotfield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZFN(C.CString("PivotFieldCollection_Add_PivotField"), instance.ptr, pivotfield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4449,7 +4657,7 @@ func (instance *PivotFieldCollection) Insert(index int32, pivotfield *PivotField
 	  pivotfield_ptr =pivotfield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZT(C.CString("PivotFieldCollection_Insert"), instance.ptr, C.int(index), pivotfield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZS(C.CString("PivotFieldCollection_Insert"), instance.ptr, C.int(index), pivotfield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4462,7 +4670,7 @@ func (instance *PivotFieldCollection) Insert(index int32, pivotfield *PivotField
 //   void  
 func (instance *PivotFieldCollection) Clear()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotFieldCollection_Clear"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFieldCollection_Clear"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4482,7 +4690,7 @@ func (instance *PivotFieldCollection) Remove(pivotfield *PivotField)  error {
 	  pivotfield_ptr =pivotfield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotFieldCollection_Remove"), instance.ptr, pivotfield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotFieldCollection_Remove"), instance.ptr, pivotfield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4490,15 +4698,15 @@ func (instance *PivotFieldCollection) Remove(pivotfield *PivotField)  error {
 
 	return nil 
 }
-// Moves the PivotField from current position to destination position
+// Moves the <see cref="PivotField"/> from current position to destination position
 // Parameters:
 //   currPos - int32 
 //   destPos - int32 
 // Returns:
 //   void  
-func (instance *PivotFieldCollection) Move(currpos int32, destpos int32)  error {
+func (instance *PivotFieldCollection) MoveTo(currpos int32, destpos int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZCH(C.CString("PivotFieldCollection_Move"), instance.ptr, C.int(currpos), C.int(destpos))
+	CGoReturnPtr := C.CellsGoFunctoinZZCH(C.CString("PivotFieldCollection_MoveTo"), instance.ptr, C.int(currpos), C.int(destpos))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4511,7 +4719,7 @@ func (instance *PivotFieldCollection) Move(currpos int32, destpos int32)  error 
 //   int32  
 func (instance *PivotFieldCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFieldCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4543,7 +4751,7 @@ type PivotFieldGroupOptions struct {
 // Default constructor.
 func NewPivotFieldGroupOptions() ( *PivotFieldGroupOptions, error) {
 	pivotfieldgroupoptions := &PivotFieldGroupOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotFieldGroupOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotFieldGroupOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivotfieldgroupoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotfieldgroupoptions, DeletePivotFieldGroupOptions)
@@ -4560,7 +4768,7 @@ func NewPivotFieldGroupOptions() ( *PivotFieldGroupOptions, error) {
 //   bool  
 func (instance *PivotFieldGroupOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldGroupOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldGroupOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4574,7 +4782,7 @@ func (instance *PivotFieldGroupOptions) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *PivotFieldGroupOptions) IsAutoStart()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldGroupOptions_IsAutoStart"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldGroupOptions_IsAutoStart"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4590,7 +4798,7 @@ func (instance *PivotFieldGroupOptions) IsAutoStart()  (bool,  error)  {
 //   void  
 func (instance *PivotFieldGroupOptions) SetIsAutoStart(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldGroupOptions_SetIsAutoStart"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldGroupOptions_SetIsAutoStart"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4603,7 +4811,7 @@ func (instance *PivotFieldGroupOptions) SetIsAutoStart(value bool)  error {
 //   bool  
 func (instance *PivotFieldGroupOptions) IsAutoEnd()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldGroupOptions_IsAutoEnd"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldGroupOptions_IsAutoEnd"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4619,7 +4827,7 @@ func (instance *PivotFieldGroupOptions) IsAutoEnd()  (bool,  error)  {
 //   void  
 func (instance *PivotFieldGroupOptions) SetIsAutoEnd(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldGroupOptions_SetIsAutoEnd"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldGroupOptions_SetIsAutoEnd"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4786,7 +4994,7 @@ func (instance *PivotFieldGroupOptions) SetInterval(value float64)  error {
 //   int32  
 func (instance *PivotFieldGroupOptions) GetGroupType()  (PivotGroupByType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFieldGroupOptions_GetGroupType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFieldGroupOptions_GetGroupType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4806,7 +5014,50 @@ func (instance *PivotFieldGroupOptions) GetGroupType()  (PivotGroupByType,  erro
 //   void  
 func (instance *PivotFieldGroupOptions) SetGroupType(value PivotGroupByType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotFieldGroupOptions_SetGroupType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFieldGroupOptions_SetGroupType"), instance.ptr, C.int( int32(value)))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
+// Gets and sets discrete group items.
+// Returns:
+//   []DiscreteGroupItem  
+func (instance *PivotFieldGroupOptions) GetDiscreteGroupItems()  ([]DiscreteGroupItem,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotFieldGroupOptions_GetDiscreteGroupItems"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  nil, err
+	}
+	result:= make([]DiscreteGroupItem, CGoReturnPtr.column_length)
+	for i := 0; i < int(CGoReturnPtr.column_length); i++ {
+	   offset := uintptr(C.size_t(i)) * uintptr(CGoReturnPtr.size)
+	   goObject := &DiscreteGroupItem{}
+	   goObject.ptr =unsafe.Pointer(uintptr( unsafe.Pointer(CGoReturnPtr.return_value)) + offset)
+	   result[i] = *goObject
+	}
+	 
+
+	return result, nil 
+}
+// Gets and sets discrete group items.
+// Parameters:
+//   value - []DiscreteGroupItem 
+// Returns:
+//   void  
+func (instance *PivotFieldGroupOptions) SetDiscreteGroupItems(value []DiscreteGroupItem)  error {
+	
+	value_length := len(value)
+	vector_value:= make([]unsafe.Pointer, value_length)
+	for i := 0; i < value_length; i++ {
+		vector_value[i] = value[i].ptr
+	}
+
+
+	CGoReturnPtr := C.CellsGoFunctoinZZAJ(C.CString("PivotFieldGroupOptions_SetDiscreteGroupItems"), instance.ptr, unsafe.Pointer(&vector_value[0]), C.int( len(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4819,7 +5070,7 @@ func (instance *PivotFieldGroupOptions) SetGroupType(value PivotGroupByType)  er
 //   []PivotGroupByType  
 func (instance *PivotFieldGroupOptions) GetGroupTypes()  ([]PivotGroupByType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotFieldGroupOptions_GetGroupTypes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotFieldGroupOptions_GetGroupTypes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -4854,7 +5105,7 @@ func (instance *PivotFieldGroupOptions) SetGroupTypes(value []PivotGroupByType) 
 //   bool  
 func (instance *PivotFieldGroupOptions) GetNewPivotField()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldGroupOptions_GetNewPivotField"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldGroupOptions_GetNewPivotField"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4870,7 +5121,7 @@ func (instance *PivotFieldGroupOptions) GetNewPivotField()  (bool,  error)  {
 //   void  
 func (instance *PivotFieldGroupOptions) SetNewPivotField(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldGroupOptions_SetNewPivotField"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldGroupOptions_SetNewPivotField"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4901,7 +5152,7 @@ type PivotFieldGroupSettings struct {
 // Default constructor.
 func NewPivotFieldGroupSettings() ( *PivotFieldGroupSettings, error) {
 	pivotfieldgroupsettings := &PivotFieldGroupSettings{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotFieldGroupSettings"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotFieldGroupSettings"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivotfieldgroupsettings.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotfieldgroupsettings, DeletePivotFieldGroupSettings)
@@ -4918,7 +5169,7 @@ func NewPivotFieldGroupSettings() ( *PivotFieldGroupSettings, error) {
 //   bool  
 func (instance *PivotFieldGroupSettings) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldGroupSettings_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldGroupSettings_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4932,7 +5183,7 @@ func (instance *PivotFieldGroupSettings) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotFieldGroupSettings) GetType()  (PivotFieldGroupType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFieldGroupSettings_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFieldGroupSettings_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -4970,7 +5221,7 @@ type PivotFieldSortSetting struct {
 //   bool  
 func (instance *PivotFieldSortSetting) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldSortSetting_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldSortSetting_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4984,7 +5235,7 @@ func (instance *PivotFieldSortSetting) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotFieldSortSetting) GetSortType()  (SortOrder,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFieldSortSetting_GetSortType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFieldSortSetting_GetSortType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5003,7 +5254,7 @@ func (instance *PivotFieldSortSetting) GetSortType()  (SortOrder,  error)  {
 //   void  
 func (instance *PivotFieldSortSetting) SetSortType(value SortOrder)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotFieldSortSetting_SetSortType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFieldSortSetting_SetSortType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5016,7 +5267,7 @@ func (instance *PivotFieldSortSetting) SetSortType(value SortOrder)  error {
 //   bool  
 func (instance *PivotFieldSortSetting) IsSortByLabels()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldSortSetting_IsSortByLabels"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldSortSetting_IsSortByLabels"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5032,7 +5283,7 @@ func (instance *PivotFieldSortSetting) IsSortByLabels()  (bool,  error)  {
 //   int32  
 func (instance *PivotFieldSortSetting) GetSortBy()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFieldSortSetting_GetSortBy"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldSortSetting_GetSortBy"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5050,7 +5301,7 @@ func (instance *PivotFieldSortSetting) GetSortBy()  (int32,  error)  {
 //   void  
 func (instance *PivotFieldSortSetting) SetSortBy(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFieldSortSetting_SetSortBy"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFieldSortSetting_SetSortBy"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5063,7 +5314,7 @@ func (instance *PivotFieldSortSetting) SetSortBy(value int32)  error {
 //   int32  
 func (instance *PivotFieldSortSetting) GetLineTypeSortedBy()  (PivotLineType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFieldSortSetting_GetLineTypeSortedBy"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFieldSortSetting_GetLineTypeSortedBy"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5080,7 +5331,7 @@ func (instance *PivotFieldSortSetting) GetLineTypeSortedBy()  (PivotLineType,  e
 //   bool  
 func (instance *PivotFieldSortSetting) IsSimpleSort()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldSortSetting_IsSimpleSort"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldSortSetting_IsSimpleSort"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5096,7 +5347,7 @@ func (instance *PivotFieldSortSetting) IsSimpleSort()  (bool,  error)  {
 //   void  
 func (instance *PivotFieldSortSetting) SetIsSimpleSort(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldSortSetting_SetIsSimpleSort"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldSortSetting_SetIsSimpleSort"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5109,7 +5360,7 @@ func (instance *PivotFieldSortSetting) SetIsSimpleSort(value bool)  error {
 //   string  
 func (instance *PivotFieldSortSetting) GetCell()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFieldSortSetting_GetCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotFieldSortSetting_GetCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5144,7 +5395,7 @@ type PivotFieldTop10AutoShowSettings struct {
 //   bool  
 func (instance *PivotFieldTop10AutoShowSettings) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldTop10AutoShowSettings_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldTop10AutoShowSettings_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5158,7 +5409,7 @@ func (instance *PivotFieldTop10AutoShowSettings) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *PivotFieldTop10AutoShowSettings) IsAutoShow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldTop10AutoShowSettings_IsAutoShow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldTop10AutoShowSettings_IsAutoShow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5174,7 +5425,7 @@ func (instance *PivotFieldTop10AutoShowSettings) IsAutoShow()  (bool,  error)  {
 //   void  
 func (instance *PivotFieldTop10AutoShowSettings) SetIsAutoShow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldTop10AutoShowSettings_SetIsAutoShow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldTop10AutoShowSettings_SetIsAutoShow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5187,7 +5438,7 @@ func (instance *PivotFieldTop10AutoShowSettings) SetIsAutoShow(value bool)  erro
 //   bool  
 func (instance *PivotFieldTop10AutoShowSettings) IsTop()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldTop10AutoShowSettings_IsTop"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFieldTop10AutoShowSettings_IsTop"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5203,7 +5454,7 @@ func (instance *PivotFieldTop10AutoShowSettings) IsTop()  (bool,  error)  {
 //   void  
 func (instance *PivotFieldTop10AutoShowSettings) SetIsTop(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldTop10AutoShowSettings_SetIsTop"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFieldTop10AutoShowSettings_SetIsTop"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5217,7 +5468,7 @@ func (instance *PivotFieldTop10AutoShowSettings) SetIsTop(value bool)  error {
 //   int32  
 func (instance *PivotFieldTop10AutoShowSettings) GetAutoShowCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFieldTop10AutoShowSettings_GetAutoShowCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldTop10AutoShowSettings_GetAutoShowCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5234,7 +5485,7 @@ func (instance *PivotFieldTop10AutoShowSettings) GetAutoShowCount()  (int32,  er
 //   void  
 func (instance *PivotFieldTop10AutoShowSettings) SetAutoShowCount(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFieldTop10AutoShowSettings_SetAutoShowCount"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFieldTop10AutoShowSettings_SetAutoShowCount"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5249,7 +5500,7 @@ func (instance *PivotFieldTop10AutoShowSettings) SetAutoShowCount(value int32)  
 //   int32  
 func (instance *PivotFieldTop10AutoShowSettings) GetRankBy()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFieldTop10AutoShowSettings_GetRankBy"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFieldTop10AutoShowSettings_GetRankBy"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5267,7 +5518,7 @@ func (instance *PivotFieldTop10AutoShowSettings) GetRankBy()  (int32,  error)  {
 //   void  
 func (instance *PivotFieldTop10AutoShowSettings) SetRankBy(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFieldTop10AutoShowSettings_SetRankBy"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFieldTop10AutoShowSettings_SetRankBy"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5301,7 +5552,7 @@ type PivotFilter struct {
 //   bool  
 func (instance *PivotFilter) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFilter_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFilter_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5315,7 +5566,7 @@ func (instance *PivotFilter) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *PivotFilter) GetUseWholeDay()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFilter_GetUseWholeDay"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFilter_GetUseWholeDay"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5331,7 +5582,7 @@ func (instance *PivotFilter) GetUseWholeDay()  (bool,  error)  {
 //   void  
 func (instance *PivotFilter) SetUseWholeDay(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFilter_SetUseWholeDay"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFilter_SetUseWholeDay"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5344,7 +5595,7 @@ func (instance *PivotFilter) SetUseWholeDay(value bool)  error {
 //   int32  
 func (instance *PivotFilter) GetFilterType()  (PivotFilterType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFilter_GetFilterType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFilter_GetFilterType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5361,7 +5612,7 @@ func (instance *PivotFilter) GetFilterType()  (PivotFilterType,  error)  {
 //   int32  
 func (instance *PivotFilter) GetFieldIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilter_GetFieldIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFilter_GetFieldIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5375,7 +5626,7 @@ func (instance *PivotFilter) GetFieldIndex()  (int32,  error)  {
 //   Top10Filter  
 func (instance *PivotFilter) GetTop10Value()  (*Top10Filter,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFilter_GetTop10Value"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotFilter_GetTop10Value"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5391,7 +5642,7 @@ func (instance *PivotFilter) GetTop10Value()  (*Top10Filter,  error)  {
 //   []string  
 func (instance *PivotFilter) GetLabels()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotFilter_GetLabels"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotFilter_GetLabels"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5412,7 +5663,7 @@ func (instance *PivotFilter) GetLabels()  ([]string,  error)  {
 //   []double  
 func (instance *PivotFilter) GetNumberValues()  ([]float64,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotFilter_GetNumberValues"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotFilter_GetNumberValues"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5433,7 +5684,7 @@ func (instance *PivotFilter) GetNumberValues()  ([]float64,  error)  {
 //   []Date  
 func (instance *PivotFilter) GetDateTimeValues()  ([]time.Time,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotFilter_GetDateTimeValues"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotFilter_GetDateTimeValues"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -5452,7 +5703,7 @@ func (instance *PivotFilter) GetDateTimeValues()  ([]time.Time,  error)  {
 //   int32  
 func (instance *PivotFilter) GetFilterCategory()  (FilterCategory,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFilter_GetFilterCategory"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFilter_GetFilterCategory"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5469,7 +5720,7 @@ func (instance *PivotFilter) GetFilterCategory()  (FilterCategory,  error)  {
 //   string  
 func (instance *PivotFilter) GetValue1()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFilter_GetValue1"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotFilter_GetValue1"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5485,7 +5736,7 @@ func (instance *PivotFilter) GetValue1()  (string,  error)  {
 //   void  
 func (instance *PivotFilter) SetValue1(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotFilter_SetValue1"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFilter_SetValue1"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5498,7 +5749,7 @@ func (instance *PivotFilter) SetValue1(value string)  error {
 //   string  
 func (instance *PivotFilter) GetValue2()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFilter_GetValue2"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotFilter_GetValue2"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5514,7 +5765,7 @@ func (instance *PivotFilter) GetValue2()  (string,  error)  {
 //   void  
 func (instance *PivotFilter) SetValue2(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotFilter_SetValue2"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFilter_SetValue2"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5527,7 +5778,7 @@ func (instance *PivotFilter) SetValue2(value string)  error {
 //   int32  
 func (instance *PivotFilter) GetValueFieldIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilter_GetValueFieldIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFilter_GetValueFieldIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5543,7 +5794,7 @@ func (instance *PivotFilter) GetValueFieldIndex()  (int32,  error)  {
 //   void  
 func (instance *PivotFilter) SetValueFieldIndex(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFilter_SetValueFieldIndex"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilter_SetValueFieldIndex"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5557,7 +5808,7 @@ func (instance *PivotFilter) SetValueFieldIndex(value int32)  error {
 //   int32  
 func (instance *PivotFilter) GetMeasureCubeFieldIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilter_GetMeasureCubeFieldIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFilter_GetMeasureCubeFieldIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5571,7 +5822,7 @@ func (instance *PivotFilter) GetMeasureCubeFieldIndex()  (int32,  error)  {
 //   int32  
 func (instance *PivotFilter) GetMemberPropertyFieldIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilter_GetMemberPropertyFieldIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFilter_GetMemberPropertyFieldIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5587,7 +5838,7 @@ func (instance *PivotFilter) GetMemberPropertyFieldIndex()  (int32,  error)  {
 //   void  
 func (instance *PivotFilter) SetMemberPropertyFieldIndex(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFilter_SetMemberPropertyFieldIndex"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilter_SetMemberPropertyFieldIndex"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5600,7 +5851,7 @@ func (instance *PivotFilter) SetMemberPropertyFieldIndex(value int32)  error {
 //   string  
 func (instance *PivotFilter) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFilter_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotFilter_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -5616,7 +5867,7 @@ func (instance *PivotFilter) GetName()  (string,  error)  {
 //   void  
 func (instance *PivotFilter) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotFilter_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFilter_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5629,7 +5880,7 @@ func (instance *PivotFilter) SetName(value string)  error {
 //   int32  
 func (instance *PivotFilter) GetEvaluationOrder()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilter_GetEvaluationOrder"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFilter_GetEvaluationOrder"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5645,7 +5896,7 @@ func (instance *PivotFilter) GetEvaluationOrder()  (int32,  error)  {
 //   void  
 func (instance *PivotFilter) SetEvaluationOrder(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFilter_SetEvaluationOrder"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilter_SetEvaluationOrder"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5679,7 +5930,7 @@ type PivotFilterCollection struct {
 //   bool  
 func (instance *PivotFilterCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFilterCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFilterCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5805,7 +6056,7 @@ func (instance *PivotFilterCollection) AddDateFilter(basefieldindex int32, type_
 //   void  
 func (instance *PivotFilterCollection) ClearFilter(fieldindex int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFilterCollection_ClearFilter"), instance.ptr, C.int(fieldindex))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilterCollection_ClearFilter"), instance.ptr, C.int(fieldindex))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5818,7 +6069,7 @@ func (instance *PivotFilterCollection) ClearFilter(fieldindex int32)  error {
 //   int32  
 func (instance *PivotFilterCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFilterCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFilterCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -5853,7 +6104,7 @@ type PivotFormatCondition struct {
 //   bool  
 func (instance *PivotFormatCondition) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFormatCondition_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFormatCondition_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -5869,7 +6120,7 @@ func (instance *PivotFormatCondition) IsNull()  (bool,  error)  {
 //   void  
 func (instance *PivotFormatCondition) AddDataAreaCondition_String(fieldname string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotFormatCondition_AddDataAreaCondition_String"), instance.ptr, C.CString(fieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFormatCondition_AddDataAreaCondition_String"), instance.ptr, C.CString(fieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5889,7 +6140,7 @@ func (instance *PivotFormatCondition) AddDataAreaCondition_PivotField(datafield 
 	  datafield_ptr =datafield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotFormatCondition_AddDataAreaCondition_PivotField"), instance.ptr, datafield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotFormatCondition_AddDataAreaCondition_PivotField"), instance.ptr, datafield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5904,7 +6155,7 @@ func (instance *PivotFormatCondition) AddDataAreaCondition_PivotField(datafield 
 //   void  
 func (instance *PivotFormatCondition) AddRowAreaCondition_String(fieldname string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotFormatCondition_AddRowAreaCondition_String"), instance.ptr, C.CString(fieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFormatCondition_AddRowAreaCondition_String"), instance.ptr, C.CString(fieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5924,7 +6175,7 @@ func (instance *PivotFormatCondition) AddRowAreaCondition_PivotField(rowfield *P
 	  rowfield_ptr =rowfield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotFormatCondition_AddRowAreaCondition_PivotField"), instance.ptr, rowfield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotFormatCondition_AddRowAreaCondition_PivotField"), instance.ptr, rowfield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5939,7 +6190,7 @@ func (instance *PivotFormatCondition) AddRowAreaCondition_PivotField(rowfield *P
 //   void  
 func (instance *PivotFormatCondition) AddColumnAreaCondition_String(fieldname string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotFormatCondition_AddColumnAreaCondition_String"), instance.ptr, C.CString(fieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotFormatCondition_AddColumnAreaCondition_String"), instance.ptr, C.CString(fieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5959,7 +6210,7 @@ func (instance *PivotFormatCondition) AddColumnAreaCondition_PivotField(columnfi
 	  columnfield_ptr =columnfield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotFormatCondition_AddColumnAreaCondition_PivotField"), instance.ptr, columnfield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotFormatCondition_AddColumnAreaCondition_PivotField"), instance.ptr, columnfield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5972,7 +6223,7 @@ func (instance *PivotFormatCondition) AddColumnAreaCondition_PivotField(columnfi
 //   void  
 func (instance *PivotFormatCondition) SetConditionalAreas()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotFormatCondition_SetConditionalAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFormatCondition_SetConditionalAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -5985,7 +6236,7 @@ func (instance *PivotFormatCondition) SetConditionalAreas()  error {
 //   int32  
 func (instance *PivotFormatCondition) GetScopeType()  (PivotConditionFormatScopeType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFormatCondition_GetScopeType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFormatCondition_GetScopeType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6004,7 +6255,7 @@ func (instance *PivotFormatCondition) GetScopeType()  (PivotConditionFormatScope
 //   void  
 func (instance *PivotFormatCondition) SetScopeType(value PivotConditionFormatScopeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotFormatCondition_SetScopeType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFormatCondition_SetScopeType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6017,7 +6268,7 @@ func (instance *PivotFormatCondition) SetScopeType(value PivotConditionFormatSco
 //   int32  
 func (instance *PivotFormatCondition) GetRuleType()  (PivotConditionFormatRuleType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFormatCondition_GetRuleType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFormatCondition_GetRuleType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6036,7 +6287,7 @@ func (instance *PivotFormatCondition) GetRuleType()  (PivotConditionFormatRuleTy
 //   void  
 func (instance *PivotFormatCondition) SetRuleType(value PivotConditionFormatRuleType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotFormatCondition_SetRuleType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotFormatCondition_SetRuleType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6049,7 +6300,7 @@ func (instance *PivotFormatCondition) SetRuleType(value PivotConditionFormatRule
 //   FormatConditionCollection  
 func (instance *PivotFormatCondition) GetFormatConditions()  (*FormatConditionCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotFormatCondition_GetFormatConditions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotFormatCondition_GetFormatConditions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6086,7 +6337,7 @@ type PivotFormatConditionCollection struct {
 //   bool  
 func (instance *PivotFormatConditionCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotFormatConditionCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotFormatConditionCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6100,7 +6351,7 @@ func (instance *PivotFormatConditionCollection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotFormatConditionCollection) Add()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFormatConditionCollection_Add"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFormatConditionCollection_Add"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6114,7 +6365,7 @@ func (instance *PivotFormatConditionCollection) Add()  (int32,  error)  {
 //   int32  
 func (instance *PivotFormatConditionCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFormatConditionCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotFormatConditionCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6130,7 +6381,7 @@ func (instance *PivotFormatConditionCollection) GetCount()  (int32,  error)  {
 //   void  
 func (instance *PivotFormatConditionCollection) RemoveAt(index int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotFormatConditionCollection_RemoveAt"), instance.ptr, C.int(index))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotFormatConditionCollection_RemoveAt"), instance.ptr, C.int(index))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6182,7 +6433,7 @@ type PivotItem struct {
 //   bool  
 func (instance *PivotItem) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotItem_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotItem_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6196,7 +6447,7 @@ func (instance *PivotItem) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *PivotItem) IsHidden()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotItem_IsHidden"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotItem_IsHidden"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6212,7 +6463,7 @@ func (instance *PivotItem) IsHidden()  (bool,  error)  {
 //   void  
 func (instance *PivotItem) SetIsHidden(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotItem_SetIsHidden"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotItem_SetIsHidden"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6225,7 +6476,7 @@ func (instance *PivotItem) SetIsHidden(value bool)  error {
 //   int32  
 func (instance *PivotItem) GetPosition()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotItem_GetPosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotItem_GetPosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6241,7 +6492,7 @@ func (instance *PivotItem) GetPosition()  (int32,  error)  {
 //   void  
 func (instance *PivotItem) SetPosition(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotItem_SetPosition"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotItem_SetPosition"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6249,44 +6500,14 @@ func (instance *PivotItem) SetPosition(value int32)  error {
 
 	return nil 
 }
-// Specifying the position index in the PivotItems under the same parent node.
-// Returns:
-//   int32  
-func (instance *PivotItem) GetPositionInSameParentNode()  (int32,  error)  {
-	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotItem_GetPositionInSameParentNode"), instance.ptr)
-	if CGoReturnPtr.error_no != 0 {
-		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  0, err
-	}
-	result := int32(CGoReturnPtr.return_value) 
-
-	return result, nil 
-}
-// Specifying the position index in the PivotItems under the same parent node.
+// Moves the item up or down in the pivot field
 // Parameters:
-//   value - int32 
+//   offset - int32 
 // Returns:
 //   void  
-func (instance *PivotItem) SetPositionInSameParentNode(value int32)  error {
+func (instance *PivotItem) Move(offset int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotItem_SetPositionInSameParentNode"), instance.ptr, C.int(value))
-	if CGoReturnPtr.error_no != 0 {
-		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  err
-	}
-
-	return nil 
-}
-// Moves the item up or down
-// Parameters:
-//   count - int32 
-//   isSameParent - bool 
-// Returns:
-//   void  
-func (instance *PivotItem) Move(count int32, issameparent bool)  error {
-	
-	CGoReturnPtr := C.CellsGoFunctoinZZCU(C.CString("PivotItem_Move"), instance.ptr, C.int(count), C.bool(issameparent))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotItem_Move"), instance.ptr, C.int(offset))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6299,7 +6520,7 @@ func (instance *PivotItem) Move(count int32, issameparent bool)  error {
 //   bool  
 func (instance *PivotItem) IsDetailHidden()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotItem_IsDetailHidden"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotItem_IsDetailHidden"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6315,7 +6536,7 @@ func (instance *PivotItem) IsDetailHidden()  (bool,  error)  {
 //   void  
 func (instance *PivotItem) SetIsDetailHidden(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotItem_SetIsDetailHidden"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotItem_SetIsDetailHidden"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6328,7 +6549,7 @@ func (instance *PivotItem) SetIsDetailHidden(value bool)  error {
 //   bool  
 func (instance *PivotItem) IsCalculatedItem()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotItem_IsCalculatedItem"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotItem_IsCalculatedItem"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6343,7 +6564,7 @@ func (instance *PivotItem) IsCalculatedItem()  (bool,  error)  {
 //   string  
 func (instance *PivotItem) GetFormula()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotItem_GetFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotItem_GetFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6357,7 +6578,7 @@ func (instance *PivotItem) GetFormula()  (string,  error)  {
 //   bool  
 func (instance *PivotItem) IsMissing()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotItem_IsMissing"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotItem_IsMissing"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6372,7 +6593,7 @@ func (instance *PivotItem) IsMissing()  (bool,  error)  {
 //   string  
 func (instance *PivotItem) GetStringValue()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotItem_GetStringValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotItem_GetStringValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6416,7 +6637,7 @@ func (instance *PivotItem) GetDateTimeValue()  (time.Time,  error)  {
 //   Object  
 func (instance *PivotItem) GetValue()  (*Object,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotItem_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotItem_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -6432,7 +6653,7 @@ func (instance *PivotItem) GetValue()  (*Object,  error)  {
 //   string  
 func (instance *PivotItem) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotItem_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotItem_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -6448,7 +6669,7 @@ func (instance *PivotItem) GetName()  (string,  error)  {
 //   void  
 func (instance *PivotItem) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotItem_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotItem_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6482,7 +6703,7 @@ type PivotItemCollection struct {
 //   bool  
 func (instance *PivotItemCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotItemCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotItemCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6508,22 +6729,6 @@ func (instance *PivotItemCollection) Get_Int(index int32)  (*PivotItem,  error) 
 	 runtime.SetFinalizer(result, DeletePivotItem) 
 
 	return result, nil 
-}
-// Sets whether to hide all detail of all PivotItems in a pivot field.
-// That is collapse/expand this field.
-// Parameters:
-//   isHiddenDetail - bool 
-// Returns:
-//   void  
-func (instance *PivotItemCollection) HideAllDetail(ishiddendetail bool)  error {
-	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotItemCollection_HideAllDetail"), instance.ptr, C.bool(ishiddendetail))
-	if CGoReturnPtr.error_no != 0 {
-		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  err
-	}
-
-	return nil 
 }
 // Gets the <see cref="PivotItem"/> by the specific name.
 // Parameters:
@@ -6564,7 +6769,7 @@ func (instance *PivotItemCollection) SwapItem(index1 int32, index2 int32)  error
 //   int32  
 func (instance *PivotItemCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotItemCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotItemCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6603,7 +6808,7 @@ func NewPivotNumbericRangeGroupSettings(src *PivotNumericRangeGroupSettings) ( *
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_PivotNumbericRangeGroupSettings"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_PivotNumbericRangeGroupSettings"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		pivotnumbericrangegroupsettings.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotnumbericrangegroupsettings, DeletePivotNumbericRangeGroupSettings)
@@ -6620,7 +6825,7 @@ func NewPivotNumbericRangeGroupSettings(src *PivotNumericRangeGroupSettings) ( *
 //   bool  
 func (instance *PivotNumbericRangeGroupSettings) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotNumbericRangeGroupSettings_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotNumbericRangeGroupSettings_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6634,7 +6839,7 @@ func (instance *PivotNumbericRangeGroupSettings) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotNumbericRangeGroupSettings) GetType()  (PivotFieldGroupType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotNumbericRangeGroupSettings_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotNumbericRangeGroupSettings_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6728,7 +6933,7 @@ func NewPivotNumericRangeGroupSettings(src *PivotFieldGroupSettings) ( *PivotNum
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_PivotNumericRangeGroupSettings"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_PivotNumericRangeGroupSettings"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		pivotnumericrangegroupsettings.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotnumericrangegroupsettings, DeletePivotNumericRangeGroupSettings)
@@ -6745,7 +6950,7 @@ func NewPivotNumericRangeGroupSettings(src *PivotFieldGroupSettings) ( *PivotNum
 //   bool  
 func (instance *PivotNumericRangeGroupSettings) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotNumericRangeGroupSettings_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotNumericRangeGroupSettings_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6759,7 +6964,7 @@ func (instance *PivotNumericRangeGroupSettings) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotNumericRangeGroupSettings) GetType()  (PivotFieldGroupType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotNumericRangeGroupSettings_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotNumericRangeGroupSettings_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6843,7 +7048,7 @@ type PivotPageFields struct {
 // Represents the pivot page field items.
 func NewPivotPageFields() ( *PivotPageFields, error) {
 	pivotpagefields := &PivotPageFields{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotPageFields"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotPageFields"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivotpagefields.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotpagefields, DeletePivotPageFields)
@@ -6860,7 +7065,7 @@ func NewPivotPageFields() ( *PivotPageFields, error) {
 //   bool  
 func (instance *PivotPageFields) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotPageFields_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotPageFields_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6896,7 +7101,7 @@ func (instance *PivotPageFields) AddPageField(pageitems []string)  error {
 //   int32  
 func (instance *PivotPageFields) GetPageFieldCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotPageFields_GetPageFieldCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotPageFields_GetPageFieldCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -6948,7 +7153,7 @@ type PivotShowValuesSetting struct {
 //   bool  
 func (instance *PivotShowValuesSetting) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotShowValuesSetting_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotShowValuesSetting_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -6957,31 +7162,31 @@ func (instance *PivotShowValuesSetting) IsNull()  (bool,  error)  {
 
 	return result, nil 
 }
-// Represents how to show values of a data field in the pivot report.
+// Gets and sets how to show values of a data field in the pivot report.
 // Returns:
 //   int32  
-func (instance *PivotShowValuesSetting) GetCalculationType()  (PivotFieldDataDisplayFormat,  error)  {
+func (instance *PivotShowValuesSetting) GetShowValuesAs()  (PivotShowValuesAsType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotShowValuesSetting_GetCalculationType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotShowValuesSetting_GetShowValuesAs"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
 	}
-	result , err := Int32ToPivotFieldDataDisplayFormat(int32(CGoReturnPtr.return_value)) 
+	result , err := Int32ToPivotShowValuesAsType(int32(CGoReturnPtr.return_value)) 
 	if err != nil {
 		return 0, err
 	}
 
 	return result, nil 
 }
-// Represents how to show values of a data field in the pivot report.
+// Gets and sets how to show values of a data field in the pivot report.
 // Parameters:
 //   value - int32 
 // Returns:
 //   void  
-func (instance *PivotShowValuesSetting) SetCalculationType(value PivotFieldDataDisplayFormat)  error {
+func (instance *PivotShowValuesSetting) SetShowValuesAs(value PivotShowValuesAsType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotShowValuesSetting_SetCalculationType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotShowValuesSetting_SetShowValuesAs"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -6994,7 +7199,7 @@ func (instance *PivotShowValuesSetting) SetCalculationType(value PivotFieldDataD
 //   int32  
 func (instance *PivotShowValuesSetting) GetBaseFieldIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotShowValuesSetting_GetBaseFieldIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotShowValuesSetting_GetBaseFieldIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7010,7 +7215,7 @@ func (instance *PivotShowValuesSetting) GetBaseFieldIndex()  (int32,  error)  {
 //   void  
 func (instance *PivotShowValuesSetting) SetBaseFieldIndex(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotShowValuesSetting_SetBaseFieldIndex"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotShowValuesSetting_SetBaseFieldIndex"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7018,51 +7223,40 @@ func (instance *PivotShowValuesSetting) SetBaseFieldIndex(value int32)  error {
 
 	return nil 
 }
-// Represents type of the base pivot item in the base field when the ShowDataAs calculation is in use.
-// Valid only for data fields.
-// Because PivotItemPosition.Custom is only for read,if you need to set PivotItemPosition.Custom,
-// please set PivotField.BaseItemIndex attribute.
+// Gets caption of the pivot base field.
 // Returns:
-//   int32  
-func (instance *PivotShowValuesSetting) GetBaseItemPositionType()  (PivotItemPositionType,  error)  {
+//   string  
+func (instance *PivotShowValuesSetting) GetBaseFieldName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotShowValuesSetting_GetBaseItemPositionType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotShowValuesSetting_GetBaseFieldName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  0, err
+		return  "", err
 	}
-	result , err := Int32ToPivotItemPositionType(int32(CGoReturnPtr.return_value)) 
-	if err != nil {
-		return 0, err
-	}
+	result := C.GoString(CGoReturnPtr.return_value) 
 
 	return result, nil 
 }
-// Represents type of the base pivot item in the base field when the ShowDataAs calculation is in use.
-// Valid only for data fields.
-// Because PivotItemPosition.Custom is only for read,if you need to set PivotItemPosition.Custom,
-// please set PivotField.BaseItemIndex attribute.
-// Parameters:
-//   value - int32 
+// Gets caption of the pivot item in the base field.
 // Returns:
-//   void  
-func (instance *PivotShowValuesSetting) SetBaseItemPositionType(value PivotItemPositionType)  error {
+//   string  
+func (instance *PivotShowValuesSetting) GetBaseItemCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotShowValuesSetting_SetBaseItemPositionType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotShowValuesSetting_GetBaseItemCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  err
+		return  "", err
 	}
+	result := C.GoString(CGoReturnPtr.return_value) 
 
-	return nil 
+	return result, nil 
 }
 // Represents the custom index of the pivot item in the base field when the ShowDataAs calculation is in use.
-// Valid only for data fields.
 // Returns:
 //   int32  
 func (instance *PivotShowValuesSetting) GetBaseItemIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotShowValuesSetting_GetBaseItemIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotShowValuesSetting_GetBaseItemIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7072,14 +7266,13 @@ func (instance *PivotShowValuesSetting) GetBaseItemIndex()  (int32,  error)  {
 	return result, nil 
 }
 // Represents the custom index of the pivot item in the base field when the ShowDataAs calculation is in use.
-// Valid only for data fields.
 // Parameters:
 //   value - int32 
 // Returns:
 //   void  
 func (instance *PivotShowValuesSetting) SetBaseItemIndex(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotShowValuesSetting_SetBaseItemIndex"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotShowValuesSetting_SetBaseItemIndex"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7113,7 +7306,7 @@ type PivotTable struct {
 //   bool  
 func (instance *PivotTable) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7128,7 +7321,7 @@ func (instance *PivotTable) IsNull()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) Dispose()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTable_Dispose"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_Dispose"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7141,7 +7334,7 @@ func (instance *PivotTable) Dispose()  error {
 //   PivotCache  
 func (instance *PivotTable) GetPivotCache()  (*PivotCache,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetPivotCache"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetPivotCache"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7160,7 +7353,7 @@ func (instance *PivotTable) GetPivotCache()  (*PivotCache,  error)  {
 //   bool  
 func (instance *PivotTable) IsExcel2003Compatible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_IsExcel2003Compatible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_IsExcel2003Compatible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7179,7 +7372,7 @@ func (instance *PivotTable) IsExcel2003Compatible()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetIsExcel2003Compatible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetIsExcel2003Compatible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetIsExcel2003Compatible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7192,7 +7385,7 @@ func (instance *PivotTable) SetIsExcel2003Compatible(value bool)  error {
 //   string  
 func (instance *PivotTable) GetRefreshedByWho()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetRefreshedByWho"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetRefreshedByWho"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7220,7 +7413,7 @@ func (instance *PivotTable) GetRefreshDate()  (time.Time,  error)  {
 //   TableStyle  
 func (instance *PivotTable) GetPivotTableStyle()  (*TableStyle,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetPivotTableStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetPivotTableStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7243,7 +7436,7 @@ func (instance *PivotTable) SetPivotTableStyle(value *TableStyle)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_SetPivotTableStyle"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotTable_SetPivotTableStyle"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7256,7 +7449,7 @@ func (instance *PivotTable) SetPivotTableStyle(value *TableStyle)  error {
 //   string  
 func (instance *PivotTable) GetPivotTableStyleName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetPivotTableStyleName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetPivotTableStyleName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7272,7 +7465,7 @@ func (instance *PivotTable) GetPivotTableStyleName()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetPivotTableStyleName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetPivotTableStyleName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetPivotTableStyleName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7285,7 +7478,7 @@ func (instance *PivotTable) SetPivotTableStyleName(value string)  error {
 //   int32  
 func (instance *PivotTable) GetPivotTableStyleType()  (PivotTableStyleType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTable_GetPivotTableStyleType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetPivotTableStyleType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -7304,7 +7497,7 @@ func (instance *PivotTable) GetPivotTableStyleType()  (PivotTableStyleType,  err
 //   void  
 func (instance *PivotTable) SetPivotTableStyleType(value PivotTableStyleType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_SetPivotTableStyleType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTable_SetPivotTableStyleType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7324,7 +7517,7 @@ func (instance *PivotTable) CopyStyle(pivottable *PivotTable)  error {
 	  pivottable_ptr =pivottable.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_CopyStyle"), instance.ptr, pivottable_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotTable_CopyStyle"), instance.ptr, pivottable_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7344,7 +7537,7 @@ func (instance *PivotTable) ShowReportFilterPage(pagefield *PivotField)  error {
 	  pagefield_ptr =pagefield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_ShowReportFilterPage"), instance.ptr, pagefield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotTable_ShowReportFilterPage"), instance.ptr, pagefield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7359,7 +7552,7 @@ func (instance *PivotTable) ShowReportFilterPage(pagefield *PivotField)  error {
 //   void  
 func (instance *PivotTable) ShowReportFilterPageByName(fieldname string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_ShowReportFilterPageByName"), instance.ptr, C.CString(fieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_ShowReportFilterPageByName"), instance.ptr, C.CString(fieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7374,7 +7567,7 @@ func (instance *PivotTable) ShowReportFilterPageByName(fieldname string)  error 
 //   void  
 func (instance *PivotTable) ShowReportFilterPageByIndex(posindex int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_ShowReportFilterPageByIndex"), instance.ptr, C.int(posindex))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotTable_ShowReportFilterPageByIndex"), instance.ptr, C.int(posindex))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7390,7 +7583,7 @@ func (instance *PivotTable) ShowReportFilterPageByIndex(posindex int32)  error {
 //   void  
 func (instance *PivotTable) RemoveField_PivotFieldType_String(fieldtype PivotFieldType, fieldname string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZIR(C.CString("PivotTable_RemoveField_PivotFieldType_String"), instance.ptr, C.int( int32(fieldtype)), C.CString(fieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZIS(C.CString("PivotTable_RemoveField_PivotFieldType_String"), instance.ptr, C.int( int32(fieldtype)), C.CString(fieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7406,7 +7599,7 @@ func (instance *PivotTable) RemoveField_PivotFieldType_String(fieldtype PivotFie
 //   void  
 func (instance *PivotTable) RemoveField_PivotFieldType_Int(fieldtype PivotFieldType, basefieldindex int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZJR(C.CString("PivotTable_RemoveField_PivotFieldType_Integer"), instance.ptr, C.int( int32(fieldtype)), C.int(basefieldindex))
+	CGoReturnPtr := C.CellsGoFunctoinZZJS(C.CString("PivotTable_RemoveField_PivotFieldType_Integer"), instance.ptr, C.int( int32(fieldtype)), C.int(basefieldindex))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7500,7 +7693,7 @@ func (instance *PivotTable) AddFieldToArea_PivotFieldType_PivotField(fieldtype P
 //   void  
 func (instance *PivotTable) AddCalculatedField_String_String_Bool(name string, formula string, dragtodataarea bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZIT(C.CString("PivotTable_AddCalculatedField_String_String_Boolean"), instance.ptr, C.CString(name), C.CString(formula), C.bool(dragtodataarea))
+	CGoReturnPtr := C.CellsGoFunctoinZZIU(C.CString("PivotTable_AddCalculatedField_String_String_Boolean"), instance.ptr, C.CString(name), C.CString(formula), C.bool(dragtodataarea))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7547,7 +7740,7 @@ func (instance *PivotTable) GetFields(fieldtype PivotFieldType)  (*PivotFieldCol
 //   PivotFieldCollection  
 func (instance *PivotTable) GetColumnFields()  (*PivotFieldCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetColumnFields"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetColumnFields"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7558,12 +7751,12 @@ func (instance *PivotTable) GetColumnFields()  (*PivotFieldCollection,  error)  
 
 	return result, nil 
 }
-// Returns a PivotFields object that are currently shown as row fields.
+// Returns a <see cref="PivotFieldCollection"/> that are currently shown as row fields.
 // Returns:
 //   PivotFieldCollection  
 func (instance *PivotTable) GetRowFields()  (*PivotFieldCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetRowFields"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetRowFields"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7574,12 +7767,12 @@ func (instance *PivotTable) GetRowFields()  (*PivotFieldCollection,  error)  {
 
 	return result, nil 
 }
-// Returns a PivotFields object that are currently shown as page fields.
+// Returns a <see cref="PivotFieldCollection"/> that are currently shown as page fields.
 // Returns:
 //   PivotFieldCollection  
 func (instance *PivotTable) GetPageFields()  (*PivotFieldCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetPageFields"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetPageFields"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7590,14 +7783,12 @@ func (instance *PivotTable) GetPageFields()  (*PivotFieldCollection,  error)  {
 
 	return result, nil 
 }
-// Gets a PivotField object that represents all the data fields in a PivotTable.
-// Read-only.It would be init only when there are two or more data fields in the DataPiovtFiels.
-// It only use to add DataPivotField to the PivotTable row/column area . Default is in row area.
+// Gets a <see cref="PivotFieldCollection"/> that represents all the data fields in a PivotTable.
 // Returns:
 //   PivotFieldCollection  
 func (instance *PivotTable) GetDataFields()  (*PivotFieldCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetDataFields"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetDataFields"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7616,7 +7807,7 @@ func (instance *PivotTable) GetDataFields()  (*PivotFieldCollection,  error)  {
 //   PivotField  
 func (instance *PivotTable) GetValuesField()  (*PivotField,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetValuesField"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetValuesField"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7632,7 +7823,7 @@ func (instance *PivotTable) GetValuesField()  (*PivotField,  error)  {
 //   PivotFieldCollection  
 func (instance *PivotTable) GetBaseFields()  (*PivotFieldCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetBaseFields"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetBaseFields"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7643,12 +7834,12 @@ func (instance *PivotTable) GetBaseFields()  (*PivotFieldCollection,  error)  {
 
 	return result, nil 
 }
-// Returns all filters of pivot fields in the pivot table.
+// Returns all filters in the pivot table.
 // Returns:
 //   PivotFilterCollection  
 func (instance *PivotTable) GetPivotFilters()  (*PivotFilterCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetPivotFilters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetPivotFilters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7682,7 +7873,7 @@ func (instance *PivotTable) GetButtonArea(axistype PivotFieldType)  (*CellArea, 
 //   CellArea  
 func (instance *PivotTable) GetTopRightArea()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetTopRightArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetTopRightArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7698,7 +7889,7 @@ func (instance *PivotTable) GetTopRightArea()  (*CellArea,  error)  {
 //   CellArea  
 func (instance *PivotTable) GetFilterArea()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetFilterArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetFilterArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7715,7 +7906,7 @@ func (instance *PivotTable) GetFilterArea()  (*CellArea,  error)  {
 //   CellArea  
 func (instance *PivotTable) GetColumnRange()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetColumnRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetColumnRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7732,7 +7923,7 @@ func (instance *PivotTable) GetColumnRange()  (*CellArea,  error)  {
 //   CellArea  
 func (instance *PivotTable) GetRowRange()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetRowRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetRowRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7749,7 +7940,7 @@ func (instance *PivotTable) GetRowRange()  (*CellArea,  error)  {
 //   CellArea  
 func (instance *PivotTable) GetDataBodyRange()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetDataBodyRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetDataBodyRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7766,7 +7957,7 @@ func (instance *PivotTable) GetDataBodyRange()  (*CellArea,  error)  {
 //   CellArea  
 func (instance *PivotTable) GetTableRange1()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetTableRange1"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetTableRange1"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7783,7 +7974,7 @@ func (instance *PivotTable) GetTableRange1()  (*CellArea,  error)  {
 //   CellArea  
 func (instance *PivotTable) GetTableRange2()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetTableRange2"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetTableRange2"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -7819,7 +8010,7 @@ func (instance *PivotTable) MoveTo_Int_Int(row int32, column int32)  error {
 //   void  
 func (instance *PivotTable) MoveTo_Int_Int_Int(sheetindex int32, row int32, column int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotTable_MoveTo_Integer_Integer_Integer"), instance.ptr, C.int(sheetindex), C.int(row), C.int(column))
+	CGoReturnPtr := C.CellsGoFunctoinZZZG(C.CString("PivotTable_MoveTo_Integer_Integer_Integer"), instance.ptr, C.int(sheetindex), C.int(row), C.int(column))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7834,7 +8025,7 @@ func (instance *PivotTable) MoveTo_Int_Int_Int(sheetindex int32, row int32, colu
 //   void  
 func (instance *PivotTable) MoveTo_String(destcellname string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_MoveTo_String"), instance.ptr, C.CString(destcellname))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_MoveTo_String"), instance.ptr, C.CString(destcellname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7848,7 +8039,7 @@ func (instance *PivotTable) MoveTo_String(destcellname string)  error {
 //   bool  
 func (instance *PivotTable) IsGridDropZones()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_IsGridDropZones"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_IsGridDropZones"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7865,7 +8056,7 @@ func (instance *PivotTable) IsGridDropZones()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetIsGridDropZones(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetIsGridDropZones"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetIsGridDropZones"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7878,7 +8069,7 @@ func (instance *PivotTable) SetIsGridDropZones(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowColumnGrandTotals()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowColumnGrandTotals"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowColumnGrandTotals"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7894,7 +8085,7 @@ func (instance *PivotTable) GetShowColumnGrandTotals()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowColumnGrandTotals(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowColumnGrandTotals"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowColumnGrandTotals"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7907,7 +8098,7 @@ func (instance *PivotTable) SetShowColumnGrandTotals(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowRowGrandTotals()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowRowGrandTotals"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowRowGrandTotals"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7923,7 +8114,7 @@ func (instance *PivotTable) GetShowRowGrandTotals()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowRowGrandTotals(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowRowGrandTotals"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowRowGrandTotals"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7936,7 +8127,7 @@ func (instance *PivotTable) SetShowRowGrandTotals(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetDisplayNullString()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetDisplayNullString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetDisplayNullString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -7952,7 +8143,7 @@ func (instance *PivotTable) GetDisplayNullString()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetDisplayNullString(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetDisplayNullString"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetDisplayNullString"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7966,7 +8157,7 @@ func (instance *PivotTable) SetDisplayNullString(value bool)  error {
 //   string  
 func (instance *PivotTable) GetNullString()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetNullString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetNullString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -7983,7 +8174,7 @@ func (instance *PivotTable) GetNullString()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetNullString(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetNullString"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetNullString"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -7996,7 +8187,7 @@ func (instance *PivotTable) SetNullString(value string)  error {
 //   bool  
 func (instance *PivotTable) GetDisplayErrorString()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetDisplayErrorString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetDisplayErrorString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8012,7 +8203,7 @@ func (instance *PivotTable) GetDisplayErrorString()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetDisplayErrorString(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetDisplayErrorString"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetDisplayErrorString"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8025,7 +8216,7 @@ func (instance *PivotTable) SetDisplayErrorString(value bool)  error {
 //   string  
 func (instance *PivotTable) GetDataFieldHeaderName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetDataFieldHeaderName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetDataFieldHeaderName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8041,7 +8232,7 @@ func (instance *PivotTable) GetDataFieldHeaderName()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetDataFieldHeaderName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetDataFieldHeaderName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetDataFieldHeaderName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8055,7 +8246,7 @@ func (instance *PivotTable) SetDataFieldHeaderName(value string)  error {
 //   string  
 func (instance *PivotTable) GetErrorString()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetErrorString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetErrorString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8072,7 +8263,7 @@ func (instance *PivotTable) GetErrorString()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetErrorString(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetErrorString"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetErrorString"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8086,7 +8277,7 @@ func (instance *PivotTable) SetErrorString(value string)  error {
 //   bool  
 func (instance *PivotTable) IsAutoFormat()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_IsAutoFormat"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_IsAutoFormat"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8103,7 +8294,7 @@ func (instance *PivotTable) IsAutoFormat()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetIsAutoFormat(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetIsAutoFormat"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetIsAutoFormat"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8116,7 +8307,7 @@ func (instance *PivotTable) SetIsAutoFormat(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetAutofitColumnWidthOnUpdate()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetAutofitColumnWidthOnUpdate"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetAutofitColumnWidthOnUpdate"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8132,7 +8323,7 @@ func (instance *PivotTable) GetAutofitColumnWidthOnUpdate()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetAutofitColumnWidthOnUpdate(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetAutofitColumnWidthOnUpdate"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetAutofitColumnWidthOnUpdate"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8145,7 +8336,7 @@ func (instance *PivotTable) SetAutofitColumnWidthOnUpdate(value bool)  error {
 //   int32  
 func (instance *PivotTable) GetAutoFormatType()  (PivotTableAutoFormatType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTable_GetAutoFormatType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetAutoFormatType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8164,7 +8355,7 @@ func (instance *PivotTable) GetAutoFormatType()  (PivotTableAutoFormatType,  err
 //   void  
 func (instance *PivotTable) SetAutoFormatType(value PivotTableAutoFormatType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_SetAutoFormatType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTable_SetAutoFormatType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8172,12 +8363,12 @@ func (instance *PivotTable) SetAutoFormatType(value PivotTableAutoFormatType)  e
 
 	return nil 
 }
-// Indicates whether row or column titles that span multiple cells should be merged into a single cell.
+// Gets or sets whether to merge row/column field labels that span multiple cells.
 // Returns:
 //   bool  
 func (instance *PivotTable) GetMergeLabels()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetMergeLabels"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetMergeLabels"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8186,14 +8377,14 @@ func (instance *PivotTable) GetMergeLabels()  (bool,  error)  {
 
 	return result, nil 
 }
-// Indicates whether row or column titles that span multiple cells should be merged into a single cell.
+// Gets or sets whether to merge row/column field labels that span multiple cells.
 // Parameters:
 //   value - bool 
 // Returns:
 //   void  
 func (instance *PivotTable) SetMergeLabels(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetMergeLabels"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetMergeLabels"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8206,7 +8397,7 @@ func (instance *PivotTable) SetMergeLabels(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetPreserveCellFormattingOnUpdate()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetPreserveCellFormattingOnUpdate"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetPreserveCellFormattingOnUpdate"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8222,7 +8413,7 @@ func (instance *PivotTable) GetPreserveCellFormattingOnUpdate()  (bool,  error) 
 //   void  
 func (instance *PivotTable) SetPreserveCellFormattingOnUpdate(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetPreserveCellFormattingOnUpdate"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetPreserveCellFormattingOnUpdate"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8235,7 +8426,7 @@ func (instance *PivotTable) SetPreserveCellFormattingOnUpdate(value bool)  error
 //   bool  
 func (instance *PivotTable) GetShowDrill()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowDrill"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowDrill"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8251,7 +8442,7 @@ func (instance *PivotTable) GetShowDrill()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowDrill(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowDrill"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowDrill"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8264,7 +8455,7 @@ func (instance *PivotTable) SetShowDrill(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetEnableDrilldown()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetEnableDrilldown"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetEnableDrilldown"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8280,7 +8471,7 @@ func (instance *PivotTable) GetEnableDrilldown()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetEnableDrilldown(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetEnableDrilldown"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetEnableDrilldown"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8294,7 +8485,7 @@ func (instance *PivotTable) SetEnableDrilldown(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetEnableFieldDialog()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetEnableFieldDialog"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetEnableFieldDialog"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8311,7 +8502,7 @@ func (instance *PivotTable) GetEnableFieldDialog()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetEnableFieldDialog(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetEnableFieldDialog"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetEnableFieldDialog"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8324,7 +8515,7 @@ func (instance *PivotTable) SetEnableFieldDialog(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetEnableFieldList()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetEnableFieldList"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetEnableFieldList"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8340,7 +8531,7 @@ func (instance *PivotTable) GetEnableFieldList()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetEnableFieldList(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetEnableFieldList"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetEnableFieldList"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8353,7 +8544,7 @@ func (instance *PivotTable) SetEnableFieldList(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetEnableWizard()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetEnableWizard"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetEnableWizard"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8369,7 +8560,7 @@ func (instance *PivotTable) GetEnableWizard()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetEnableWizard(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetEnableWizard"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetEnableWizard"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8384,7 +8575,7 @@ func (instance *PivotTable) SetEnableWizard(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetSubtotalHiddenPageItems()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetSubtotalHiddenPageItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetSubtotalHiddenPageItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8402,7 +8593,7 @@ func (instance *PivotTable) GetSubtotalHiddenPageItems()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetSubtotalHiddenPageItems(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetSubtotalHiddenPageItems"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetSubtotalHiddenPageItems"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8416,7 +8607,7 @@ func (instance *PivotTable) SetSubtotalHiddenPageItems(value bool)  error {
 //   string  
 func (instance *PivotTable) GetGrandTotalName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetGrandTotalName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetGrandTotalName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8433,7 +8624,7 @@ func (instance *PivotTable) GetGrandTotalName()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetGrandTotalName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetGrandTotalName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetGrandTotalName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8446,7 +8637,7 @@ func (instance *PivotTable) SetGrandTotalName(value string)  error {
 //   bool  
 func (instance *PivotTable) GetManualUpdate()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetManualUpdate"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetManualUpdate"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8462,7 +8653,7 @@ func (instance *PivotTable) GetManualUpdate()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetManualUpdate(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetManualUpdate"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetManualUpdate"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8475,7 +8666,7 @@ func (instance *PivotTable) SetManualUpdate(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetAllowMultipleFiltersPerField()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetAllowMultipleFiltersPerField"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetAllowMultipleFiltersPerField"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8491,7 +8682,7 @@ func (instance *PivotTable) GetAllowMultipleFiltersPerField()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetAllowMultipleFiltersPerField(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetAllowMultipleFiltersPerField"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetAllowMultipleFiltersPerField"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8500,12 +8691,12 @@ func (instance *PivotTable) SetAllowMultipleFiltersPerField(value bool)  error {
 	return nil 
 }
 // Specifies a boolean value that indicates whether the user is allowed to edit the cells in the data area of the pivottable.
-// Enable cell editing in the values area
+// The default value is false.
 // Returns:
 //   bool  
 func (instance *PivotTable) GetEnableDataValueEditing()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetEnableDataValueEditing"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetEnableDataValueEditing"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8515,14 +8706,14 @@ func (instance *PivotTable) GetEnableDataValueEditing()  (bool,  error)  {
 	return result, nil 
 }
 // Specifies a boolean value that indicates whether the user is allowed to edit the cells in the data area of the pivottable.
-// Enable cell editing in the values area
+// The default value is false.
 // Parameters:
 //   value - bool 
 // Returns:
 //   void  
 func (instance *PivotTable) SetEnableDataValueEditing(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetEnableDataValueEditing"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetEnableDataValueEditing"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8535,7 +8726,7 @@ func (instance *PivotTable) SetEnableDataValueEditing(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowDataTips()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowDataTips"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowDataTips"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8551,7 +8742,7 @@ func (instance *PivotTable) GetShowDataTips()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowDataTips(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowDataTips"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowDataTips"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8564,7 +8755,7 @@ func (instance *PivotTable) SetShowDataTips(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowMemberPropertyTips()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowMemberPropertyTips"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowMemberPropertyTips"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8580,7 +8771,7 @@ func (instance *PivotTable) GetShowMemberPropertyTips()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowMemberPropertyTips(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowMemberPropertyTips"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowMemberPropertyTips"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8593,7 +8784,7 @@ func (instance *PivotTable) SetShowMemberPropertyTips(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowValuesRow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowValuesRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowValuesRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8609,7 +8800,7 @@ func (instance *PivotTable) GetShowValuesRow()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowValuesRow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowValuesRow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowValuesRow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8622,7 +8813,7 @@ func (instance *PivotTable) SetShowValuesRow(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowEmptyCol()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowEmptyCol"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowEmptyCol"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8638,7 +8829,7 @@ func (instance *PivotTable) GetShowEmptyCol()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowEmptyCol(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowEmptyCol"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowEmptyCol"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8651,7 +8842,7 @@ func (instance *PivotTable) SetShowEmptyCol(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowEmptyRow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowEmptyRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowEmptyRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8667,7 +8858,7 @@ func (instance *PivotTable) GetShowEmptyRow()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowEmptyRow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowEmptyRow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowEmptyRow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8680,7 +8871,7 @@ func (instance *PivotTable) SetShowEmptyRow(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetFieldListSortAscending()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetFieldListSortAscending"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetFieldListSortAscending"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8696,7 +8887,7 @@ func (instance *PivotTable) GetFieldListSortAscending()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetFieldListSortAscending(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetFieldListSortAscending"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetFieldListSortAscending"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8710,7 +8901,7 @@ func (instance *PivotTable) SetFieldListSortAscending(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetPrintDrill()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetPrintDrill"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetPrintDrill"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8727,7 +8918,7 @@ func (instance *PivotTable) GetPrintDrill()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetPrintDrill(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetPrintDrill"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetPrintDrill"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8740,7 +8931,7 @@ func (instance *PivotTable) SetPrintDrill(value bool)  error {
 //   string  
 func (instance *PivotTable) GetAltTextTitle()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetAltTextTitle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetAltTextTitle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8756,7 +8947,7 @@ func (instance *PivotTable) GetAltTextTitle()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetAltTextTitle(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetAltTextTitle"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetAltTextTitle"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8769,7 +8960,7 @@ func (instance *PivotTable) SetAltTextTitle(value string)  error {
 //   string  
 func (instance *PivotTable) GetAltTextDescription()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetAltTextDescription"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetAltTextDescription"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8785,7 +8976,7 @@ func (instance *PivotTable) GetAltTextDescription()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetAltTextDescription(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetAltTextDescription"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetAltTextDescription"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8798,7 +8989,7 @@ func (instance *PivotTable) SetAltTextDescription(value string)  error {
 //   string  
 func (instance *PivotTable) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8814,7 +9005,7 @@ func (instance *PivotTable) GetName()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8827,7 +9018,7 @@ func (instance *PivotTable) SetName(value string)  error {
 //   string  
 func (instance *PivotTable) GetColumnHeaderCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetColumnHeaderCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetColumnHeaderCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8843,7 +9034,7 @@ func (instance *PivotTable) GetColumnHeaderCaption()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetColumnHeaderCaption(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetColumnHeaderCaption"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetColumnHeaderCaption"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8856,7 +9047,7 @@ func (instance *PivotTable) SetColumnHeaderCaption(value string)  error {
 //   int32  
 func (instance *PivotTable) GetIndent()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotTable_GetIndent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_GetIndent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -8872,7 +9063,7 @@ func (instance *PivotTable) GetIndent()  (int32,  error)  {
 //   void  
 func (instance *PivotTable) SetIndent(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_SetIndent"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotTable_SetIndent"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8885,7 +9076,7 @@ func (instance *PivotTable) SetIndent(value int32)  error {
 //   string  
 func (instance *PivotTable) GetRowHeaderCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetRowHeaderCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetRowHeaderCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -8901,7 +9092,7 @@ func (instance *PivotTable) GetRowHeaderCaption()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetRowHeaderCaption(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetRowHeaderCaption"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetRowHeaderCaption"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8914,7 +9105,7 @@ func (instance *PivotTable) SetRowHeaderCaption(value string)  error {
 //   bool  
 func (instance *PivotTable) GetShowHeaders()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowHeaders"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowHeaders"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8930,7 +9121,7 @@ func (instance *PivotTable) GetShowHeaders()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowHeaders(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowHeaders"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowHeaders"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8943,7 +9134,7 @@ func (instance *PivotTable) SetShowHeaders(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetCustomListSort()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetCustomListSort"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetCustomListSort"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -8959,7 +9150,7 @@ func (instance *PivotTable) GetCustomListSort()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetCustomListSort(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetCustomListSort"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetCustomListSort"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -8972,7 +9163,7 @@ func (instance *PivotTable) SetCustomListSort(value bool)  error {
 //   PivotConditionalFormatCollection  
 func (instance *PivotTable) GetConditionalFormats()  (*PivotConditionalFormatCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetConditionalFormats"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetConditionalFormats"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -8988,7 +9179,7 @@ func (instance *PivotTable) GetConditionalFormats()  (*PivotConditionalFormatCol
 //   int32  
 func (instance *PivotTable) GetPageFieldOrder()  (PrintOrderType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTable_GetPageFieldOrder"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetPageFieldOrder"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9007,7 +9198,7 @@ func (instance *PivotTable) GetPageFieldOrder()  (PrintOrderType,  error)  {
 //   void  
 func (instance *PivotTable) SetPageFieldOrder(value PrintOrderType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_SetPageFieldOrder"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTable_SetPageFieldOrder"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9020,7 +9211,7 @@ func (instance *PivotTable) SetPageFieldOrder(value PrintOrderType)  error {
 //   int32  
 func (instance *PivotTable) GetPageFieldWrapCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotTable_GetPageFieldWrapCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_GetPageFieldWrapCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9036,7 +9227,7 @@ func (instance *PivotTable) GetPageFieldWrapCount()  (int32,  error)  {
 //   void  
 func (instance *PivotTable) SetPageFieldWrapCount(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_SetPageFieldWrapCount"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotTable_SetPageFieldWrapCount"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9049,7 +9240,7 @@ func (instance *PivotTable) SetPageFieldWrapCount(value int32)  error {
 //   string  
 func (instance *PivotTable) GetTag()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_GetTag"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTable_GetTag"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -9065,7 +9256,7 @@ func (instance *PivotTable) GetTag()  (string,  error)  {
 //   void  
 func (instance *PivotTable) SetTag(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTable_SetTag"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTable_SetTag"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9078,7 +9269,7 @@ func (instance *PivotTable) SetTag(value string)  error {
 //   bool  
 func (instance *PivotTable) GetSaveData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetSaveData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetSaveData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9094,7 +9285,7 @@ func (instance *PivotTable) GetSaveData()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetSaveData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetSaveData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetSaveData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9107,7 +9298,7 @@ func (instance *PivotTable) SetSaveData(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetRefreshDataOnOpeningFile()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetRefreshDataOnOpeningFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetRefreshDataOnOpeningFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9123,7 +9314,7 @@ func (instance *PivotTable) GetRefreshDataOnOpeningFile()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetRefreshDataOnOpeningFile(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetRefreshDataOnOpeningFile"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetRefreshDataOnOpeningFile"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9136,7 +9327,7 @@ func (instance *PivotTable) SetRefreshDataOnOpeningFile(value bool)  error {
 //   int32  
 func (instance *PivotTable) GetSourceType()  (PivotTableSourceType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTable_GetSourceType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetSourceType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9153,7 +9344,7 @@ func (instance *PivotTable) GetSourceType()  (PivotTableSourceType,  error)  {
 //   []ExternalConnection  
 func (instance *PivotTable) GetSourceDataConnections()  ([]ExternalConnection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotTable_GetSourceDataConnections"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotTable_GetSourceDataConnections"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9174,7 +9365,7 @@ func (instance *PivotTable) GetSourceDataConnections()  ([]ExternalConnection,  
 //   []string  
 func (instance *PivotTable) GetNamesOfSourceDataConnections()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotTable_GetNamesOfSourceDataConnections"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotTable_GetNamesOfSourceDataConnections"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9195,7 +9386,7 @@ func (instance *PivotTable) GetNamesOfSourceDataConnections()  ([]string,  error
 //   []string  
 func (instance *PivotTable) GetDataSource()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotTable_GetDataSource"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotTable_GetDataSource"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9260,7 +9451,7 @@ func (instance *PivotTable) ChangeDataSource(source []string)  error {
 //   []string  
 func (instance *PivotTable) GetSource()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotTable_GetSource"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotTable_GetSource"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9283,7 +9474,7 @@ func (instance *PivotTable) GetSource()  ([]string,  error)  {
 //   []string  
 func (instance *PivotTable) GetSource_Bool(isoriginal bool)  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("PivotTable_GetSource_Boolean"), instance.ptr, C.bool(isoriginal))
+	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotTable_GetSource_Boolean"), instance.ptr, C.bool(isoriginal))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9304,14 +9495,31 @@ func (instance *PivotTable) GetSource_Bool(isoriginal bool)  ([]string,  error) 
 //   option - PivotTableRefreshOption 
 // Returns:
 //   int32  
-func (instance *PivotTable) Refresh(option *PivotTableRefreshOption)  (PivotRefreshState,  error)  {
+func (instance *PivotTable) Refresh_PivotTableRefreshOption(option *PivotTableRefreshOption)  (PivotRefreshState,  error)  {
 	
 	var option_ptr unsafe.Pointer = nil
 	if option != nil {
 	  option_ptr =option.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZNQ(C.CString("PivotTable_Refresh"), instance.ptr, option_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZNS(C.CString("PivotTable_Refresh_PivotTableRefreshOption"), instance.ptr, option_ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  0, err
+	}
+	result , err := Int32ToPivotRefreshState(int32(CGoReturnPtr.return_value)) 
+	if err != nil {
+		return 0, err
+	}
+
+	return result, nil 
+}
+// Refresh <see cref="PivotCache"/> from data source and calculate data and style for pivot view.
+// Returns:
+//   int32  
+func (instance *PivotTable) Refresh()  (PivotRefreshState,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_Refresh"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -9328,7 +9536,7 @@ func (instance *PivotTable) Refresh(option *PivotTableRefreshOption)  (PivotRefr
 //   void  
 func (instance *PivotTable) CalculateData()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTable_CalculateData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_CalculateData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9348,7 +9556,7 @@ func (instance *PivotTable) CalculateData_PivotTableCalculateOption(option *Pivo
 	  option_ptr =option.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZKD(C.CString("PivotTable_CalculateData_PivotTableCalculateOption"), instance.ptr, option_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZKE(C.CString("PivotTable_CalculateData_PivotTableCalculateOption"), instance.ptr, option_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9369,7 +9577,7 @@ func (instance *PivotTable) CalculateData_PivotTableCalculateOption(option *Pivo
 //   []PivotTable  
 func (instance *PivotTable) GetPivotTablesWithSamePivotCache()  ([]PivotTable,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotTable_GetPivotTablesWithSamePivotCache"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotTable_GetPivotTablesWithSamePivotCache"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9390,7 +9598,7 @@ func (instance *PivotTable) GetPivotTablesWithSamePivotCache()  ([]PivotTable,  
 //   void  
 func (instance *PivotTable) ClearData()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTable_ClearData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_ClearData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9403,7 +9611,7 @@ func (instance *PivotTable) ClearData()  error {
 //   void  
 func (instance *PivotTable) ClearFilters()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTable_ClearFilters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_ClearFilters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9416,7 +9624,7 @@ func (instance *PivotTable) ClearFilters()  error {
 //   void  
 func (instance *PivotTable) ClearAll()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTable_ClearAll"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_ClearAll"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9429,7 +9637,7 @@ func (instance *PivotTable) ClearAll()  error {
 //   void  
 func (instance *PivotTable) CalculateRange()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTable_CalculateRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_CalculateRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9449,7 +9657,7 @@ func (instance *PivotTable) FormatAll(style *Style)  error {
 	  style_ptr =style.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_FormatAll"), instance.ptr, style_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotTable_FormatAll"), instance.ptr, style_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9470,7 +9678,7 @@ func (instance *PivotTable) FormatRow(row int32, style *Style)  error {
 	  style_ptr =style.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZT(C.CString("PivotTable_FormatRow"), instance.ptr, C.int(row), style_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZS(C.CString("PivotTable_FormatRow"), instance.ptr, C.int(row), style_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9495,7 +9703,7 @@ func (instance *PivotTable) Format_PivotArea_Style(pivotarea *PivotArea, style *
 	  style_ptr =style.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZAP(C.CString("PivotTable_Format_PivotArea_Style"), instance.ptr, pivotarea_ptr, style_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAQ(C.CString("PivotTable_Format_PivotArea_Style"), instance.ptr, pivotarea_ptr, style_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9520,7 +9728,7 @@ func (instance *PivotTable) Format_CellArea_Style(ca *CellArea, style *Style)  e
 	  style_ptr =style.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZAP(C.CString("PivotTable_Format_CellArea_Style"), instance.ptr, ca_ptr, style_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZAQ(C.CString("PivotTable_Format_CellArea_Style"), instance.ptr, ca_ptr, style_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9592,12 +9800,12 @@ func (instance *PivotTable) ShowDetail(rowoffset int32, columnoffset int32, news
 
 	return nil 
 }
-// Gets all formats applied to PivotTable.
+// Gets all cell formats applied to this pivot table.
 // Returns:
 //   PivotTableFormatCollection  
 func (instance *PivotTable) GetPivotFormats()  (*PivotTableFormatCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTable_GetPivotFormats"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTable_GetPivotFormats"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9613,7 +9821,7 @@ func (instance *PivotTable) GetPivotFormats()  (*PivotTableFormatCollection,  er
 //   bool  
 func (instance *PivotTable) GetRepeatItemsOnEachPrintedPage()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetRepeatItemsOnEachPrintedPage"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetRepeatItemsOnEachPrintedPage"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9629,7 +9837,7 @@ func (instance *PivotTable) GetRepeatItemsOnEachPrintedPage()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetRepeatItemsOnEachPrintedPage(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetRepeatItemsOnEachPrintedPage"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetRepeatItemsOnEachPrintedPage"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9643,7 +9851,7 @@ func (instance *PivotTable) SetRepeatItemsOnEachPrintedPage(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetPrintTitles()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetPrintTitles"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetPrintTitles"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9660,7 +9868,7 @@ func (instance *PivotTable) GetPrintTitles()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetPrintTitles(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetPrintTitles"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetPrintTitles"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9674,7 +9882,7 @@ func (instance *PivotTable) SetPrintTitles(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetDisplayImmediateItems()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetDisplayImmediateItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetDisplayImmediateItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9691,7 +9899,7 @@ func (instance *PivotTable) GetDisplayImmediateItems()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetDisplayImmediateItems(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetDisplayImmediateItems"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetDisplayImmediateItems"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9704,7 +9912,7 @@ func (instance *PivotTable) SetDisplayImmediateItems(value bool)  error {
 //   bool  
 func (instance *PivotTable) IsSelected()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_IsSelected"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_IsSelected"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9720,7 +9928,7 @@ func (instance *PivotTable) IsSelected()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetIsSelected(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetIsSelected"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetIsSelected"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9733,7 +9941,7 @@ func (instance *PivotTable) SetIsSelected(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowPivotStyleRowHeader()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowPivotStyleRowHeader"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowPivotStyleRowHeader"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9749,7 +9957,7 @@ func (instance *PivotTable) GetShowPivotStyleRowHeader()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowPivotStyleRowHeader(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowPivotStyleRowHeader"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowPivotStyleRowHeader"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9762,7 +9970,7 @@ func (instance *PivotTable) SetShowPivotStyleRowHeader(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowPivotStyleColumnHeader()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowPivotStyleColumnHeader"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowPivotStyleColumnHeader"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9778,7 +9986,7 @@ func (instance *PivotTable) GetShowPivotStyleColumnHeader()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowPivotStyleColumnHeader(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowPivotStyleColumnHeader"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowPivotStyleColumnHeader"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9791,7 +9999,7 @@ func (instance *PivotTable) SetShowPivotStyleColumnHeader(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowPivotStyleRowStripes()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowPivotStyleRowStripes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowPivotStyleRowStripes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9807,7 +10015,7 @@ func (instance *PivotTable) GetShowPivotStyleRowStripes()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowPivotStyleRowStripes(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowPivotStyleRowStripes"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowPivotStyleRowStripes"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9820,7 +10028,7 @@ func (instance *PivotTable) SetShowPivotStyleRowStripes(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowPivotStyleColumnStripes()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowPivotStyleColumnStripes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowPivotStyleColumnStripes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9836,7 +10044,7 @@ func (instance *PivotTable) GetShowPivotStyleColumnStripes()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowPivotStyleColumnStripes(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowPivotStyleColumnStripes"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowPivotStyleColumnStripes"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9849,7 +10057,7 @@ func (instance *PivotTable) SetShowPivotStyleColumnStripes(value bool)  error {
 //   bool  
 func (instance *PivotTable) GetShowPivotStyleLastColumn()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_GetShowPivotStyleLastColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTable_GetShowPivotStyleLastColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -9865,7 +10073,7 @@ func (instance *PivotTable) GetShowPivotStyleLastColumn()  (bool,  error)  {
 //   void  
 func (instance *PivotTable) SetShowPivotStyleLastColumn(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTable_SetShowPivotStyleLastColumn"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTable_SetShowPivotStyleLastColumn"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9878,7 +10086,7 @@ func (instance *PivotTable) SetShowPivotStyleLastColumn(value bool)  error {
 //   []int32_t  
 func (instance *PivotTable) GetHorizontalPageBreaks()  ([]int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotTable_GetHorizontalPageBreaks"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotTable_GetHorizontalPageBreaks"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9899,7 +10107,7 @@ func (instance *PivotTable) GetHorizontalPageBreaks()  ([]int32,  error)  {
 //   void  
 func (instance *PivotTable) ShowInCompactForm()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTable_ShowInCompactForm"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_ShowInCompactForm"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9912,7 +10120,7 @@ func (instance *PivotTable) ShowInCompactForm()  error {
 //   void  
 func (instance *PivotTable) ShowInOutlineForm()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTable_ShowInOutlineForm"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_ShowInOutlineForm"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9925,7 +10133,7 @@ func (instance *PivotTable) ShowInOutlineForm()  error {
 //   void  
 func (instance *PivotTable) ShowInTabularForm()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTable_ShowInTabularForm"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTable_ShowInTabularForm"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -9956,7 +10164,7 @@ func (instance *PivotTable) GetCellByDisplayName(displayname string)  (*Cell,  e
 //   []PivotTable  
 func (instance *PivotTable) GetDependentPivotTables()  ([]PivotTable,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotTable_GetDependentPivotTables"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotTable_GetDependentPivotTables"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -9984,7 +10192,7 @@ func (instance *PivotTable) ExportViewToJson(options *PivotViewToJsonOptions)  (
 	  options_ptr =options.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZIO(C.CString("PivotTable_ExportViewToJson"), instance.ptr, options_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZIP(C.CString("PivotTable_ExportViewToJson"), instance.ptr, options_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -9992,6 +10200,31 @@ func (instance *PivotTable) ExportViewToJson(options *PivotViewToJsonOptions)  (
 	result := C.GoString(CGoReturnPtr.return_value) 
 
 	return result, nil 
+}
+// Move one item up or down.
+// Parameters:
+//   region - int32 
+//   nodes - []string 
+//   absolute - bool 
+//   offset - int32 
+// Returns:
+//   void  
+func (instance *PivotTable) MoveItem(region PivotFieldType, nodes []string, absolute bool, offset int32)  error {
+	
+	vector_nodes := make([]*C.char, len(nodes))
+	for i, str := range nodes {
+	cStr := C.CString(str)
+	defer C.free(unsafe.Pointer(cStr))
+	vector_nodes[i] = cStr
+	}
+
+	CGoReturnPtr := C.CellsGoFunctoinZZOI(C.CString("PivotTable_MoveItem"), instance.ptr, C.int( int32(region)), unsafe.Pointer(&vector_nodes[0]), C.int( len(nodes)), C.bool(absolute), C.int(offset))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
 }
 
 
@@ -10016,7 +10249,7 @@ type PivotTableCalculateOption struct {
 // Default constructor.
 func NewPivotTableCalculateOption() ( *PivotTableCalculateOption, error) {
 	pivottablecalculateoption := &PivotTableCalculateOption{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotTableCalculateOption"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotTableCalculateOption"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivottablecalculateoption.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivottablecalculateoption, DeletePivotTableCalculateOption)
@@ -10033,7 +10266,7 @@ func NewPivotTableCalculateOption() ( *PivotTableCalculateOption, error) {
 //   bool  
 func (instance *PivotTableCalculateOption) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCalculateOption_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableCalculateOption_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10047,7 +10280,7 @@ func (instance *PivotTableCalculateOption) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *PivotTableCalculateOption) GetRefreshData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCalculateOption_GetRefreshData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableCalculateOption_GetRefreshData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10063,7 +10296,7 @@ func (instance *PivotTableCalculateOption) GetRefreshData()  (bool,  error)  {
 //   void  
 func (instance *PivotTableCalculateOption) SetRefreshData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTableCalculateOption_SetRefreshData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCalculateOption_SetRefreshData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10076,7 +10309,7 @@ func (instance *PivotTableCalculateOption) SetRefreshData(value bool)  error {
 //   bool  
 func (instance *PivotTableCalculateOption) GetRefreshCharts()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCalculateOption_GetRefreshCharts"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableCalculateOption_GetRefreshCharts"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10092,7 +10325,7 @@ func (instance *PivotTableCalculateOption) GetRefreshCharts()  (bool,  error)  {
 //   void  
 func (instance *PivotTableCalculateOption) SetRefreshCharts(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTableCalculateOption_SetRefreshCharts"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCalculateOption_SetRefreshCharts"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10105,7 +10338,7 @@ func (instance *PivotTableCalculateOption) SetRefreshCharts(value bool)  error {
 //   int32  
 func (instance *PivotTableCalculateOption) GetReserveMissingPivotItemType()  (ReserveMissingPivotItemType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTableCalculateOption_GetReserveMissingPivotItemType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTableCalculateOption_GetReserveMissingPivotItemType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10124,7 +10357,7 @@ func (instance *PivotTableCalculateOption) GetReserveMissingPivotItemType()  (Re
 //   void  
 func (instance *PivotTableCalculateOption) SetReserveMissingPivotItemType(value ReserveMissingPivotItemType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTableCalculateOption_SetReserveMissingPivotItemType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTableCalculateOption_SetReserveMissingPivotItemType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10137,7 +10370,7 @@ func (instance *PivotTableCalculateOption) SetReserveMissingPivotItemType(value 
 //   PivotTableRefreshOption  
 func (instance *PivotTableCalculateOption) GetRefreshOption()  (*PivotTableRefreshOption,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTableCalculateOption_GetRefreshOption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTableCalculateOption_GetRefreshOption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -10160,7 +10393,7 @@ func (instance *PivotTableCalculateOption) SetRefreshOption(value *PivotTableRef
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTableCalculateOption_SetRefreshOption"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotTableCalculateOption_SetRefreshOption"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10194,7 +10427,7 @@ type PivotTableCollection struct {
 //   bool  
 func (instance *PivotTableCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10209,7 +10442,7 @@ func (instance *PivotTableCollection) IsNull()  (bool,  error)  {
 //   void  
 func (instance *PivotTableCollection) Dispose()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTableCollection_Dispose"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTableCollection_Dispose"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10217,16 +10450,15 @@ func (instance *PivotTableCollection) Dispose()  error {
 
 	return nil 
 }
-// Adds a new PivotTable at the specified worksheet row and column position with default options.
+// Adds a new modern PivotTable (since Excel 2007) at the specified worksheet row and column position with default options.
 // Parameters:
 //   sourceData - string 
-//   row - int32 
-//   column - int32 
+//   cellName - string 
 // Returns:
 //   PivotTable  
-func (instance *PivotTableCollection) Add_String_Int_Int(sourcedata string, row int32, column int32)  (*PivotTable,  error)  {
+func (instance *PivotTableCollection) Add_String_String(sourcedata string, cellname string)  (*PivotTable,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZOI(C.CString("PivotTableCollection_Add_String_Integer_Integer"), instance.ptr, C.CString(sourcedata), C.int(row), C.int(column))
+	CGoReturnPtr := C.CellsGoFunctoinZZBS(C.CString("PivotTableCollection_Add_String_String"), instance.ptr, C.CString(sourcedata), C.CString(cellname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -10237,44 +10469,74 @@ func (instance *PivotTableCollection) Add_String_Int_Int(sourcedata string, row 
 
 	return result, nil 
 }
-// Adds a new PivotTable with legacy Excel 97-2003 layout and style.
+// Adds a new modern PivotTable (since Excel 2007) at the specified worksheet row and column position with default options.
+// Parameters:
+//   sourceData - string 
+//   cellName - string 
+//   options - PivotTableCreateOptions 
+// Returns:
+//   PivotTable  
+func (instance *PivotTableCollection) Add_String_String_PivotTableCreateOptions(sourcedata string, cellname string, options *PivotTableCreateOptions)  (*PivotTable,  error)  {
+	
+	var options_ptr unsafe.Pointer = nil
+	if options != nil {
+	  options_ptr =options.ptr
+	}
+
+	CGoReturnPtr := C.CellsGoFunctoinZZOJ(C.CString("PivotTableCollection_Add_String_String_PivotTableCreateOptions"), instance.ptr, C.CString(sourcedata), C.CString(cellname), options_ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  nil, err
+	}
+	result := &PivotTable{}
+	result.ptr = CGoReturnPtr.return_value 
+	 runtime.SetFinalizer(result, DeletePivotTable) 
+
+	return result, nil 
+}
+// Adds a new modern PivotTable (since Excel 2007) at the specified worksheet row and column position with default options.
 // Parameters:
 //   sourceData - string 
 //   row - int32 
 //   column - int32 
-//   tableName - string 
-//   useSameSource - bool 
-//   isXlsClassic - bool 
 // Returns:
-//   int32  
-func (instance *PivotTableCollection) Add_String_Int_Int_String_Bool_Bool(sourcedata string, row int32, column int32, tablename string, usesamesource bool, isxlsclassic bool)  (int32,  error)  {
+//   PivotTable  
+func (instance *PivotTableCollection) Add_String_Int_Int(sourcedata string, row int32, column int32)  (*PivotTable,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZOJ(C.CString("PivotTableCollection_Add_String_Integer_Integer_String_Boolean_Boolean"), instance.ptr, C.CString(sourcedata), C.int(row), C.int(column), C.CString(tablename), C.bool(usesamesource), C.bool(isxlsclassic))
+	CGoReturnPtr := C.CellsGoFunctoinZZOK(C.CString("PivotTableCollection_Add_String_Integer_Integer"), instance.ptr, C.CString(sourcedata), C.int(row), C.int(column))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  0, err
+		return  nil, err
 	}
-	result := int32(CGoReturnPtr.return_value) 
+	result := &PivotTable{}
+	result.ptr = CGoReturnPtr.return_value 
+	 runtime.SetFinalizer(result, DeletePivotTable) 
 
 	return result, nil 
 }
-// Adds a new PivotTable.
+// Adds a new PivotTable at the specified worksheet row and column position.
 // Parameters:
 //   sourceData - string 
-//   cell - string 
-//   tableName - string 
-//   useSameSource - bool 
-//   isXlsClassic - bool 
+//   row - int32 
+//   column - int32 
+//   options - PivotTableCreateOptions 
 // Returns:
-//   int32  
-func (instance *PivotTableCollection) Add_String_String_String_Bool_Bool(sourcedata string, cell string, tablename string, usesamesource bool, isxlsclassic bool)  (int32,  error)  {
+//   PivotTable  
+func (instance *PivotTableCollection) Add_String_Int_Int_PivotTableCreateOptions(sourcedata string, row int32, column int32, options *PivotTableCreateOptions)  (*PivotTable,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZOK(C.CString("PivotTableCollection_Add_String_String_String_Boolean_Boolean"), instance.ptr, C.CString(sourcedata), C.CString(cell), C.CString(tablename), C.bool(usesamesource), C.bool(isxlsclassic))
+	var options_ptr unsafe.Pointer = nil
+	if options != nil {
+	  options_ptr =options.ptr
+	}
+
+	CGoReturnPtr := C.CellsGoFunctoinZZOL(C.CString("PivotTableCollection_Add_String_Integer_Integer_PivotTableCreateOptions"), instance.ptr, C.CString(sourcedata), C.int(row), C.int(column), options_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
-		return  0, err
+		return  nil, err
 	}
-	result := int32(CGoReturnPtr.return_value) 
+	result := &PivotTable{}
+	result.ptr = CGoReturnPtr.return_value 
+	 runtime.SetFinalizer(result, DeletePivotTable) 
 
 	return result, nil 
 }
@@ -10292,7 +10554,7 @@ func (instance *PivotTableCollection) Add_PivotTable_String_String(pivottable *P
 	  pivottable_ptr =pivottable.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZOL(C.CString("PivotTableCollection_Add_PivotTable_String_String"), instance.ptr, pivottable_ptr, C.CString(destcellname), C.CString(tablename))
+	CGoReturnPtr := C.CellsGoFunctoinZZOM(C.CString("PivotTableCollection_Add_PivotTable_String_String"), instance.ptr, pivottable_ptr, C.CString(destcellname), C.CString(tablename))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10316,7 +10578,7 @@ func (instance *PivotTableCollection) Add_PivotTable_Int_Int_String(pivottable *
 	  pivottable_ptr =pivottable.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZOM(C.CString("PivotTableCollection_Add_PivotTable_Integer_Integer_String"), instance.ptr, pivottable_ptr, C.int(row), C.int(column), C.CString(tablename))
+	CGoReturnPtr := C.CellsGoFunctoinZZON(C.CString("PivotTableCollection_Add_PivotTable_Integer_Integer_String"), instance.ptr, pivottable_ptr, C.int(row), C.int(column), C.CString(tablename))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10347,7 +10609,7 @@ func (instance *PivotTableCollection) Add_stringArray_Bool_PivotPageFields_Strin
 	  pagefields_ptr =pagefields.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZON(C.CString("PivotTableCollection_Add_U16StringArray_Boolean_PivotPageFields_String_String"), instance.ptr, unsafe.Pointer(&vector_sourcedata[0]), C.int( len(sourcedata)), C.bool(isautopage), pagefields_ptr, C.CString(destcellname), C.CString(tablename))
+	CGoReturnPtr := C.CellsGoFunctoinZZOO(C.CString("PivotTableCollection_Add_U16StringArray_Boolean_PivotPageFields_String_String"), instance.ptr, unsafe.Pointer(&vector_sourcedata[0]), C.int( len(sourcedata)), C.bool(isautopage), pagefields_ptr, C.CString(destcellname), C.CString(tablename))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10379,7 +10641,7 @@ func (instance *PivotTableCollection) Add_stringArray_Bool_PivotPageFields_Int_I
 	  pagefields_ptr =pagefields.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZOO(C.CString("PivotTableCollection_Add_U16StringArray_Boolean_PivotPageFields_Integer_Integer_String"), instance.ptr, unsafe.Pointer(&vector_sourcedata[0]), C.int( len(sourcedata)), C.bool(isautopage), pagefields_ptr, C.int(row), C.int(column), C.CString(tablename))
+	CGoReturnPtr := C.CellsGoFunctoinZZOP(C.CString("PivotTableCollection_Add_U16StringArray_Boolean_PivotPageFields_Integer_Integer_String"), instance.ptr, unsafe.Pointer(&vector_sourcedata[0]), C.int( len(sourcedata)), C.bool(isautopage), pagefields_ptr, C.int(row), C.int(column), C.CString(tablename))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10424,7 +10686,7 @@ func (instance *PivotTableCollection) Get_String(name string)  (*PivotTable,  er
 
 	return result, nil 
 }
-// Gets the PivotTable report by pivottable's position.
+// Gets the <see cref="PivotTable"/> locates in the cell.
 // Parameters:
 //   row - int32 
 //   column - int32 
@@ -10432,7 +10694,7 @@ func (instance *PivotTableCollection) Get_String(name string)  (*PivotTable,  er
 //   PivotTable  
 func (instance *PivotTableCollection) Get_Int_Int(row int32, column int32)  (*PivotTable,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZBG(C.CString("PivotTableCollection_Get_Integer_Integer"), instance.ptr, C.int(row), C.int(column))
+	CGoReturnPtr := C.CellsGoFunctoinZZBH(C.CString("PivotTableCollection_Get_Integer_Integer"), instance.ptr, C.int(row), C.int(column))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -10448,7 +10710,7 @@ func (instance *PivotTableCollection) Get_Int_Int(row int32, column int32)  (*Pi
 //   void  
 func (instance *PivotTableCollection) Clear()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("PivotTableCollection_Clear"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTableCollection_Clear"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10468,7 +10730,7 @@ func (instance *PivotTableCollection) Remove_PivotTable(pivottable *PivotTable) 
 	  pivottable_ptr =pivottable.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTableCollection_Remove_PivotTable"), instance.ptr, pivottable_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotTableCollection_Remove_PivotTable"), instance.ptr, pivottable_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10489,7 +10751,7 @@ func (instance *PivotTableCollection) Remove_PivotTable_Bool(pivottable *PivotTa
 	  pivottable_ptr =pivottable.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZAO(C.CString("PivotTableCollection_Remove_PivotTable_Boolean"), instance.ptr, pivottable_ptr, C.bool(keepdata))
+	CGoReturnPtr := C.CellsGoFunctoinZZAP(C.CString("PivotTableCollection_Remove_PivotTable_Boolean"), instance.ptr, pivottable_ptr, C.bool(keepdata))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10504,7 +10766,7 @@ func (instance *PivotTableCollection) Remove_PivotTable_Bool(pivottable *PivotTa
 //   void  
 func (instance *PivotTableCollection) RemoveAt_Int(index int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("PivotTableCollection_RemoveAt_Integer"), instance.ptr, C.int(index))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotTableCollection_RemoveAt_Integer"), instance.ptr, C.int(index))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10533,7 +10795,7 @@ func (instance *PivotTableCollection) RemoveAt_Int_Bool(index int32, keepdata bo
 //   int32  
 func (instance *PivotTableCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotTableCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTableCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10565,7 +10827,7 @@ type PivotTableCreateOptions struct {
 // Default constructor.
 func NewPivotTableCreateOptions() ( *PivotTableCreateOptions, error) {
 	pivottablecreateoptions := &PivotTableCreateOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotTableCreateOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotTableCreateOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivottablecreateoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivottablecreateoptions, DeletePivotTableCreateOptions)
@@ -10582,7 +10844,7 @@ func NewPivotTableCreateOptions() ( *PivotTableCreateOptions, error) {
 //   bool  
 func (instance *PivotTableCreateOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCreateOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableCreateOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10596,7 +10858,7 @@ func (instance *PivotTableCreateOptions) IsNull()  (bool,  error)  {
 //   string  
 func (instance *PivotTableCreateOptions) GetTableName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTableCreateOptions_GetTableName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTableCreateOptions_GetTableName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -10612,7 +10874,7 @@ func (instance *PivotTableCreateOptions) GetTableName()  (string,  error)  {
 //   void  
 func (instance *PivotTableCreateOptions) SetTableName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotTableCreateOptions_SetTableName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotTableCreateOptions_SetTableName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10626,7 +10888,7 @@ func (instance *PivotTableCreateOptions) SetTableName(value string)  error {
 //   bool  
 func (instance *PivotTableCreateOptions) GetUseSameSource()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCreateOptions_GetUseSameSource"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableCreateOptions_GetUseSameSource"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10643,7 +10905,7 @@ func (instance *PivotTableCreateOptions) GetUseSameSource()  (bool,  error)  {
 //   void  
 func (instance *PivotTableCreateOptions) SetUseSameSource(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTableCreateOptions_SetUseSameSource"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCreateOptions_SetUseSameSource"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10656,7 +10918,7 @@ func (instance *PivotTableCreateOptions) SetUseSameSource(value bool)  error {
 //   bool  
 func (instance *PivotTableCreateOptions) IsXlsClassic()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCreateOptions_IsXlsClassic"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableCreateOptions_IsXlsClassic"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10672,7 +10934,7 @@ func (instance *PivotTableCreateOptions) IsXlsClassic()  (bool,  error)  {
 //   void  
 func (instance *PivotTableCreateOptions) SetIsXlsClassic(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTableCreateOptions_SetIsXlsClassic"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableCreateOptions_SetIsXlsClassic"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10706,7 +10968,7 @@ type PivotTableFormat struct {
 //   bool  
 func (instance *PivotTableFormat) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableFormat_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableFormat_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10720,7 +10982,7 @@ func (instance *PivotTableFormat) IsNull()  (bool,  error)  {
 //   PivotArea  
 func (instance *PivotTableFormat) GetPivotArea()  (*PivotArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTableFormat_GetPivotArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTableFormat_GetPivotArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -10736,7 +10998,7 @@ func (instance *PivotTableFormat) GetPivotArea()  (*PivotArea,  error)  {
 //   Style  
 func (instance *PivotTableFormat) GetStyle()  (*Style,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTableFormat_GetStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTableFormat_GetStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -10759,7 +11021,7 @@ func (instance *PivotTableFormat) SetStyle(style *Style)  error {
 	  style_ptr =style.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PivotTableFormat_SetStyle"), instance.ptr, style_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("PivotTableFormat_SetStyle"), instance.ptr, style_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10793,7 +11055,7 @@ type PivotTableFormatCollection struct {
 //   bool  
 func (instance *PivotTableFormatCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableFormatCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableFormatCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10825,7 +11087,7 @@ func (instance *PivotTableFormatCollection) Get(index int32)  (*PivotTableFormat
 //   int32  
 func (instance *PivotTableFormatCollection) Add()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotTableFormatCollection_Add"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTableFormatCollection_Add"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10833,6 +11095,28 @@ func (instance *PivotTableFormatCollection) Add()  (int32,  error)  {
 	result := int32(CGoReturnPtr.return_value) 
 
 	return result, nil 
+}
+// Formats the cell in the pivottable area
+// Parameters:
+//   row - int32 
+//   column - int32 
+//   style - Style 
+// Returns:
+//   void  
+func (instance *PivotTableFormatCollection) Format_Int_Int_Style(row int32, column int32, style *Style)  error {
+	
+	var style_ptr unsafe.Pointer = nil
+	if style != nil {
+	  style_ptr =style.ptr
+	}
+
+	CGoReturnPtr := C.CellsGoFunctoinZZCV(C.CString("PivotTableFormatCollection_Format_Integer_Integer_Style"), instance.ptr, C.int(row), C.int(column), style_ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
 }
 // Formats selected area.
 // Parameters:
@@ -10852,7 +11136,7 @@ func (instance *PivotTableFormatCollection) FormatArea(axistype PivotFieldType, 
 	  style_ptr =style.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZOP(C.CString("PivotTableFormatCollection_FormatArea"), instance.ptr, C.int( int32(axistype)), C.int(fieldposition), C.int( int32(subtotaltype)), C.int( int32(selectiontype)), C.bool(isgrandrow), C.bool(isgrandcolumn), style_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZOQ(C.CString("PivotTableFormatCollection_FormatArea"), instance.ptr, C.int( int32(axistype)), C.int(fieldposition), C.int( int32(subtotaltype)), C.int( int32(selectiontype)), C.bool(isgrandrow), C.bool(isgrandcolumn), style_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -10863,12 +11147,62 @@ func (instance *PivotTableFormatCollection) FormatArea(axistype PivotFieldType, 
 
 	return result, nil 
 }
+// Formats selected area of the PivotTable.
+// Parameters:
+//   pivotArea - PivotArea 
+//   style - Style 
+// Returns:
+//   void  
+func (instance *PivotTableFormatCollection) Format_PivotArea_Style(pivotarea *PivotArea, style *Style)  error {
+	
+	var pivotarea_ptr unsafe.Pointer = nil
+	if pivotarea != nil {
+	  pivotarea_ptr =pivotarea.ptr
+	}
+	var style_ptr unsafe.Pointer = nil
+	if style != nil {
+	  style_ptr =style.ptr
+	}
+
+	CGoReturnPtr := C.CellsGoFunctoinZZAQ(C.CString("PivotTableFormatCollection_Format_PivotArea_Style"), instance.ptr, pivotarea_ptr, style_ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
+// Formats selected area of the PivotTable.
+// Parameters:
+//   ca - CellArea 
+//   style - Style 
+// Returns:
+//   void  
+func (instance *PivotTableFormatCollection) Format_CellArea_Style(ca *CellArea, style *Style)  error {
+	
+	var ca_ptr unsafe.Pointer = nil
+	if ca != nil {
+	  ca_ptr =ca.ptr
+	}
+	var style_ptr unsafe.Pointer = nil
+	if style != nil {
+	  style_ptr =style.ptr
+	}
+
+	CGoReturnPtr := C.CellsGoFunctoinZZAQ(C.CString("PivotTableFormatCollection_Format_CellArea_Style"), instance.ptr, ca_ptr, style_ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
 // Gets the number of elements contained in the instance.
 // Returns:
 //   int32  
 func (instance *PivotTableFormatCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PivotTableFormatCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTableFormatCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10900,7 +11234,7 @@ type PivotTableRefreshOption struct {
 // Represents the options of refreshing data source of the pivot table.
 func NewPivotTableRefreshOption() ( *PivotTableRefreshOption, error) {
 	pivottablerefreshoption := &PivotTableRefreshOption{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotTableRefreshOption"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotTableRefreshOption"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivottablerefreshoption.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivottablerefreshoption, DeletePivotTableRefreshOption)
@@ -10917,7 +11251,7 @@ func NewPivotTableRefreshOption() ( *PivotTableRefreshOption, error) {
 //   bool  
 func (instance *PivotTableRefreshOption) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableRefreshOption_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableRefreshOption_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10931,7 +11265,7 @@ func (instance *PivotTableRefreshOption) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PivotTableRefreshOption) GetReserveMissingPivotItemType()  (ReserveMissingPivotItemType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTableRefreshOption_GetReserveMissingPivotItemType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTableRefreshOption_GetReserveMissingPivotItemType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -10950,7 +11284,7 @@ func (instance *PivotTableRefreshOption) GetReserveMissingPivotItemType()  (Rese
 //   void  
 func (instance *PivotTableRefreshOption) SetReserveMissingPivotItemType(value ReserveMissingPivotItemType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotTableRefreshOption_SetReserveMissingPivotItemType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTableRefreshOption_SetReserveMissingPivotItemType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10963,7 +11297,7 @@ func (instance *PivotTableRefreshOption) SetReserveMissingPivotItemType(value Re
 //   bool  
 func (instance *PivotTableRefreshOption) IsKeepOriginalOrder()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableRefreshOption_IsKeepOriginalOrder"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableRefreshOption_IsKeepOriginalOrder"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -10979,7 +11313,7 @@ func (instance *PivotTableRefreshOption) IsKeepOriginalOrder()  (bool,  error)  
 //   void  
 func (instance *PivotTableRefreshOption) SetIsKeepOriginalOrder(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTableRefreshOption_SetIsKeepOriginalOrder"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableRefreshOption_SetIsKeepOriginalOrder"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -10993,7 +11327,7 @@ func (instance *PivotTableRefreshOption) SetIsKeepOriginalOrder(value bool)  err
 //   bool  
 func (instance *PivotTableRefreshOption) GetKeepCachedLocalGroupData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableRefreshOption_GetKeepCachedLocalGroupData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotTableRefreshOption_GetKeepCachedLocalGroupData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11010,7 +11344,41 @@ func (instance *PivotTableRefreshOption) GetKeepCachedLocalGroupData()  (bool,  
 //   void  
 func (instance *PivotTableRefreshOption) SetKeepCachedLocalGroupData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PivotTableRefreshOption_SetKeepCachedLocalGroupData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotTableRefreshOption_SetKeepCachedLocalGroupData"), instance.ptr, C.bool(value))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  err
+	}
+
+	return nil 
+}
+// Gets and sets the type of significant digits for outputting numeric
+// values in this workbook. Default value is <see cref="CellsHelper.SignificantDigitsType"/>.
+// Returns:
+//   int32  
+func (instance *PivotTableRefreshOption) GetSignificantDigitsType()  (SignificantDigitsType,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PivotTableRefreshOption_GetSignificantDigitsType"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  0, err
+	}
+	result , err := Int32ToSignificantDigitsType(int32(CGoReturnPtr.return_value)) 
+	if err != nil {
+		return 0, err
+	}
+
+	return result, nil 
+}
+// Gets and sets the type of significant digits for outputting numeric
+// values in this workbook. Default value is <see cref="CellsHelper.SignificantDigitsType"/>.
+// Parameters:
+//   value - int32 
+// Returns:
+//   void  
+func (instance *PivotTableRefreshOption) SetSignificantDigitsType(value SignificantDigitsType)  error {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PivotTableRefreshOption_SetSignificantDigitsType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11041,7 +11409,7 @@ type PivotViewToJsonOptions struct {
 // The options for exporting pivot view to JSON.
 func NewPivotViewToJsonOptions() ( *PivotViewToJsonOptions, error) {
 	pivotviewtojsonoptions := &PivotViewToJsonOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotViewToJsonOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotViewToJsonOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivotviewtojsonoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotviewtojsonoptions, DeletePivotViewToJsonOptions)
@@ -11058,7 +11426,7 @@ func NewPivotViewToJsonOptions() ( *PivotViewToJsonOptions, error) {
 //   bool  
 func (instance *PivotViewToJsonOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotViewToJsonOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotViewToJsonOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -11072,7 +11440,7 @@ func (instance *PivotViewToJsonOptions) IsNull()  (bool,  error)  {
 //   string  
 func (instance *PivotViewToJsonOptions) GetFileName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotViewToJsonOptions_GetFileName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotViewToJsonOptions_GetFileName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -11088,7 +11456,7 @@ func (instance *PivotViewToJsonOptions) GetFileName()  (string,  error)  {
 //   void  
 func (instance *PivotViewToJsonOptions) SetFileName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotViewToJsonOptions_SetFileName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotViewToJsonOptions_SetFileName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -11101,7 +11469,7 @@ func (instance *PivotViewToJsonOptions) SetFileName(value string)  error {
 //   string  
 func (instance *PivotViewToJsonOptions) GetIndent()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotViewToJsonOptions_GetIndent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotViewToJsonOptions_GetIndent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -11117,7 +11485,7 @@ func (instance *PivotViewToJsonOptions) GetIndent()  (string,  error)  {
 //   void  
 func (instance *PivotViewToJsonOptions) SetIndent(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PivotViewToJsonOptions_SetIndent"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotViewToJsonOptions_SetIndent"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err

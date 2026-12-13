@@ -89,7 +89,7 @@ type SensitivityLabel struct {
 //   bool  
 func (instance *SensitivityLabel) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SensitivityLabel_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SensitivityLabel_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -103,7 +103,7 @@ func (instance *SensitivityLabel) IsNull()  (bool,  error)  {
 //   string  
 func (instance *SensitivityLabel) GetId()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SensitivityLabel_GetId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SensitivityLabel_GetId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -119,7 +119,7 @@ func (instance *SensitivityLabel) GetId()  (string,  error)  {
 //   void  
 func (instance *SensitivityLabel) SetId(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("SensitivityLabel_SetId"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SensitivityLabel_SetId"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -132,7 +132,7 @@ func (instance *SensitivityLabel) SetId(value string)  error {
 //   bool  
 func (instance *SensitivityLabel) IsEnabled()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SensitivityLabel_IsEnabled"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SensitivityLabel_IsEnabled"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -148,7 +148,7 @@ func (instance *SensitivityLabel) IsEnabled()  (bool,  error)  {
 //   void  
 func (instance *SensitivityLabel) SetIsEnabled(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SensitivityLabel_SetIsEnabled"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SensitivityLabel_SetIsEnabled"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -161,7 +161,7 @@ func (instance *SensitivityLabel) SetIsEnabled(value bool)  error {
 //   int32  
 func (instance *SensitivityLabel) GetAssignmentType()  (SensitivityLabelAssignmentType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SensitivityLabel_GetAssignmentType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SensitivityLabel_GetAssignmentType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -180,7 +180,7 @@ func (instance *SensitivityLabel) GetAssignmentType()  (SensitivityLabelAssignme
 //   void  
 func (instance *SensitivityLabel) SetAssignmentType(value SensitivityLabelAssignmentType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SensitivityLabel_SetAssignmentType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SensitivityLabel_SetAssignmentType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -193,7 +193,7 @@ func (instance *SensitivityLabel) SetAssignmentType(value SensitivityLabelAssign
 //   string  
 func (instance *SensitivityLabel) GetSiteId()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SensitivityLabel_GetSiteId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SensitivityLabel_GetSiteId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -209,7 +209,7 @@ func (instance *SensitivityLabel) GetSiteId()  (string,  error)  {
 //   void  
 func (instance *SensitivityLabel) SetSiteId(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("SensitivityLabel_SetSiteId"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SensitivityLabel_SetSiteId"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -222,7 +222,7 @@ func (instance *SensitivityLabel) SetSiteId(value string)  error {
 //   int32  
 func (instance *SensitivityLabel) GetContentMarkType()  (SensitivityLabelMarkType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SensitivityLabel_GetContentMarkType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SensitivityLabel_GetContentMarkType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -241,7 +241,7 @@ func (instance *SensitivityLabel) GetContentMarkType()  (SensitivityLabelMarkTyp
 //   void  
 func (instance *SensitivityLabel) SetContentMarkType(value SensitivityLabelMarkType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SensitivityLabel_SetContentMarkType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SensitivityLabel_SetContentMarkType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -254,7 +254,7 @@ func (instance *SensitivityLabel) SetContentMarkType(value SensitivityLabelMarkT
 //   bool  
 func (instance *SensitivityLabel) IsRemoved()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SensitivityLabel_IsRemoved"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SensitivityLabel_IsRemoved"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -270,7 +270,7 @@ func (instance *SensitivityLabel) IsRemoved()  (bool,  error)  {
 //   void  
 func (instance *SensitivityLabel) SetIsRemoved(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SensitivityLabel_SetIsRemoved"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SensitivityLabel_SetIsRemoved"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -301,7 +301,7 @@ type SensitivityLabelCollection struct {
 // Default constructor.
 func NewSensitivityLabelCollection() ( *SensitivityLabelCollection, error) {
 	sensitivitylabelcollection := &SensitivityLabelCollection{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_SensitivityLabelCollection"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_SensitivityLabelCollection"),)
 	if CGoReturnPtr.error_no == 0 {
 		sensitivitylabelcollection.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(sensitivitylabelcollection, DeleteSensitivityLabelCollection)
@@ -318,7 +318,7 @@ func NewSensitivityLabelCollection() ( *SensitivityLabelCollection, error) {
 //   bool  
 func (instance *SensitivityLabelCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SensitivityLabelCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SensitivityLabelCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -338,7 +338,7 @@ func (instance *SensitivityLabelCollection) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *SensitivityLabelCollection) Add(id string, isenabled bool, methodtype SensitivityLabelAssignmentType, siteid string, marktype SensitivityLabelMarkType)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZPF(C.CString("SensitivityLabelCollection_Add"), instance.ptr, C.CString(id), C.bool(isenabled), C.int( int32(methodtype)), C.CString(siteid), C.int( int32(marktype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZPG(C.CString("SensitivityLabelCollection_Add"), instance.ptr, C.CString(id), C.bool(isenabled), C.int( int32(methodtype)), C.CString(siteid), C.int( int32(marktype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -352,7 +352,7 @@ func (instance *SensitivityLabelCollection) Add(id string, isenabled bool, metho
 //   int32  
 func (instance *SensitivityLabelCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SensitivityLabelCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SensitivityLabelCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err

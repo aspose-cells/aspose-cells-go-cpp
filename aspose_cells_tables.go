@@ -525,7 +525,7 @@ type ListColumn struct {
 //   bool  
 func (instance *ListColumn) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListColumn_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListColumn_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -539,7 +539,7 @@ func (instance *ListColumn) IsNull()  (bool,  error)  {
 //   string  
 func (instance *ListColumn) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListColumn_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListColumn_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -555,7 +555,7 @@ func (instance *ListColumn) GetName()  (string,  error)  {
 //   void  
 func (instance *ListColumn) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListColumn_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListColumn_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -568,7 +568,7 @@ func (instance *ListColumn) SetName(value string)  error {
 //   int32  
 func (instance *ListColumn) GetTotalsCalculation()  (TotalsCalculation,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListColumn_GetTotalsCalculation"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListColumn_GetTotalsCalculation"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -587,7 +587,7 @@ func (instance *ListColumn) GetTotalsCalculation()  (TotalsCalculation,  error) 
 //   void  
 func (instance *ListColumn) SetTotalsCalculation(value TotalsCalculation)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListColumn_SetTotalsCalculation"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListColumn_SetTotalsCalculation"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -600,7 +600,7 @@ func (instance *ListColumn) SetTotalsCalculation(value TotalsCalculation)  error
 //   Range  
 func (instance *ListColumn) GetRange()  (*Range,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListColumn_GetRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListColumn_GetRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -619,7 +619,7 @@ func (instance *ListColumn) GetRange()  (*Range,  error)  {
 //   string  
 func (instance *ListColumn) GetCustomTotalsRowFormula(isr1c1 bool, islocal bool)  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZAR(C.CString("ListColumn_GetCustomTotalsRowFormula"), instance.ptr, C.bool(isr1c1), C.bool(islocal))
+	CGoReturnPtr := C.CellsGoFunctoinZZAS(C.CString("ListColumn_GetCustomTotalsRowFormula"), instance.ptr, C.bool(isr1c1), C.bool(islocal))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -637,7 +637,7 @@ func (instance *ListColumn) GetCustomTotalsRowFormula(isr1c1 bool, islocal bool)
 //   void  
 func (instance *ListColumn) SetCustomTotalsRowFormula(formula string, isr1c1 bool, islocal bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("ListColumn_SetCustomTotalsRowFormula"), instance.ptr, C.CString(formula), C.bool(isr1c1), C.bool(islocal))
+	CGoReturnPtr := C.CellsGoFunctoinZZAL(C.CString("ListColumn_SetCustomTotalsRowFormula"), instance.ptr, C.CString(formula), C.bool(isr1c1), C.bool(islocal))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -650,7 +650,7 @@ func (instance *ListColumn) SetCustomTotalsRowFormula(formula string, isr1c1 boo
 //   bool  
 func (instance *ListColumn) IsArrayFormula()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListColumn_IsArrayFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListColumn_IsArrayFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -664,7 +664,7 @@ func (instance *ListColumn) IsArrayFormula()  (bool,  error)  {
 //   string  
 func (instance *ListColumn) GetFormula()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListColumn_GetFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListColumn_GetFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -680,7 +680,7 @@ func (instance *ListColumn) GetFormula()  (string,  error)  {
 //   void  
 func (instance *ListColumn) SetFormula(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListColumn_SetFormula"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListColumn_SetFormula"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -696,7 +696,7 @@ func (instance *ListColumn) SetFormula(value string)  error {
 //   string  
 func (instance *ListColumn) GetCustomCalculatedFormula(isr1c1 bool, islocal bool)  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZAR(C.CString("ListColumn_GetCustomCalculatedFormula"), instance.ptr, C.bool(isr1c1), C.bool(islocal))
+	CGoReturnPtr := C.CellsGoFunctoinZZAS(C.CString("ListColumn_GetCustomCalculatedFormula"), instance.ptr, C.bool(isr1c1), C.bool(islocal))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -714,7 +714,7 @@ func (instance *ListColumn) GetCustomCalculatedFormula(isr1c1 bool, islocal bool
 //   void  
 func (instance *ListColumn) SetCustomCalculatedFormula(formula string, isr1c1 bool, islocal bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZAK(C.CString("ListColumn_SetCustomCalculatedFormula"), instance.ptr, C.CString(formula), C.bool(isr1c1), C.bool(islocal))
+	CGoReturnPtr := C.CellsGoFunctoinZZAL(C.CString("ListColumn_SetCustomCalculatedFormula"), instance.ptr, C.CString(formula), C.bool(isr1c1), C.bool(islocal))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -727,7 +727,7 @@ func (instance *ListColumn) SetCustomCalculatedFormula(formula string, isr1c1 bo
 //   string  
 func (instance *ListColumn) GetTotalsRowLabel()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListColumn_GetTotalsRowLabel"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListColumn_GetTotalsRowLabel"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -743,7 +743,7 @@ func (instance *ListColumn) GetTotalsRowLabel()  (string,  error)  {
 //   void  
 func (instance *ListColumn) SetTotalsRowLabel(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListColumn_SetTotalsRowLabel"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListColumn_SetTotalsRowLabel"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -756,7 +756,7 @@ func (instance *ListColumn) SetTotalsRowLabel(value string)  error {
 //   Style  
 func (instance *ListColumn) GetDataStyle()  (*Style,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListColumn_GetDataStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListColumn_GetDataStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -779,7 +779,7 @@ func (instance *ListColumn) SetDataStyle(style *Style)  error {
 	  style_ptr =style.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListColumn_SetDataStyle"), instance.ptr, style_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("ListColumn_SetDataStyle"), instance.ptr, style_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -813,7 +813,7 @@ type ListColumnCollection struct {
 //   bool  
 func (instance *ListColumnCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListColumnCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListColumnCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -865,7 +865,7 @@ func (instance *ListColumnCollection) Get_String(name string)  (*ListColumn,  er
 //   void  
 func (instance *ListColumnCollection) RemoveAt(index int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListColumnCollection_RemoveAt"), instance.ptr, C.int(index))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListColumnCollection_RemoveAt"), instance.ptr, C.int(index))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -878,7 +878,7 @@ func (instance *ListColumnCollection) RemoveAt(index int32)  error {
 //   int32  
 func (instance *ListColumnCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListColumnCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListColumnCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -913,7 +913,7 @@ type ListObject struct {
 //   bool  
 func (instance *ListObject) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListObject_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -927,7 +927,7 @@ func (instance *ListObject) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *ListObject) GetStartRow()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListObject_GetStartRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_GetStartRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -941,7 +941,7 @@ func (instance *ListObject) GetStartRow()  (int32,  error)  {
 //   int32  
 func (instance *ListObject) GetStartColumn()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListObject_GetStartColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_GetStartColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -955,7 +955,7 @@ func (instance *ListObject) GetStartColumn()  (int32,  error)  {
 //   int32  
 func (instance *ListObject) GetEndRow()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListObject_GetEndRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_GetEndRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -969,7 +969,7 @@ func (instance *ListObject) GetEndRow()  (int32,  error)  {
 //   int32  
 func (instance *ListObject) GetEndColumn()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListObject_GetEndColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_GetEndColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -983,7 +983,7 @@ func (instance *ListObject) GetEndColumn()  (int32,  error)  {
 //   ListColumnCollection  
 func (instance *ListObject) GetListColumns()  (*ListColumnCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListObject_GetListColumns"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListObject_GetListColumns"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1050,7 +1050,7 @@ func (instance *ListObject) PutCellValue_Int_Int_Object_Bool(rowoffset int32, co
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPA(C.CString("ListObject_PutCellValue_Integer_Integer_Object_Boolean"), instance.ptr, C.int(rowoffset), C.int(columnoffset), value_ptr, C.bool(istotalsrowlabel))
+	CGoReturnPtr := C.CellsGoFunctoinZZPB(C.CString("ListObject_PutCellValue_Integer_Integer_Object_Boolean"), instance.ptr, C.int(rowoffset), C.int(columnoffset), value_ptr, C.bool(istotalsrowlabel))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1067,7 +1067,7 @@ func (instance *ListObject) PutCellValue_Int_Int_Object_Bool(rowoffset int32, co
 //   void  
 func (instance *ListObject) PutCellFormula_Int_Int_String(rowoffset int32, columnoffset int32, formula string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZMQ(C.CString("ListObject_PutCellFormula_Integer_Integer_String"), instance.ptr, C.int(rowoffset), C.int(columnoffset), C.CString(formula))
+	CGoReturnPtr := C.CellsGoFunctoinZZMS(C.CString("ListObject_PutCellFormula_Integer_Integer_String"), instance.ptr, C.int(rowoffset), C.int(columnoffset), C.CString(formula))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1085,7 +1085,7 @@ func (instance *ListObject) PutCellFormula_Int_Int_String(rowoffset int32, colum
 //   void  
 func (instance *ListObject) PutCellFormula_Int_Int_String_Bool(rowoffset int32, columnoffset int32, formula string, istotalsrowformula bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZPB(C.CString("ListObject_PutCellFormula_Integer_Integer_String_Boolean"), instance.ptr, C.int(rowoffset), C.int(columnoffset), C.CString(formula), C.bool(istotalsrowformula))
+	CGoReturnPtr := C.CellsGoFunctoinZZPC(C.CString("ListObject_PutCellFormula_Integer_Integer_String_Boolean"), instance.ptr, C.int(rowoffset), C.int(columnoffset), C.CString(formula), C.bool(istotalsrowformula))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1098,7 +1098,7 @@ func (instance *ListObject) PutCellFormula_Int_Int_String_Bool(rowoffset int32, 
 //   bool  
 func (instance *ListObject) GetShowHeaderRow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_GetShowHeaderRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListObject_GetShowHeaderRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1114,7 +1114,7 @@ func (instance *ListObject) GetShowHeaderRow()  (bool,  error)  {
 //   void  
 func (instance *ListObject) SetShowHeaderRow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_SetShowHeaderRow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_SetShowHeaderRow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1127,7 +1127,7 @@ func (instance *ListObject) SetShowHeaderRow(value bool)  error {
 //   bool  
 func (instance *ListObject) GetShowTotals()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_GetShowTotals"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListObject_GetShowTotals"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1143,7 +1143,7 @@ func (instance *ListObject) GetShowTotals()  (bool,  error)  {
 //   void  
 func (instance *ListObject) SetShowTotals(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_SetShowTotals"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_SetShowTotals"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1156,7 +1156,7 @@ func (instance *ListObject) SetShowTotals(value bool)  error {
 //   Range  
 func (instance *ListObject) GetDataRange()  (*Range,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListObject_GetDataRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListObject_GetDataRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1172,7 +1172,7 @@ func (instance *ListObject) GetDataRange()  (*Range,  error)  {
 //   void  
 func (instance *ListObject) UpdateColumnName()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("ListObject_UpdateColumnName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListObject_UpdateColumnName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1185,7 +1185,7 @@ func (instance *ListObject) UpdateColumnName()  error {
 //   QueryTable  
 func (instance *ListObject) GetQueryTable()  (*QueryTable,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListObject_GetQueryTable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListObject_GetQueryTable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1201,7 +1201,7 @@ func (instance *ListObject) GetQueryTable()  (*QueryTable,  error)  {
 //   int32  
 func (instance *ListObject) GetDataSourceType()  (TableDataSourceType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListObject_GetDataSourceType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListObject_GetDataSourceType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1218,7 +1218,7 @@ func (instance *ListObject) GetDataSourceType()  (TableDataSourceType,  error)  
 //   bool  
 func (instance *ListObject) GetHasAutoFilter()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_GetHasAutoFilter"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListObject_GetHasAutoFilter"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1234,7 +1234,7 @@ func (instance *ListObject) GetHasAutoFilter()  (bool,  error)  {
 //   void  
 func (instance *ListObject) SetHasAutoFilter(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_SetHasAutoFilter"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_SetHasAutoFilter"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1247,7 +1247,7 @@ func (instance *ListObject) SetHasAutoFilter(value bool)  error {
 //   void  
 func (instance *ListObject) RemoveAutoFilter()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("ListObject_RemoveAutoFilter"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListObject_RemoveAutoFilter"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1260,7 +1260,7 @@ func (instance *ListObject) RemoveAutoFilter()  error {
 //   AutoFilter  
 func (instance *ListObject) GetAutoFilter()  (*AutoFilter,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListObject_GetAutoFilter"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListObject_GetAutoFilter"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1276,7 +1276,7 @@ func (instance *ListObject) GetAutoFilter()  (*AutoFilter,  error)  {
 //   string  
 func (instance *ListObject) GetDisplayName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_GetDisplayName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListObject_GetDisplayName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1292,7 +1292,7 @@ func (instance *ListObject) GetDisplayName()  (string,  error)  {
 //   void  
 func (instance *ListObject) SetDisplayName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListObject_SetDisplayName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_SetDisplayName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1305,7 +1305,7 @@ func (instance *ListObject) SetDisplayName(value string)  error {
 //   string  
 func (instance *ListObject) GetComment()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_GetComment"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListObject_GetComment"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1321,7 +1321,7 @@ func (instance *ListObject) GetComment()  (string,  error)  {
 //   void  
 func (instance *ListObject) SetComment(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListObject_SetComment"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_SetComment"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1334,7 +1334,7 @@ func (instance *ListObject) SetComment(value string)  error {
 //   bool  
 func (instance *ListObject) GetShowTableStyleFirstColumn()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_GetShowTableStyleFirstColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListObject_GetShowTableStyleFirstColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1350,7 +1350,7 @@ func (instance *ListObject) GetShowTableStyleFirstColumn()  (bool,  error)  {
 //   void  
 func (instance *ListObject) SetShowTableStyleFirstColumn(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_SetShowTableStyleFirstColumn"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_SetShowTableStyleFirstColumn"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1363,7 +1363,7 @@ func (instance *ListObject) SetShowTableStyleFirstColumn(value bool)  error {
 //   bool  
 func (instance *ListObject) GetShowTableStyleLastColumn()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_GetShowTableStyleLastColumn"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListObject_GetShowTableStyleLastColumn"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1379,7 +1379,7 @@ func (instance *ListObject) GetShowTableStyleLastColumn()  (bool,  error)  {
 //   void  
 func (instance *ListObject) SetShowTableStyleLastColumn(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_SetShowTableStyleLastColumn"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_SetShowTableStyleLastColumn"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1392,7 +1392,7 @@ func (instance *ListObject) SetShowTableStyleLastColumn(value bool)  error {
 //   bool  
 func (instance *ListObject) GetShowTableStyleRowStripes()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_GetShowTableStyleRowStripes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListObject_GetShowTableStyleRowStripes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1408,7 +1408,7 @@ func (instance *ListObject) GetShowTableStyleRowStripes()  (bool,  error)  {
 //   void  
 func (instance *ListObject) SetShowTableStyleRowStripes(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_SetShowTableStyleRowStripes"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_SetShowTableStyleRowStripes"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1421,7 +1421,7 @@ func (instance *ListObject) SetShowTableStyleRowStripes(value bool)  error {
 //   bool  
 func (instance *ListObject) GetShowTableStyleColumnStripes()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_GetShowTableStyleColumnStripes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListObject_GetShowTableStyleColumnStripes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1437,7 +1437,7 @@ func (instance *ListObject) GetShowTableStyleColumnStripes()  (bool,  error)  {
 //   void  
 func (instance *ListObject) SetShowTableStyleColumnStripes(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObject_SetShowTableStyleColumnStripes"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObject_SetShowTableStyleColumnStripes"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1450,7 +1450,7 @@ func (instance *ListObject) SetShowTableStyleColumnStripes(value bool)  error {
 //   void  
 func (instance *ListObject) ApplyStyleToRange()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("ListObject_ApplyStyleToRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListObject_ApplyStyleToRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1463,7 +1463,7 @@ func (instance *ListObject) ApplyStyleToRange()  error {
 //   void  
 func (instance *ListObject) ConvertToRange()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("ListObject_ConvertToRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListObject_ConvertToRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1483,7 +1483,7 @@ func (instance *ListObject) ConvertToRange_TableToRangeOptions(options *TableToR
 	  options_ptr =options.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListObject_ConvertToRange_TableToRangeOptions"), instance.ptr, options_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("ListObject_ConvertToRange_TableToRangeOptions"), instance.ptr, options_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1496,7 +1496,7 @@ func (instance *ListObject) ConvertToRange_TableToRangeOptions(options *TableToR
 //   int32  
 func (instance *ListObject) GetTableStyleType()  (TableStyleType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListObject_GetTableStyleType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListObject_GetTableStyleType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1515,7 +1515,7 @@ func (instance *ListObject) GetTableStyleType()  (TableStyleType,  error)  {
 //   void  
 func (instance *ListObject) SetTableStyleType(value TableStyleType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListObject_SetTableStyleType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("ListObject_SetTableStyleType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1528,7 +1528,7 @@ func (instance *ListObject) SetTableStyleType(value TableStyleType)  error {
 //   string  
 func (instance *ListObject) GetTableStyleName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_GetTableStyleName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListObject_GetTableStyleName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1544,7 +1544,7 @@ func (instance *ListObject) GetTableStyleName()  (string,  error)  {
 //   void  
 func (instance *ListObject) SetTableStyleName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListObject_SetTableStyleName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_SetTableStyleName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1557,7 +1557,7 @@ func (instance *ListObject) SetTableStyleName(value string)  error {
 //   XmlMap  
 func (instance *ListObject) GetXmlMap()  (*XmlMap,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("ListObject_GetXmlMap"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("ListObject_GetXmlMap"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1573,7 +1573,7 @@ func (instance *ListObject) GetXmlMap()  (*XmlMap,  error)  {
 //   string  
 func (instance *ListObject) GetAlternativeText()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_GetAlternativeText"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListObject_GetAlternativeText"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1589,7 +1589,7 @@ func (instance *ListObject) GetAlternativeText()  (string,  error)  {
 //   void  
 func (instance *ListObject) SetAlternativeText(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListObject_SetAlternativeText"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_SetAlternativeText"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1602,7 +1602,7 @@ func (instance *ListObject) SetAlternativeText(value string)  error {
 //   string  
 func (instance *ListObject) GetAlternativeDescription()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_GetAlternativeDescription"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ListObject_GetAlternativeDescription"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1618,7 +1618,7 @@ func (instance *ListObject) GetAlternativeDescription()  (string,  error)  {
 //   void  
 func (instance *ListObject) SetAlternativeDescription(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ListObject_SetAlternativeDescription"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ListObject_SetAlternativeDescription"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1652,7 +1652,7 @@ type ListObjectCollection struct {
 //   bool  
 func (instance *ListObjectCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ListObjectCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ListObjectCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1708,7 +1708,7 @@ func (instance *ListObjectCollection) Get_String(tablename string)  (*ListObject
 //   int32  
 func (instance *ListObjectCollection) Add_Int_Int_Int_Int_Bool(startrow int32, startcolumn int32, endrow int32, endcolumn int32, hasheaders bool)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZPC(C.CString("ListObjectCollection_Add_Integer_Integer_Integer_Integer_Boolean"), instance.ptr, C.int(startrow), C.int(startcolumn), C.int(endrow), C.int(endcolumn), C.bool(hasheaders))
+	CGoReturnPtr := C.CellsGoFunctoinZZPD(C.CString("ListObjectCollection_Add_Integer_Integer_Integer_Integer_Boolean"), instance.ptr, C.int(startrow), C.int(startcolumn), C.int(endrow), C.int(endcolumn), C.bool(hasheaders))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1742,7 +1742,7 @@ func (instance *ListObjectCollection) Add_String_String_Bool(startcell string, e
 //   void  
 func (instance *ListObjectCollection) RemoveAt(index int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListObjectCollection_RemoveAt"), instance.ptr, C.int(index))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListObjectCollection_RemoveAt"), instance.ptr, C.int(index))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1755,7 +1755,7 @@ func (instance *ListObjectCollection) RemoveAt(index int32)  error {
 //   void  
 func (instance *ListObjectCollection) UpdateColumnName()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("ListObjectCollection_UpdateColumnName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("ListObjectCollection_UpdateColumnName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1768,7 +1768,7 @@ func (instance *ListObjectCollection) UpdateColumnName()  error {
 //   int32  
 func (instance *ListObjectCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("ListObjectCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ListObjectCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1803,7 +1803,7 @@ type TableStyle struct {
 //   bool  
 func (instance *TableStyle) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TableStyle_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TableStyle_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1817,7 +1817,7 @@ func (instance *TableStyle) IsNull()  (bool,  error)  {
 //   string  
 func (instance *TableStyle) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TableStyle_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TableStyle_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1831,7 +1831,7 @@ func (instance *TableStyle) GetName()  (string,  error)  {
 //   TableStyleElementCollection  
 func (instance *TableStyle) GetTableStyleElements()  (*TableStyleElementCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TableStyle_GetTableStyleElements"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TableStyle_GetTableStyleElements"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1855,7 +1855,7 @@ func TableStyle_Create(name string, sheets *WorksheetCollection)  (*TableStyle, 
 	  sheets_ptr =sheets.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZJF(C.CString("TableStyle_Create"),C.CString(name), sheets_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZJG(C.CString("TableStyle_Create"),C.CString(name), sheets_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1892,7 +1892,7 @@ type TableStyleCollection struct {
 //   bool  
 func (instance *TableStyleCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TableStyleCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TableStyleCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1906,7 +1906,7 @@ func (instance *TableStyleCollection) IsNull()  (bool,  error)  {
 //   string  
 func (instance *TableStyleCollection) GetDefaultTableStyleName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TableStyleCollection_GetDefaultTableStyleName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TableStyleCollection_GetDefaultTableStyleName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1922,7 +1922,7 @@ func (instance *TableStyleCollection) GetDefaultTableStyleName()  (string,  erro
 //   void  
 func (instance *TableStyleCollection) SetDefaultTableStyleName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("TableStyleCollection_SetDefaultTableStyleName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TableStyleCollection_SetDefaultTableStyleName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1935,7 +1935,7 @@ func (instance *TableStyleCollection) SetDefaultTableStyleName(value string)  er
 //   string  
 func (instance *TableStyleCollection) GetDefaultPivotStyleName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TableStyleCollection_GetDefaultPivotStyleName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("TableStyleCollection_GetDefaultPivotStyleName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1951,7 +1951,7 @@ func (instance *TableStyleCollection) GetDefaultPivotStyleName()  (string,  erro
 //   void  
 func (instance *TableStyleCollection) SetDefaultPivotStyleName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("TableStyleCollection_SetDefaultPivotStyleName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("TableStyleCollection_SetDefaultPivotStyleName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2050,7 +2050,7 @@ func (instance *TableStyleCollection) GetBuiltinTableStyle(type_ TableStyleType)
 //   int32  
 func (instance *TableStyleCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TableStyleCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TableStyleCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2085,7 +2085,7 @@ type TableStyleElement struct {
 //   bool  
 func (instance *TableStyleElement) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TableStyleElement_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TableStyleElement_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2100,7 +2100,7 @@ func (instance *TableStyleElement) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *TableStyleElement) GetSize()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TableStyleElement_GetSize"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TableStyleElement_GetSize"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2117,7 +2117,7 @@ func (instance *TableStyleElement) GetSize()  (int32,  error)  {
 //   void  
 func (instance *TableStyleElement) SetSize(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TableStyleElement_SetSize"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TableStyleElement_SetSize"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2130,7 +2130,7 @@ func (instance *TableStyleElement) SetSize(value int32)  error {
 //   int32  
 func (instance *TableStyleElement) GetType()  (TableStyleElementType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("TableStyleElement_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TableStyleElement_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2147,7 +2147,7 @@ func (instance *TableStyleElement) GetType()  (TableStyleElementType,  error)  {
 //   Style  
 func (instance *TableStyleElement) GetElementStyle()  (*Style,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("TableStyleElement_GetElementStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TableStyleElement_GetElementStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2170,7 +2170,7 @@ func (instance *TableStyleElement) SetElementStyle(style *Style)  error {
 	  style_ptr =style.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("TableStyleElement_SetElementStyle"), instance.ptr, style_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("TableStyleElement_SetElementStyle"), instance.ptr, style_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2204,7 +2204,7 @@ type TableStyleElementCollection struct {
 //   bool  
 func (instance *TableStyleElementCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TableStyleElementCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TableStyleElementCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2270,7 +2270,7 @@ func (instance *TableStyleElementCollection) Add(type_ TableStyleElementType)  (
 //   int32  
 func (instance *TableStyleElementCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TableStyleElementCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TableStyleElementCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2302,7 +2302,7 @@ type TableToRangeOptions struct {
 // Default constructor.
 func NewTableToRangeOptions() ( *TableToRangeOptions, error) {
 	tabletorangeoptions := &TableToRangeOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_TableToRangeOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_TableToRangeOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		tabletorangeoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(tabletorangeoptions, DeleteTableToRangeOptions)
@@ -2319,7 +2319,7 @@ func NewTableToRangeOptions() ( *TableToRangeOptions, error) {
 //   bool  
 func (instance *TableToRangeOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TableToRangeOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TableToRangeOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2333,7 +2333,7 @@ func (instance *TableToRangeOptions) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *TableToRangeOptions) GetLastRow()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TableToRangeOptions_GetLastRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TableToRangeOptions_GetLastRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2349,7 +2349,7 @@ func (instance *TableToRangeOptions) GetLastRow()  (int32,  error)  {
 //   void  
 func (instance *TableToRangeOptions) SetLastRow(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("TableToRangeOptions_SetLastRow"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TableToRangeOptions_SetLastRow"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err

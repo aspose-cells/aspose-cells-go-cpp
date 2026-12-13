@@ -34,7 +34,7 @@ type ConversionUtility struct {
 //   bool  
 func (instance *ConversionUtility) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ConversionUtility_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ConversionUtility_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -51,7 +51,7 @@ func (instance *ConversionUtility) IsNull()  (bool,  error)  {
 //   void  
 func ConversionUtility_Convert_String_String(source string, saveas string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZKQ(C.CString("ConversionUtility_Convert_String_String"),C.CString(source), C.CString(saveas))
+	CGoReturnPtr := C.CellsGoFunctoinZZKR(C.CString("ConversionUtility_Convert_String_String"),C.CString(source), C.CString(saveas))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -78,7 +78,7 @@ func ConversionUtility_Convert_String_LoadOptions_String_SaveOptions(source stri
 	  saveoptions_ptr =saveoptions.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZNM(C.CString("ConversionUtility_Convert_String_LoadOptions_String_SaveOptions"),C.CString(source), loadoptions_ptr, C.CString(saveas), saveoptions_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZNO(C.CString("ConversionUtility_Convert_String_LoadOptions_String_SaveOptions"),C.CString(source), loadoptions_ptr, C.CString(saveas), saveoptions_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -109,7 +109,7 @@ type ExportRangeToJsonOptions struct {
 // Default constructor.
 func NewExportRangeToJsonOptions() ( *ExportRangeToJsonOptions, error) {
 	exportrangetojsonoptions := &ExportRangeToJsonOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_ExportRangeToJsonOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_ExportRangeToJsonOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		exportrangetojsonoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(exportrangetojsonoptions, DeleteExportRangeToJsonOptions)
@@ -126,7 +126,7 @@ func NewExportRangeToJsonOptions() ( *ExportRangeToJsonOptions, error) {
 //   bool  
 func (instance *ExportRangeToJsonOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExportRangeToJsonOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExportRangeToJsonOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -140,7 +140,7 @@ func (instance *ExportRangeToJsonOptions) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *ExportRangeToJsonOptions) GetHasHeaderRow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExportRangeToJsonOptions_GetHasHeaderRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExportRangeToJsonOptions_GetHasHeaderRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -156,7 +156,7 @@ func (instance *ExportRangeToJsonOptions) GetHasHeaderRow()  (bool,  error)  {
 //   void  
 func (instance *ExportRangeToJsonOptions) SetHasHeaderRow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExportRangeToJsonOptions_SetHasHeaderRow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExportRangeToJsonOptions_SetHasHeaderRow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -169,7 +169,7 @@ func (instance *ExportRangeToJsonOptions) SetHasHeaderRow(value bool)  error {
 //   bool  
 func (instance *ExportRangeToJsonOptions) GetExportAsString()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExportRangeToJsonOptions_GetExportAsString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExportRangeToJsonOptions_GetExportAsString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -185,7 +185,7 @@ func (instance *ExportRangeToJsonOptions) GetExportAsString()  (bool,  error)  {
 //   void  
 func (instance *ExportRangeToJsonOptions) SetExportAsString(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExportRangeToJsonOptions_SetExportAsString"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExportRangeToJsonOptions_SetExportAsString"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -198,7 +198,7 @@ func (instance *ExportRangeToJsonOptions) SetExportAsString(value bool)  error {
 //   bool  
 func (instance *ExportRangeToJsonOptions) GetExportEmptyCells()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExportRangeToJsonOptions_GetExportEmptyCells"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("ExportRangeToJsonOptions_GetExportEmptyCells"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -214,7 +214,7 @@ func (instance *ExportRangeToJsonOptions) GetExportEmptyCells()  (bool,  error) 
 //   void  
 func (instance *ExportRangeToJsonOptions) SetExportEmptyCells(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("ExportRangeToJsonOptions_SetExportEmptyCells"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("ExportRangeToJsonOptions_SetExportEmptyCells"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -227,7 +227,7 @@ func (instance *ExportRangeToJsonOptions) SetExportEmptyCells(value bool)  error
 //   string  
 func (instance *ExportRangeToJsonOptions) GetIndent()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExportRangeToJsonOptions_GetIndent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("ExportRangeToJsonOptions_GetIndent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -243,7 +243,7 @@ func (instance *ExportRangeToJsonOptions) GetIndent()  (string,  error)  {
 //   void  
 func (instance *ExportRangeToJsonOptions) SetIndent(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("ExportRangeToJsonOptions_SetIndent"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("ExportRangeToJsonOptions_SetIndent"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -274,7 +274,7 @@ type JsonLayoutOptions struct {
 // Constructor of loading JSON layout options.
 func NewJsonLayoutOptions() ( *JsonLayoutOptions, error) {
 	jsonlayoutoptions := &JsonLayoutOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_JsonLayoutOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_JsonLayoutOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		jsonlayoutoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(jsonlayoutoptions, DeleteJsonLayoutOptions)
@@ -291,7 +291,7 @@ func NewJsonLayoutOptions() ( *JsonLayoutOptions, error) {
 //   bool  
 func (instance *JsonLayoutOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("JsonLayoutOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -305,7 +305,7 @@ func (instance *JsonLayoutOptions) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *JsonLayoutOptions) GetArrayAsTable()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_GetArrayAsTable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("JsonLayoutOptions_GetArrayAsTable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -321,7 +321,7 @@ func (instance *JsonLayoutOptions) GetArrayAsTable()  (bool,  error)  {
 //   void  
 func (instance *JsonLayoutOptions) SetArrayAsTable(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("JsonLayoutOptions_SetArrayAsTable"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_SetArrayAsTable"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -334,7 +334,7 @@ func (instance *JsonLayoutOptions) SetArrayAsTable(value bool)  error {
 //   bool  
 func (instance *JsonLayoutOptions) GetIgnoreNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_GetIgnoreNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("JsonLayoutOptions_GetIgnoreNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -350,7 +350,7 @@ func (instance *JsonLayoutOptions) GetIgnoreNull()  (bool,  error)  {
 //   void  
 func (instance *JsonLayoutOptions) SetIgnoreNull(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("JsonLayoutOptions_SetIgnoreNull"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_SetIgnoreNull"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -363,7 +363,7 @@ func (instance *JsonLayoutOptions) SetIgnoreNull(value bool)  error {
 //   bool  
 func (instance *JsonLayoutOptions) GetIgnoreTitle()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_GetIgnoreTitle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("JsonLayoutOptions_GetIgnoreTitle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -379,7 +379,7 @@ func (instance *JsonLayoutOptions) GetIgnoreTitle()  (bool,  error)  {
 //   void  
 func (instance *JsonLayoutOptions) SetIgnoreTitle(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("JsonLayoutOptions_SetIgnoreTitle"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_SetIgnoreTitle"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -392,7 +392,7 @@ func (instance *JsonLayoutOptions) SetIgnoreTitle(value bool)  error {
 //   bool  
 func (instance *JsonLayoutOptions) GetConvertNumericOrDate()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_GetConvertNumericOrDate"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("JsonLayoutOptions_GetConvertNumericOrDate"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -408,7 +408,7 @@ func (instance *JsonLayoutOptions) GetConvertNumericOrDate()  (bool,  error)  {
 //   void  
 func (instance *JsonLayoutOptions) SetConvertNumericOrDate(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("JsonLayoutOptions_SetConvertNumericOrDate"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_SetConvertNumericOrDate"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -421,7 +421,7 @@ func (instance *JsonLayoutOptions) SetConvertNumericOrDate(value bool)  error {
 //   string  
 func (instance *JsonLayoutOptions) Get_NumberFormat()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("JsonLayoutOptions_Get_NumberFormat"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("JsonLayoutOptions_Get_NumberFormat"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -437,7 +437,7 @@ func (instance *JsonLayoutOptions) Get_NumberFormat()  (string,  error)  {
 //   void  
 func (instance *JsonLayoutOptions) SetNumberFormat(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("JsonLayoutOptions_SetNumberFormat"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("JsonLayoutOptions_SetNumberFormat"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -450,7 +450,7 @@ func (instance *JsonLayoutOptions) SetNumberFormat(value string)  error {
 //   string  
 func (instance *JsonLayoutOptions) Get_DateFormat()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("JsonLayoutOptions_Get_DateFormat"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("JsonLayoutOptions_Get_DateFormat"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -466,7 +466,7 @@ func (instance *JsonLayoutOptions) Get_DateFormat()  (string,  error)  {
 //   void  
 func (instance *JsonLayoutOptions) SetDateFormat(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("JsonLayoutOptions_SetDateFormat"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("JsonLayoutOptions_SetDateFormat"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -479,7 +479,7 @@ func (instance *JsonLayoutOptions) SetDateFormat(value string)  error {
 //   Style  
 func (instance *JsonLayoutOptions) GetTitleStyle()  (*Style,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("JsonLayoutOptions_GetTitleStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("JsonLayoutOptions_GetTitleStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -502,7 +502,7 @@ func (instance *JsonLayoutOptions) SetTitleStyle(value *Style)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("JsonLayoutOptions_SetTitleStyle"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("JsonLayoutOptions_SetTitleStyle"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -515,7 +515,7 @@ func (instance *JsonLayoutOptions) SetTitleStyle(value *Style)  error {
 //   bool  
 func (instance *JsonLayoutOptions) GetKeptSchema()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_GetKeptSchema"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("JsonLayoutOptions_GetKeptSchema"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -531,7 +531,7 @@ func (instance *JsonLayoutOptions) GetKeptSchema()  (bool,  error)  {
 //   void  
 func (instance *JsonLayoutOptions) SetKeptSchema(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("JsonLayoutOptions_SetKeptSchema"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonLayoutOptions_SetKeptSchema"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -562,7 +562,7 @@ type JsonUtility struct {
 // Default constructor.
 func NewJsonUtility() ( *JsonUtility, error) {
 	jsonutility := &JsonUtility{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_JsonUtility"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_JsonUtility"),)
 	if CGoReturnPtr.error_no == 0 {
 		jsonutility.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(jsonutility, DeleteJsonUtility)
@@ -579,7 +579,7 @@ func NewJsonUtility() ( *JsonUtility, error) {
 //   bool  
 func (instance *JsonUtility) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("JsonUtility_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("JsonUtility_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -608,7 +608,7 @@ func JsonUtility_ImportData(json string, cells *Cells, row int32, column int32, 
 	  option_ptr =option.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZNN(C.CString("JsonUtility_ImportData"),C.CString(json), cells_ptr, C.int(row), C.int(column), option_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZNP(C.CString("JsonUtility_ImportData"),C.CString(json), cells_ptr, C.int(row), C.int(column), option_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -641,7 +641,7 @@ func JsonUtility_ExportRangeToJson(range_ *Range, options *JsonSaveOptions)  (st
 	  options_ptr =options.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZIO(C.CString("JsonUtility_ExportRangeToJson"),range__ptr, options_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZIP(C.CString("JsonUtility_ExportRangeToJson"),range__ptr, options_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err

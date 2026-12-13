@@ -159,7 +159,7 @@ type Slicer struct {
 //   bool  
 func (instance *Slicer) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Slicer_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Slicer_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -173,7 +173,7 @@ func (instance *Slicer) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *Slicer) GetSortOrderType()  (SortOrder,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Slicer_GetSortOrderType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Slicer_GetSortOrderType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -192,7 +192,7 @@ func (instance *Slicer) GetSortOrderType()  (SortOrder,  error)  {
 //   void  
 func (instance *Slicer) SetSortOrderType(value SortOrder)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Slicer_SetSortOrderType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Slicer_SetSortOrderType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -205,7 +205,7 @@ func (instance *Slicer) SetSortOrderType(value SortOrder)  error {
 //   bool  
 func (instance *Slicer) GetShowMissing()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Slicer_GetShowMissing"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Slicer_GetShowMissing"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -221,7 +221,7 @@ func (instance *Slicer) GetShowMissing()  (bool,  error)  {
 //   void  
 func (instance *Slicer) SetShowMissing(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Slicer_SetShowMissing"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Slicer_SetShowMissing"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -234,7 +234,7 @@ func (instance *Slicer) SetShowMissing(value bool)  error {
 //   int32  
 func (instance *Slicer) GetShowTypeOfItemsWithNoData()  (ItemsWithNoDataShowMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Slicer_GetShowTypeOfItemsWithNoData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Slicer_GetShowTypeOfItemsWithNoData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -253,7 +253,7 @@ func (instance *Slicer) GetShowTypeOfItemsWithNoData()  (ItemsWithNoDataShowMode
 //   void  
 func (instance *Slicer) SetShowTypeOfItemsWithNoData(value ItemsWithNoDataShowMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Slicer_SetShowTypeOfItemsWithNoData"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Slicer_SetShowTypeOfItemsWithNoData"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -267,7 +267,7 @@ func (instance *Slicer) SetShowTypeOfItemsWithNoData(value ItemsWithNoDataShowMo
 //   bool  
 func (instance *Slicer) GetShowAllItems()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Slicer_GetShowAllItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Slicer_GetShowAllItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -284,7 +284,7 @@ func (instance *Slicer) GetShowAllItems()  (bool,  error)  {
 //   void  
 func (instance *Slicer) SetShowAllItems(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Slicer_SetShowAllItems"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Slicer_SetShowAllItems"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -304,7 +304,7 @@ func (instance *Slicer) AddPivotConnection(pivot *PivotTable)  error {
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("Slicer_AddPivotConnection"), instance.ptr, pivot_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("Slicer_AddPivotConnection"), instance.ptr, pivot_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -324,7 +324,7 @@ func (instance *Slicer) RemovePivotConnection(pivot *PivotTable)  error {
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("Slicer_RemovePivotConnection"), instance.ptr, pivot_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("Slicer_RemovePivotConnection"), instance.ptr, pivot_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -337,7 +337,7 @@ func (instance *Slicer) RemovePivotConnection(pivot *PivotTable)  error {
 //   bool  
 func (instance *Slicer) GetLockedPosition()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Slicer_GetLockedPosition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Slicer_GetLockedPosition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -353,7 +353,7 @@ func (instance *Slicer) GetLockedPosition()  (bool,  error)  {
 //   void  
 func (instance *Slicer) SetLockedPosition(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Slicer_SetLockedPosition"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Slicer_SetLockedPosition"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -366,7 +366,7 @@ func (instance *Slicer) SetLockedPosition(value bool)  error {
 //   void  
 func (instance *Slicer) Refresh()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("Slicer_Refresh"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("Slicer_Refresh"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -379,7 +379,7 @@ func (instance *Slicer) Refresh()  error {
 //   SlicerShape  
 func (instance *Slicer) GetShape()  (*SlicerShape,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Slicer_GetShape"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("Slicer_GetShape"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -395,7 +395,7 @@ func (instance *Slicer) GetShape()  (*SlicerShape,  error)  {
 //   SlicerCache  
 func (instance *Slicer) GetSlicerCache()  (*SlicerCache,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Slicer_GetSlicerCache"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("Slicer_GetSlicerCache"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -411,7 +411,7 @@ func (instance *Slicer) GetSlicerCache()  (*SlicerCache,  error)  {
 //   Worksheet  
 func (instance *Slicer) GetWorksheet()  (*Worksheet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Slicer_GetWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("Slicer_GetWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -428,7 +428,7 @@ func (instance *Slicer) GetWorksheet()  (*Worksheet,  error)  {
 //   int32  
 func (instance *Slicer) GetStyleType()  (SlicerStyleType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Slicer_GetStyleType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Slicer_GetStyleType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -448,7 +448,7 @@ func (instance *Slicer) GetStyleType()  (SlicerStyleType,  error)  {
 //   void  
 func (instance *Slicer) SetStyleType(value SlicerStyleType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Slicer_SetStyleType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Slicer_SetStyleType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -461,7 +461,7 @@ func (instance *Slicer) SetStyleType(value SlicerStyleType)  error {
 //   string  
 func (instance *Slicer) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Slicer_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Slicer_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -477,7 +477,7 @@ func (instance *Slicer) GetName()  (string,  error)  {
 //   void  
 func (instance *Slicer) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("Slicer_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Slicer_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -490,7 +490,7 @@ func (instance *Slicer) SetName(value string)  error {
 //   string  
 func (instance *Slicer) GetCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Slicer_GetCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Slicer_GetCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -506,7 +506,7 @@ func (instance *Slicer) GetCaption()  (string,  error)  {
 //   void  
 func (instance *Slicer) SetCaption(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("Slicer_SetCaption"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Slicer_SetCaption"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -519,7 +519,7 @@ func (instance *Slicer) SetCaption(value string)  error {
 //   int32  
 func (instance *Slicer) GetFirstItemIndex()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("Slicer_GetFirstItemIndex"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Slicer_GetFirstItemIndex"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -535,7 +535,7 @@ func (instance *Slicer) GetFirstItemIndex()  (int32,  error)  {
 //   void  
 func (instance *Slicer) SetFirstItemIndex(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("Slicer_SetFirstItemIndex"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("Slicer_SetFirstItemIndex"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -592,7 +592,7 @@ func (instance *Slicer) UnselectItems(labels []string)  error {
 //   void  
 func (instance *Slicer) ClearFilter()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("Slicer_ClearFilter"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("Slicer_ClearFilter"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -606,7 +606,7 @@ func (instance *Slicer) ClearFilter()  error {
 //   bool  
 func (instance *Slicer) GetShowCaption()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Slicer_GetShowCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Slicer_GetShowCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -623,7 +623,7 @@ func (instance *Slicer) GetShowCaption()  (bool,  error)  {
 //   void  
 func (instance *Slicer) SetShowCaption(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Slicer_SetShowCaption"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Slicer_SetShowCaption"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -631,13 +631,50 @@ func (instance *Slicer) SetShowCaption(value bool)  error {
 
 	return nil 
 }
+// Gets all labels of slicer items
+// Returns:
+//   []string  
+func (instance *Slicer) GetAllItemLabels()  ([]string,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("Slicer_GetAllItemLabels"), instance.ptr)
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  nil, err
+	}
+	result:= make([]string, CGoReturnPtr.column_length)
+	for i := 0; i < int(CGoReturnPtr.column_length); i++ {
+	   offset := uintptr(C.size_t(i)) * uintptr(CGoReturnPtr.size)
+	   cObject := *(*C.char)(unsafe.Pointer( uintptr( unsafe.Pointer(CGoReturnPtr.return_value)) + offset))
+	   goObject :=string(cObject)
+	   result[i] = goObject
+	}
+	 
+
+	return result, nil 
+}
+// Gets all labels of slicer items
+// Parameters:
+//   index - int32 
+// Returns:
+//   string  
+func (instance *Slicer) GetItemLabel(index int32)  (string,  error)  {
+	
+	CGoReturnPtr := C.CellsGoFunctoinZZAI(C.CString("Slicer_GetItemLabel"), instance.ptr, C.int(index))
+	if CGoReturnPtr.error_no != 0 {
+		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
+		return  "", err
+	}
+	result := C.GoString(CGoReturnPtr.return_value) 
+
+	return result, nil 
+}
 // Returns or sets the number of columns in the slicer.
 // The default value is 1.
 // Returns:
 //   int32  
 func (instance *Slicer) GetNumberOfColumns()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("Slicer_GetNumberOfColumns"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Slicer_GetNumberOfColumns"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -654,7 +691,7 @@ func (instance *Slicer) GetNumberOfColumns()  (int32,  error)  {
 //   void  
 func (instance *Slicer) SetNumberOfColumns(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("Slicer_SetNumberOfColumns"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("Slicer_SetNumberOfColumns"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -667,7 +704,7 @@ func (instance *Slicer) SetNumberOfColumns(value int32)  error {
 //   int32  
 func (instance *Slicer) GetColumnWidthPixel()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("Slicer_GetColumnWidthPixel"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Slicer_GetColumnWidthPixel"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -683,7 +720,7 @@ func (instance *Slicer) GetColumnWidthPixel()  (int32,  error)  {
 //   void  
 func (instance *Slicer) SetColumnWidthPixel(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("Slicer_SetColumnWidthPixel"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("Slicer_SetColumnWidthPixel"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -725,7 +762,7 @@ func (instance *Slicer) SetColumnWidth(value float64)  error {
 //   int32  
 func (instance *Slicer) GetRowHeightPixel()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("Slicer_GetRowHeightPixel"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Slicer_GetRowHeightPixel"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -741,7 +778,7 @@ func (instance *Slicer) GetRowHeightPixel()  (int32,  error)  {
 //   void  
 func (instance *Slicer) SetRowHeightPixel(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("Slicer_SetRowHeightPixel"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("Slicer_SetRowHeightPixel"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -803,7 +840,7 @@ type SlicerCache struct {
 //   bool  
 func (instance *SlicerCache) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SlicerCache_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SlicerCache_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -817,7 +854,7 @@ func (instance *SlicerCache) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *SlicerCache) GetList()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SlicerCache_GetList"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SlicerCache_GetList"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -831,7 +868,7 @@ func (instance *SlicerCache) GetList()  (bool,  error)  {
 //   SlicerCacheItemCollection  
 func (instance *SlicerCache) GetSlicerCacheItems()  (*SlicerCacheItemCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SlicerCache_GetSlicerCacheItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SlicerCache_GetSlicerCacheItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -847,7 +884,7 @@ func (instance *SlicerCache) GetSlicerCacheItems()  (*SlicerCacheItemCollection,
 //   string  
 func (instance *SlicerCache) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SlicerCache_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SlicerCache_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -861,7 +898,7 @@ func (instance *SlicerCache) GetName()  (string,  error)  {
 //   string  
 func (instance *SlicerCache) GetSourceName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SlicerCache_GetSourceName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SlicerCache_GetSourceName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -895,7 +932,7 @@ type SlicerCacheItem struct {
 //   bool  
 func (instance *SlicerCacheItem) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SlicerCacheItem_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SlicerCacheItem_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -909,7 +946,7 @@ func (instance *SlicerCacheItem) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *SlicerCacheItem) GetSelected()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SlicerCacheItem_GetSelected"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SlicerCacheItem_GetSelected"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -925,7 +962,7 @@ func (instance *SlicerCacheItem) GetSelected()  (bool,  error)  {
 //   void  
 func (instance *SlicerCacheItem) SetSelected(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SlicerCacheItem_SetSelected"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SlicerCacheItem_SetSelected"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -938,7 +975,7 @@ func (instance *SlicerCacheItem) SetSelected(value bool)  error {
 //   string  
 func (instance *SlicerCacheItem) GetValue()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SlicerCacheItem_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SlicerCacheItem_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -972,7 +1009,7 @@ type SlicerCacheItemCollection struct {
 //   bool  
 func (instance *SlicerCacheItemCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SlicerCacheItemCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SlicerCacheItemCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1004,7 +1041,7 @@ func (instance *SlicerCacheItemCollection) Get(index int32)  (*SlicerCacheItem, 
 //   int32  
 func (instance *SlicerCacheItemCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SlicerCacheItemCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SlicerCacheItemCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1038,7 +1075,7 @@ type SlicerCollection struct {
 //   bool  
 func (instance *SlicerCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SlicerCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SlicerCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1095,7 +1132,7 @@ func (instance *SlicerCollection) Remove(slicer *Slicer)  error {
 	  slicer_ptr =slicer.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SlicerCollection_Remove"), instance.ptr, slicer_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("SlicerCollection_Remove"), instance.ptr, slicer_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1110,7 +1147,7 @@ func (instance *SlicerCollection) Remove(slicer *Slicer)  error {
 //   void  
 func (instance *SlicerCollection) RemoveAt(index int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SlicerCollection_RemoveAt"), instance.ptr, C.int(index))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SlicerCollection_RemoveAt"), instance.ptr, C.int(index))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1123,7 +1160,7 @@ func (instance *SlicerCollection) RemoveAt(index int32)  error {
 //   void  
 func (instance *SlicerCollection) Clear()  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("SlicerCollection_Clear"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SlicerCollection_Clear"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1145,7 +1182,7 @@ func (instance *SlicerCollection) Add_PivotTable_String_String(pivot *PivotTable
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZOL(C.CString("SlicerCollection_Add_PivotTable_String_String"), instance.ptr, pivot_ptr, C.CString(destcellname), C.CString(basefieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZOM(C.CString("SlicerCollection_Add_PivotTable_String_String"), instance.ptr, pivot_ptr, C.CString(destcellname), C.CString(basefieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1169,7 +1206,7 @@ func (instance *SlicerCollection) Add_PivotTable_Int_Int_String(pivot *PivotTabl
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZOM(C.CString("SlicerCollection_Add_PivotTable_Integer_Integer_String"), instance.ptr, pivot_ptr, C.int(row), C.int(column), C.CString(basefieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZON(C.CString("SlicerCollection_Add_PivotTable_Integer_Integer_String"), instance.ptr, pivot_ptr, C.int(row), C.int(column), C.CString(basefieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1193,7 +1230,7 @@ func (instance *SlicerCollection) Add_PivotTable_Int_Int_Int(pivot *PivotTable, 
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPG(C.CString("SlicerCollection_Add_PivotTable_Integer_Integer_Integer"), instance.ptr, pivot_ptr, C.int(row), C.int(column), C.int(basefieldindex))
+	CGoReturnPtr := C.CellsGoFunctoinZZPH(C.CString("SlicerCollection_Add_PivotTable_Integer_Integer_Integer"), instance.ptr, pivot_ptr, C.int(row), C.int(column), C.int(basefieldindex))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1216,7 +1253,7 @@ func (instance *SlicerCollection) Add_PivotTable_String_Int(pivot *PivotTable, d
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPH(C.CString("SlicerCollection_Add_PivotTable_String_Integer"), instance.ptr, pivot_ptr, C.CString(destcellname), C.int(basefieldindex))
+	CGoReturnPtr := C.CellsGoFunctoinZZPI(C.CString("SlicerCollection_Add_PivotTable_String_Integer"), instance.ptr, pivot_ptr, C.CString(destcellname), C.int(basefieldindex))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1244,7 +1281,7 @@ func (instance *SlicerCollection) Add_PivotTable_Int_Int_PivotField(pivot *Pivot
 	  basefield_ptr =basefield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPI(C.CString("SlicerCollection_Add_PivotTable_Integer_Integer_PivotField"), instance.ptr, pivot_ptr, C.int(row), C.int(column), basefield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZPJ(C.CString("SlicerCollection_Add_PivotTable_Integer_Integer_PivotField"), instance.ptr, pivot_ptr, C.int(row), C.int(column), basefield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1271,7 +1308,7 @@ func (instance *SlicerCollection) Add_PivotTable_String_PivotField(pivot *PivotT
 	  basefield_ptr =basefield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPJ(C.CString("SlicerCollection_Add_PivotTable_String_PivotField"), instance.ptr, pivot_ptr, C.CString(destcellname), basefield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZPK(C.CString("SlicerCollection_Add_PivotTable_String_PivotField"), instance.ptr, pivot_ptr, C.CString(destcellname), basefield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1294,7 +1331,7 @@ func (instance *SlicerCollection) Add_ListObject_Int_String(table *ListObject, i
 	  table_ptr =table.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPK(C.CString("SlicerCollection_Add_ListObject_Integer_String"), instance.ptr, table_ptr, C.int(index), C.CString(destcellname))
+	CGoReturnPtr := C.CellsGoFunctoinZZPL(C.CString("SlicerCollection_Add_ListObject_Integer_String"), instance.ptr, table_ptr, C.int(index), C.CString(destcellname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1321,7 +1358,7 @@ func (instance *SlicerCollection) Add_ListObject_ListColumn_String(table *ListOb
 	  listcolumn_ptr =listcolumn.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPL(C.CString("SlicerCollection_Add_ListObject_ListColumn_String"), instance.ptr, table_ptr, listcolumn_ptr, C.CString(destcellname))
+	CGoReturnPtr := C.CellsGoFunctoinZZPM(C.CString("SlicerCollection_Add_ListObject_ListColumn_String"), instance.ptr, table_ptr, listcolumn_ptr, C.CString(destcellname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1349,7 +1386,7 @@ func (instance *SlicerCollection) Add_ListObject_ListColumn_Int_Int(table *ListO
 	  listcolumn_ptr =listcolumn.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPM(C.CString("SlicerCollection_Add_ListObject_ListColumn_Integer_Integer"), instance.ptr, table_ptr, listcolumn_ptr, C.int(row), C.int(column))
+	CGoReturnPtr := C.CellsGoFunctoinZZPN(C.CString("SlicerCollection_Add_ListObject_ListColumn_Integer_Integer"), instance.ptr, table_ptr, listcolumn_ptr, C.int(row), C.int(column))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1363,7 +1400,7 @@ func (instance *SlicerCollection) Add_ListObject_ListColumn_Int_Int(table *ListO
 //   int32  
 func (instance *SlicerCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SlicerCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SlicerCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err

@@ -85,7 +85,7 @@ type VbaModule struct {
 //   bool  
 func (instance *VbaModule) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("VbaModule_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("VbaModule_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -99,7 +99,7 @@ func (instance *VbaModule) IsNull()  (bool,  error)  {
 //   string  
 func (instance *VbaModule) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaModule_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("VbaModule_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -115,7 +115,7 @@ func (instance *VbaModule) GetName()  (string,  error)  {
 //   void  
 func (instance *VbaModule) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("VbaModule_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaModule_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -128,7 +128,7 @@ func (instance *VbaModule) SetName(value string)  error {
 //   int32  
 func (instance *VbaModule) GetType()  (VbaModuleType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("VbaModule_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("VbaModule_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -160,7 +160,7 @@ func (instance *VbaModule) GetBinaryCodes()  ([]byte,  error)  {
 //   string  
 func (instance *VbaModule) GetCodes()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaModule_GetCodes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("VbaModule_GetCodes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -176,7 +176,7 @@ func (instance *VbaModule) GetCodes()  (string,  error)  {
 //   void  
 func (instance *VbaModule) SetCodes(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("VbaModule_SetCodes"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaModule_SetCodes"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -210,7 +210,7 @@ type VbaModuleCollection struct {
 //   bool  
 func (instance *VbaModuleCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("VbaModuleCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("VbaModuleCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -226,7 +226,7 @@ func (instance *VbaModuleCollection) IsNull()  (bool,  error)  {
 //   void  
 func (instance *VbaModuleCollection) AddDesignerStorage(name string, data []byte)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZPO(C.CString("VbaModuleCollection_AddDesignerStorage"), instance.ptr, C.CString(name), unsafe.Pointer(&data[0]), C.int( len(data)))
+	CGoReturnPtr := C.CellsGoFunctoinZZPP(C.CString("VbaModuleCollection_AddDesignerStorage"), instance.ptr, C.CString(name), unsafe.Pointer(&data[0]), C.int( len(data)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -241,7 +241,7 @@ func (instance *VbaModuleCollection) AddDesignerStorage(name string, data []byte
 //   []byte  
 func (instance *VbaModuleCollection) GetDesignerStorage(name string)  ([]byte,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZJV(C.CString("VbaModuleCollection_GetDesignerStorage"), instance.ptr, C.CString(name))
+	CGoReturnPtr := C.CellsGoFunctoinZZJW(C.CString("VbaModuleCollection_GetDesignerStorage"), instance.ptr, C.CString(name))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -298,7 +298,7 @@ func (instance *VbaModuleCollection) Add_VbaModuleType_String(type_ VbaModuleTyp
 //   int32  
 func (instance *VbaModuleCollection) AddUserForm(name string, codes string, designerstorage []byte)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZPP(C.CString("VbaModuleCollection_AddUserForm"), instance.ptr, C.CString(name), C.CString(codes), unsafe.Pointer(&designerstorage[0]), C.int( len(designerstorage)))
+	CGoReturnPtr := C.CellsGoFunctoinZZPQ(C.CString("VbaModuleCollection_AddUserForm"), instance.ptr, C.CString(name), C.CString(codes), unsafe.Pointer(&designerstorage[0]), C.int( len(designerstorage)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -337,7 +337,7 @@ func (instance *VbaModuleCollection) Remove_Worksheet(sheet *Worksheet)  error {
 	  sheet_ptr =sheet.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("VbaModuleCollection_Remove_Worksheet"), instance.ptr, sheet_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("VbaModuleCollection_Remove_Worksheet"), instance.ptr, sheet_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -352,7 +352,7 @@ func (instance *VbaModuleCollection) Remove_Worksheet(sheet *Worksheet)  error {
 //   void  
 func (instance *VbaModuleCollection) Remove_String(name string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("VbaModuleCollection_Remove_String"), instance.ptr, C.CString(name))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaModuleCollection_Remove_String"), instance.ptr, C.CString(name))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -383,7 +383,7 @@ func (instance *VbaModuleCollection) Get_String(name string)  (*VbaModule,  erro
 //   int32  
 func (instance *VbaModuleCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("VbaModuleCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("VbaModuleCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -418,7 +418,7 @@ type VbaProject struct {
 //   bool  
 func (instance *VbaProject) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("VbaProject_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("VbaProject_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -439,7 +439,7 @@ func (instance *VbaProject) Sign(digitalsignature *DigitalSignature)  error {
 	  digitalsignature_ptr =digitalsignature.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("VbaProject_Sign"), instance.ptr, digitalsignature_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("VbaProject_Sign"), instance.ptr, digitalsignature_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -452,7 +452,7 @@ func (instance *VbaProject) Sign(digitalsignature *DigitalSignature)  error {
 //   bool  
 func (instance *VbaProject) IsValidSigned()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("VbaProject_IsValidSigned"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("VbaProject_IsValidSigned"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -481,7 +481,7 @@ func (instance *VbaProject) GetCertRawData()  ([]byte,  error)  {
 //   int32  
 func (instance *VbaProject) GetEncoding()  (EncodingType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("VbaProject_GetEncoding"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("VbaProject_GetEncoding"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -500,7 +500,7 @@ func (instance *VbaProject) GetEncoding()  (EncodingType,  error)  {
 //   void  
 func (instance *VbaProject) SetEncoding(value EncodingType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("VbaProject_SetEncoding"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("VbaProject_SetEncoding"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -513,7 +513,7 @@ func (instance *VbaProject) SetEncoding(value EncodingType)  error {
 //   string  
 func (instance *VbaProject) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProject_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("VbaProject_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -529,7 +529,7 @@ func (instance *VbaProject) GetName()  (string,  error)  {
 //   void  
 func (instance *VbaProject) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("VbaProject_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProject_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -542,7 +542,7 @@ func (instance *VbaProject) SetName(value string)  error {
 //   bool  
 func (instance *VbaProject) IsSigned()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("VbaProject_IsSigned"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("VbaProject_IsSigned"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -559,7 +559,7 @@ func (instance *VbaProject) IsSigned()  (bool,  error)  {
 //   void  
 func (instance *VbaProject) Protect(islockedforviewing bool, password string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZIS(C.CString("VbaProject_Protect"), instance.ptr, C.bool(islockedforviewing), C.CString(password))
+	CGoReturnPtr := C.CellsGoFunctoinZZIT(C.CString("VbaProject_Protect"), instance.ptr, C.bool(islockedforviewing), C.CString(password))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -572,7 +572,7 @@ func (instance *VbaProject) Protect(islockedforviewing bool, password string)  e
 //   bool  
 func (instance *VbaProject) IsProtected()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("VbaProject_IsProtected"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("VbaProject_IsProtected"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -587,7 +587,7 @@ func (instance *VbaProject) IsProtected()  (bool,  error)  {
 //   bool  
 func (instance *VbaProject) IsLockedForView()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("VbaProject_IsLockedForView"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("VbaProject_IsLockedForView"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -608,7 +608,7 @@ func (instance *VbaProject) Copy(source *VbaProject)  error {
 	  source_ptr =source.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("VbaProject_Copy"), instance.ptr, source_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("VbaProject_Copy"), instance.ptr, source_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -621,7 +621,7 @@ func (instance *VbaProject) Copy(source *VbaProject)  error {
 //   VbaModuleCollection  
 func (instance *VbaProject) GetModules()  (*VbaModuleCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("VbaProject_GetModules"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("VbaProject_GetModules"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -637,7 +637,7 @@ func (instance *VbaProject) GetModules()  (*VbaModuleCollection,  error)  {
 //   VbaProjectReferenceCollection  
 func (instance *VbaProject) GetReferences()  (*VbaProjectReferenceCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("VbaProject_GetReferences"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("VbaProject_GetReferences"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -655,7 +655,7 @@ func (instance *VbaProject) GetReferences()  (*VbaProjectReferenceCollection,  e
 //   bool  
 func (instance *VbaProject) ValidatePassword(password string)  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZG(C.CString("VbaProject_ValidatePassword"), instance.ptr, C.CString(password))
+	CGoReturnPtr := C.CellsGoFunctoinZZZF(C.CString("VbaProject_ValidatePassword"), instance.ptr, C.CString(password))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -690,7 +690,7 @@ type VbaProjectReference struct {
 //   bool  
 func (instance *VbaProjectReference) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("VbaProjectReference_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("VbaProjectReference_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -710,7 +710,7 @@ func (instance *VbaProjectReference) Copy(source *VbaProjectReference)  error {
 	  source_ptr =source.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("VbaProjectReference_Copy"), instance.ptr, source_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("VbaProjectReference_Copy"), instance.ptr, source_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -723,7 +723,7 @@ func (instance *VbaProjectReference) Copy(source *VbaProjectReference)  error {
 //   int32  
 func (instance *VbaProjectReference) GetType()  (VbaProjectReferenceType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("VbaProjectReference_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("VbaProjectReference_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -740,7 +740,7 @@ func (instance *VbaProjectReference) GetType()  (VbaProjectReferenceType,  error
 //   string  
 func (instance *VbaProjectReference) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("VbaProjectReference_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -756,7 +756,7 @@ func (instance *VbaProjectReference) GetName()  (string,  error)  {
 //   void  
 func (instance *VbaProjectReference) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("VbaProjectReference_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -769,7 +769,7 @@ func (instance *VbaProjectReference) SetName(value string)  error {
 //   string  
 func (instance *VbaProjectReference) GetLibid()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_GetLibid"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("VbaProjectReference_GetLibid"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -785,7 +785,7 @@ func (instance *VbaProjectReference) GetLibid()  (string,  error)  {
 //   void  
 func (instance *VbaProjectReference) SetLibid(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("VbaProjectReference_SetLibid"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_SetLibid"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -798,7 +798,7 @@ func (instance *VbaProjectReference) SetLibid(value string)  error {
 //   string  
 func (instance *VbaProjectReference) GetTwiddledlibid()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_GetTwiddledlibid"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("VbaProjectReference_GetTwiddledlibid"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -814,7 +814,7 @@ func (instance *VbaProjectReference) GetTwiddledlibid()  (string,  error)  {
 //   void  
 func (instance *VbaProjectReference) SetTwiddledlibid(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("VbaProjectReference_SetTwiddledlibid"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_SetTwiddledlibid"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -827,7 +827,7 @@ func (instance *VbaProjectReference) SetTwiddledlibid(value string)  error {
 //   string  
 func (instance *VbaProjectReference) GetExtendedLibid()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_GetExtendedLibid"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("VbaProjectReference_GetExtendedLibid"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -843,7 +843,7 @@ func (instance *VbaProjectReference) GetExtendedLibid()  (string,  error)  {
 //   void  
 func (instance *VbaProjectReference) SetExtendedLibid(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("VbaProjectReference_SetExtendedLibid"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_SetExtendedLibid"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -856,7 +856,7 @@ func (instance *VbaProjectReference) SetExtendedLibid(value string)  error {
 //   string  
 func (instance *VbaProjectReference) GetRelativeLibid()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_GetRelativeLibid"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("VbaProjectReference_GetRelativeLibid"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -872,7 +872,7 @@ func (instance *VbaProjectReference) GetRelativeLibid()  (string,  error)  {
 //   void  
 func (instance *VbaProjectReference) SetRelativeLibid(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("VbaProjectReference_SetRelativeLibid"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("VbaProjectReference_SetRelativeLibid"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -906,7 +906,7 @@ type VbaProjectReferenceCollection struct {
 //   bool  
 func (instance *VbaProjectReferenceCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("VbaProjectReferenceCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("VbaProjectReferenceCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -941,7 +941,7 @@ func (instance *VbaProjectReferenceCollection) Get(i int32)  (*VbaProjectReferen
 //   int32  
 func (instance *VbaProjectReferenceCollection) AddRegisteredReference(name string, libid string)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZJI(C.CString("VbaProjectReferenceCollection_AddRegisteredReference"), instance.ptr, C.CString(name), C.CString(libid))
+	CGoReturnPtr := C.CellsGoFunctoinZZJJ(C.CString("VbaProjectReferenceCollection_AddRegisteredReference"), instance.ptr, C.CString(name), C.CString(libid))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -960,7 +960,7 @@ func (instance *VbaProjectReferenceCollection) AddRegisteredReference(name strin
 //   int32  
 func (instance *VbaProjectReferenceCollection) AddControlReferernce(name string, libid string, twiddledlibid string, extendedlibid string)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZPQ(C.CString("VbaProjectReferenceCollection_AddControlReferernce"), instance.ptr, C.CString(name), C.CString(libid), C.CString(twiddledlibid), C.CString(extendedlibid))
+	CGoReturnPtr := C.CellsGoFunctoinZZPR(C.CString("VbaProjectReferenceCollection_AddControlReferernce"), instance.ptr, C.CString(name), C.CString(libid), C.CString(twiddledlibid), C.CString(extendedlibid))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -978,7 +978,7 @@ func (instance *VbaProjectReferenceCollection) AddControlReferernce(name string,
 //   int32  
 func (instance *VbaProjectReferenceCollection) AddProjectReferernce(name string, absolutelibid string, relativelibid string)  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZJA(C.CString("VbaProjectReferenceCollection_AddProjectReferernce"), instance.ptr, C.CString(name), C.CString(absolutelibid), C.CString(relativelibid))
+	CGoReturnPtr := C.CellsGoFunctoinZZJB(C.CString("VbaProjectReferenceCollection_AddProjectReferernce"), instance.ptr, C.CString(name), C.CString(absolutelibid), C.CString(relativelibid))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -999,7 +999,7 @@ func (instance *VbaProjectReferenceCollection) Copy(source *VbaProjectReferenceC
 	  source_ptr =source.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("VbaProjectReferenceCollection_Copy"), instance.ptr, source_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("VbaProjectReferenceCollection_Copy"), instance.ptr, source_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1012,7 +1012,7 @@ func (instance *VbaProjectReferenceCollection) Copy(source *VbaProjectReferenceC
 //   int32  
 func (instance *VbaProjectReferenceCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("VbaProjectReferenceCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("VbaProjectReferenceCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err

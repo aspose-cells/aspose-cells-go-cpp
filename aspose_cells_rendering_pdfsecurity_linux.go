@@ -32,7 +32,7 @@ type PdfSecurityOptions struct {
 // The constructor of PdfSecurityOptions
 func NewPdfSecurityOptions() ( *PdfSecurityOptions, error) {
 	pdfsecurityoptions := &PdfSecurityOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PdfSecurityOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PdfSecurityOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		pdfsecurityoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pdfsecurityoptions, DeletePdfSecurityOptions)
@@ -49,7 +49,7 @@ func NewPdfSecurityOptions() ( *PdfSecurityOptions, error) {
 //   bool  
 func (instance *PdfSecurityOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PdfSecurityOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -63,7 +63,7 @@ func (instance *PdfSecurityOptions) IsNull()  (bool,  error)  {
 //   string  
 func (instance *PdfSecurityOptions) GetUserPassword()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PdfSecurityOptions_GetUserPassword"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PdfSecurityOptions_GetUserPassword"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -79,7 +79,7 @@ func (instance *PdfSecurityOptions) GetUserPassword()  (string,  error)  {
 //   void  
 func (instance *PdfSecurityOptions) SetUserPassword(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PdfSecurityOptions_SetUserPassword"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PdfSecurityOptions_SetUserPassword"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -92,7 +92,7 @@ func (instance *PdfSecurityOptions) SetUserPassword(value string)  error {
 //   string  
 func (instance *PdfSecurityOptions) GetOwnerPassword()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PdfSecurityOptions_GetOwnerPassword"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PdfSecurityOptions_GetOwnerPassword"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -108,7 +108,7 @@ func (instance *PdfSecurityOptions) GetOwnerPassword()  (string,  error)  {
 //   void  
 func (instance *PdfSecurityOptions) SetOwnerPassword(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PdfSecurityOptions_SetOwnerPassword"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PdfSecurityOptions_SetOwnerPassword"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -121,7 +121,7 @@ func (instance *PdfSecurityOptions) SetOwnerPassword(value string)  error {
 //   bool  
 func (instance *PdfSecurityOptions) GetPrintPermission()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_GetPrintPermission"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PdfSecurityOptions_GetPrintPermission"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -137,7 +137,7 @@ func (instance *PdfSecurityOptions) GetPrintPermission()  (bool,  error)  {
 //   void  
 func (instance *PdfSecurityOptions) SetPrintPermission(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PdfSecurityOptions_SetPrintPermission"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_SetPrintPermission"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -151,7 +151,7 @@ func (instance *PdfSecurityOptions) SetPrintPermission(value bool)  error {
 //   bool  
 func (instance *PdfSecurityOptions) GetModifyDocumentPermission()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_GetModifyDocumentPermission"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PdfSecurityOptions_GetModifyDocumentPermission"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -168,7 +168,7 @@ func (instance *PdfSecurityOptions) GetModifyDocumentPermission()  (bool,  error
 //   void  
 func (instance *PdfSecurityOptions) SetModifyDocumentPermission(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PdfSecurityOptions_SetModifyDocumentPermission"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_SetModifyDocumentPermission"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -181,7 +181,7 @@ func (instance *PdfSecurityOptions) SetModifyDocumentPermission(value bool)  err
 //   bool  
 func (instance *PdfSecurityOptions) GetAnnotationsPermission()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_GetAnnotationsPermission"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PdfSecurityOptions_GetAnnotationsPermission"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -197,7 +197,7 @@ func (instance *PdfSecurityOptions) GetAnnotationsPermission()  (bool,  error)  
 //   void  
 func (instance *PdfSecurityOptions) SetAnnotationsPermission(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PdfSecurityOptions_SetAnnotationsPermission"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_SetAnnotationsPermission"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -211,7 +211,7 @@ func (instance *PdfSecurityOptions) SetAnnotationsPermission(value bool)  error 
 //   bool  
 func (instance *PdfSecurityOptions) GetFillFormsPermission()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_GetFillFormsPermission"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PdfSecurityOptions_GetFillFormsPermission"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -228,7 +228,7 @@ func (instance *PdfSecurityOptions) GetFillFormsPermission()  (bool,  error)  {
 //   void  
 func (instance *PdfSecurityOptions) SetFillFormsPermission(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PdfSecurityOptions_SetFillFormsPermission"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_SetFillFormsPermission"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -242,7 +242,7 @@ func (instance *PdfSecurityOptions) SetFillFormsPermission(value bool)  error {
 //   bool  
 func (instance *PdfSecurityOptions) GetExtractContentPermission()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_GetExtractContentPermission"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PdfSecurityOptions_GetExtractContentPermission"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -259,7 +259,7 @@ func (instance *PdfSecurityOptions) GetExtractContentPermission()  (bool,  error
 //   void  
 func (instance *PdfSecurityOptions) SetExtractContentPermission(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PdfSecurityOptions_SetExtractContentPermission"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_SetExtractContentPermission"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -272,7 +272,7 @@ func (instance *PdfSecurityOptions) SetExtractContentPermission(value bool)  err
 //   bool  
 func (instance *PdfSecurityOptions) GetAccessibilityExtractContent()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_GetAccessibilityExtractContent"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PdfSecurityOptions_GetAccessibilityExtractContent"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -288,7 +288,7 @@ func (instance *PdfSecurityOptions) GetAccessibilityExtractContent()  (bool,  er
 //   void  
 func (instance *PdfSecurityOptions) SetAccessibilityExtractContent(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PdfSecurityOptions_SetAccessibilityExtractContent"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_SetAccessibilityExtractContent"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -302,7 +302,7 @@ func (instance *PdfSecurityOptions) SetAccessibilityExtractContent(value bool)  
 //   bool  
 func (instance *PdfSecurityOptions) GetAssembleDocumentPermission()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_GetAssembleDocumentPermission"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PdfSecurityOptions_GetAssembleDocumentPermission"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -319,7 +319,7 @@ func (instance *PdfSecurityOptions) GetAssembleDocumentPermission()  (bool,  err
 //   void  
 func (instance *PdfSecurityOptions) SetAssembleDocumentPermission(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PdfSecurityOptions_SetAssembleDocumentPermission"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_SetAssembleDocumentPermission"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -333,7 +333,7 @@ func (instance *PdfSecurityOptions) SetAssembleDocumentPermission(value bool)  e
 //   bool  
 func (instance *PdfSecurityOptions) GetFullQualityPrintPermission()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_GetFullQualityPrintPermission"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PdfSecurityOptions_GetFullQualityPrintPermission"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -350,7 +350,7 @@ func (instance *PdfSecurityOptions) GetFullQualityPrintPermission()  (bool,  err
 //   void  
 func (instance *PdfSecurityOptions) SetFullQualityPrintPermission(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PdfSecurityOptions_SetFullQualityPrintPermission"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PdfSecurityOptions_SetFullQualityPrintPermission"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err

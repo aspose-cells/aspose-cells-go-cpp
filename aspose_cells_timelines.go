@@ -64,7 +64,7 @@ type Timeline struct {
 //   bool  
 func (instance *Timeline) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Timeline_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Timeline_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -78,7 +78,7 @@ func (instance *Timeline) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *Timeline) GetShowHeader()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Timeline_GetShowHeader"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Timeline_GetShowHeader"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -94,7 +94,7 @@ func (instance *Timeline) GetShowHeader()  (bool,  error)  {
 //   void  
 func (instance *Timeline) SetShowHeader(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Timeline_SetShowHeader"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Timeline_SetShowHeader"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -107,7 +107,7 @@ func (instance *Timeline) SetShowHeader(value bool)  error {
 //   bool  
 func (instance *Timeline) GetShowSelectionLabel()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Timeline_GetShowSelectionLabel"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Timeline_GetShowSelectionLabel"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -123,7 +123,7 @@ func (instance *Timeline) GetShowSelectionLabel()  (bool,  error)  {
 //   void  
 func (instance *Timeline) SetShowSelectionLabel(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Timeline_SetShowSelectionLabel"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Timeline_SetShowSelectionLabel"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -136,7 +136,7 @@ func (instance *Timeline) SetShowSelectionLabel(value bool)  error {
 //   bool  
 func (instance *Timeline) GetShowTimeLevel()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Timeline_GetShowTimeLevel"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Timeline_GetShowTimeLevel"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -152,7 +152,7 @@ func (instance *Timeline) GetShowTimeLevel()  (bool,  error)  {
 //   void  
 func (instance *Timeline) SetShowTimeLevel(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Timeline_SetShowTimeLevel"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Timeline_SetShowTimeLevel"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -165,7 +165,7 @@ func (instance *Timeline) SetShowTimeLevel(value bool)  error {
 //   bool  
 func (instance *Timeline) GetShowHorizontalScrollbar()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Timeline_GetShowHorizontalScrollbar"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("Timeline_GetShowHorizontalScrollbar"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -181,7 +181,7 @@ func (instance *Timeline) GetShowHorizontalScrollbar()  (bool,  error)  {
 //   void  
 func (instance *Timeline) SetShowHorizontalScrollbar(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("Timeline_SetShowHorizontalScrollbar"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("Timeline_SetShowHorizontalScrollbar"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -227,7 +227,7 @@ func (instance *Timeline) SetStartDate(value time.Time)  error {
 //   int32  
 func (instance *Timeline) GetCurrentLevel()  (TimelineLevelType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Timeline_GetCurrentLevel"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Timeline_GetCurrentLevel"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -246,7 +246,7 @@ func (instance *Timeline) GetCurrentLevel()  (TimelineLevelType,  error)  {
 //   void  
 func (instance *Timeline) SetCurrentLevel(value TimelineLevelType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Timeline_SetCurrentLevel"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Timeline_SetCurrentLevel"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -259,7 +259,7 @@ func (instance *Timeline) SetCurrentLevel(value TimelineLevelType)  error {
 //   int32  
 func (instance *Timeline) GetSelectionLevel()  (TimelineLevelType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Timeline_GetSelectionLevel"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Timeline_GetSelectionLevel"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -278,7 +278,7 @@ func (instance *Timeline) GetSelectionLevel()  (TimelineLevelType,  error)  {
 //   void  
 func (instance *Timeline) SetSelectionLevel(value TimelineLevelType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Timeline_SetSelectionLevel"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("Timeline_SetSelectionLevel"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -291,7 +291,7 @@ func (instance *Timeline) SetSelectionLevel(value TimelineLevelType)  error {
 //   []Date  
 func (instance *Timeline) GetSelectedDateTimeRange()  ([]time.Time,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("Timeline_GetSelectedDateTimeRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("Timeline_GetSelectedDateTimeRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -317,7 +317,7 @@ func (instance *Timeline) Select(start time.Time, end time.Time, calculate bool)
 	time_start := C.Get_Date( C.int(start.Year()), C.int(start.Month()) , C.int(start.Day()) , C.int(start.Hour()) , C.int(start.Minute()) , C.int(start.Second())  )
 	time_end := C.Get_Date( C.int(end.Year()), C.int(end.Month()) , C.int(end.Day()) , C.int(end.Hour()) , C.int(end.Minute()) , C.int(end.Second())  )
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPN(C.CString("Timeline_Select"), instance.ptr, time_start, time_end, C.bool(calculate))
+	CGoReturnPtr := C.CellsGoFunctoinZZPO(C.CString("Timeline_Select"), instance.ptr, time_start, time_end, C.bool(calculate))
 	C.Delete_GetDate( time_start)
 	C.Delete_GetDate( time_end)
 
@@ -333,7 +333,7 @@ func (instance *Timeline) Select(start time.Time, end time.Time, calculate bool)
 //   string  
 func (instance *Timeline) GetCaption()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Timeline_GetCaption"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Timeline_GetCaption"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -349,7 +349,7 @@ func (instance *Timeline) GetCaption()  (string,  error)  {
 //   void  
 func (instance *Timeline) SetCaption(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("Timeline_SetCaption"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Timeline_SetCaption"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -362,7 +362,7 @@ func (instance *Timeline) SetCaption(value string)  error {
 //   TimelineShape  
 func (instance *Timeline) GetShape()  (*TimelineShape,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("Timeline_GetShape"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("Timeline_GetShape"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -378,7 +378,7 @@ func (instance *Timeline) GetShape()  (*TimelineShape,  error)  {
 //   string  
 func (instance *Timeline) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Timeline_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("Timeline_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -394,7 +394,7 @@ func (instance *Timeline) GetName()  (string,  error)  {
 //   void  
 func (instance *Timeline) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("Timeline_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("Timeline_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -429,7 +429,7 @@ type TimelineCollection struct {
 //   bool  
 func (instance *TimelineCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("TimelineCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("TimelineCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -489,7 +489,7 @@ func (instance *TimelineCollection) Add_PivotTable_Int_Int_String(pivot *PivotTa
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZOM(C.CString("TimelineCollection_Add_PivotTable_Integer_Integer_String"), instance.ptr, pivot_ptr, C.int(row), C.int(column), C.CString(basefieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZON(C.CString("TimelineCollection_Add_PivotTable_Integer_Integer_String"), instance.ptr, pivot_ptr, C.int(row), C.int(column), C.CString(basefieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -512,7 +512,7 @@ func (instance *TimelineCollection) Add_PivotTable_String_String(pivot *PivotTab
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZOL(C.CString("TimelineCollection_Add_PivotTable_String_String"), instance.ptr, pivot_ptr, C.CString(destcellname), C.CString(basefieldname))
+	CGoReturnPtr := C.CellsGoFunctoinZZOM(C.CString("TimelineCollection_Add_PivotTable_String_String"), instance.ptr, pivot_ptr, C.CString(destcellname), C.CString(basefieldname))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -536,7 +536,7 @@ func (instance *TimelineCollection) Add_PivotTable_Int_Int_Int(pivot *PivotTable
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPG(C.CString("TimelineCollection_Add_PivotTable_Integer_Integer_Integer"), instance.ptr, pivot_ptr, C.int(row), C.int(column), C.int(basefieldindex))
+	CGoReturnPtr := C.CellsGoFunctoinZZPH(C.CString("TimelineCollection_Add_PivotTable_Integer_Integer_Integer"), instance.ptr, pivot_ptr, C.int(row), C.int(column), C.int(basefieldindex))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -559,7 +559,7 @@ func (instance *TimelineCollection) Add_PivotTable_String_Int(pivot *PivotTable,
 	  pivot_ptr =pivot.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPH(C.CString("TimelineCollection_Add_PivotTable_String_Integer"), instance.ptr, pivot_ptr, C.CString(destcellname), C.int(basefieldindex))
+	CGoReturnPtr := C.CellsGoFunctoinZZPI(C.CString("TimelineCollection_Add_PivotTable_String_Integer"), instance.ptr, pivot_ptr, C.CString(destcellname), C.int(basefieldindex))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -587,7 +587,7 @@ func (instance *TimelineCollection) Add_PivotTable_Int_Int_PivotField(pivot *Piv
 	  basefield_ptr =basefield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPI(C.CString("TimelineCollection_Add_PivotTable_Integer_Integer_PivotField"), instance.ptr, pivot_ptr, C.int(row), C.int(column), basefield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZPJ(C.CString("TimelineCollection_Add_PivotTable_Integer_Integer_PivotField"), instance.ptr, pivot_ptr, C.int(row), C.int(column), basefield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -614,7 +614,7 @@ func (instance *TimelineCollection) Add_PivotTable_String_PivotField(pivot *Pivo
 	  basefield_ptr =basefield.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZPJ(C.CString("TimelineCollection_Add_PivotTable_String_PivotField"), instance.ptr, pivot_ptr, C.CString(destcellname), basefield_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZPK(C.CString("TimelineCollection_Add_PivotTable_String_PivotField"), instance.ptr, pivot_ptr, C.CString(destcellname), basefield_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -628,7 +628,7 @@ func (instance *TimelineCollection) Add_PivotTable_String_PivotField(pivot *Pivo
 //   int32  
 func (instance *TimelineCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("TimelineCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("TimelineCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err

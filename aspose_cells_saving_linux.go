@@ -78,7 +78,7 @@ type DbfSaveOptions struct {
 // The options of saving .dbf file.
 func NewDbfSaveOptions() ( *DbfSaveOptions, error) {
 	dbfsaveoptions := &DbfSaveOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_DbfSaveOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_DbfSaveOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		dbfsaveoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(dbfsaveoptions, DeleteDbfSaveOptions)
@@ -99,7 +99,7 @@ func NewDbfSaveOptions_SaveOptions(src *SaveOptions) ( *DbfSaveOptions, error) {
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_DbfSaveOptions_SaveOptions"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_DbfSaveOptions_SaveOptions"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		dbfsaveoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(dbfsaveoptions, DeleteDbfSaveOptions)
@@ -116,7 +116,7 @@ func NewDbfSaveOptions_SaveOptions(src *SaveOptions) ( *DbfSaveOptions, error) {
 //   bool  
 func (instance *DbfSaveOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -130,7 +130,7 @@ func (instance *DbfSaveOptions) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *DbfSaveOptions) GetExportAsString()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetExportAsString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetExportAsString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -146,7 +146,7 @@ func (instance *DbfSaveOptions) GetExportAsString()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetExportAsString(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetExportAsString"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetExportAsString"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -159,7 +159,7 @@ func (instance *DbfSaveOptions) SetExportAsString(value bool)  error {
 //   int32  
 func (instance *DbfSaveOptions) GetSaveFormat()  (SaveFormat,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("DbfSaveOptions_GetSaveFormat"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DbfSaveOptions_GetSaveFormat"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -176,7 +176,7 @@ func (instance *DbfSaveOptions) GetSaveFormat()  (SaveFormat,  error)  {
 //   bool  
 func (instance *DbfSaveOptions) GetClearData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetClearData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetClearData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -192,7 +192,7 @@ func (instance *DbfSaveOptions) GetClearData()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetClearData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetClearData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetClearData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -205,7 +205,7 @@ func (instance *DbfSaveOptions) SetClearData(value bool)  error {
 //   string  
 func (instance *DbfSaveOptions) GetCachedFileFolder()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DbfSaveOptions_GetCachedFileFolder"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("DbfSaveOptions_GetCachedFileFolder"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -221,7 +221,7 @@ func (instance *DbfSaveOptions) GetCachedFileFolder()  (string,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetCachedFileFolder(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("DbfSaveOptions_SetCachedFileFolder"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("DbfSaveOptions_SetCachedFileFolder"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -234,7 +234,7 @@ func (instance *DbfSaveOptions) SetCachedFileFolder(value string)  error {
 //   bool  
 func (instance *DbfSaveOptions) GetValidateMergedAreas()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetValidateMergedAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetValidateMergedAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -250,7 +250,7 @@ func (instance *DbfSaveOptions) GetValidateMergedAreas()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetValidateMergedAreas(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetValidateMergedAreas"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetValidateMergedAreas"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -263,7 +263,7 @@ func (instance *DbfSaveOptions) SetValidateMergedAreas(value bool)  error {
 //   bool  
 func (instance *DbfSaveOptions) GetMergeAreas()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetMergeAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetMergeAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -279,7 +279,7 @@ func (instance *DbfSaveOptions) GetMergeAreas()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetMergeAreas(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetMergeAreas"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetMergeAreas"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -292,7 +292,7 @@ func (instance *DbfSaveOptions) SetMergeAreas(value bool)  error {
 //   bool  
 func (instance *DbfSaveOptions) GetCreateDirectory()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetCreateDirectory"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetCreateDirectory"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -308,7 +308,7 @@ func (instance *DbfSaveOptions) GetCreateDirectory()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetCreateDirectory(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetCreateDirectory"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetCreateDirectory"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -321,7 +321,7 @@ func (instance *DbfSaveOptions) SetCreateDirectory(value bool)  error {
 //   bool  
 func (instance *DbfSaveOptions) GetSortNames()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetSortNames"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetSortNames"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -337,7 +337,7 @@ func (instance *DbfSaveOptions) GetSortNames()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetSortNames(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetSortNames"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetSortNames"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -350,7 +350,7 @@ func (instance *DbfSaveOptions) SetSortNames(value bool)  error {
 //   bool  
 func (instance *DbfSaveOptions) GetSortExternalNames()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetSortExternalNames"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetSortExternalNames"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -366,7 +366,7 @@ func (instance *DbfSaveOptions) GetSortExternalNames()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetSortExternalNames(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetSortExternalNames"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetSortExternalNames"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -379,7 +379,7 @@ func (instance *DbfSaveOptions) SetSortExternalNames(value bool)  error {
 //   bool  
 func (instance *DbfSaveOptions) GetRefreshChartCache()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetRefreshChartCache"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetRefreshChartCache"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -395,7 +395,7 @@ func (instance *DbfSaveOptions) GetRefreshChartCache()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetRefreshChartCache(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetRefreshChartCache"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetRefreshChartCache"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -410,7 +410,7 @@ func (instance *DbfSaveOptions) SetRefreshChartCache(value bool)  error {
 //   bool  
 func (instance *DbfSaveOptions) GetCheckExcelRestriction()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetCheckExcelRestriction"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetCheckExcelRestriction"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -428,7 +428,7 @@ func (instance *DbfSaveOptions) GetCheckExcelRestriction()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetCheckExcelRestriction(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetCheckExcelRestriction"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetCheckExcelRestriction"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -442,7 +442,7 @@ func (instance *DbfSaveOptions) SetCheckExcelRestriction(value bool)  error {
 //   bool  
 func (instance *DbfSaveOptions) GetUpdateSmartArt()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetUpdateSmartArt"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetUpdateSmartArt"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -459,7 +459,7 @@ func (instance *DbfSaveOptions) GetUpdateSmartArt()  (bool,  error)  {
 //   void  
 func (instance *DbfSaveOptions) SetUpdateSmartArt(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetUpdateSmartArt"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetUpdateSmartArt"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -473,7 +473,7 @@ func (instance *DbfSaveOptions) SetUpdateSmartArt(value bool)  error {
 //   bool  
 func (instance *DbfSaveOptions) GetEncryptDocumentProperties()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_GetEncryptDocumentProperties"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DbfSaveOptions_GetEncryptDocumentProperties"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -490,7 +490,7 @@ func (instance *DbfSaveOptions) GetEncryptDocumentProperties()  (bool,  error)  
 //   void  
 func (instance *DbfSaveOptions) SetEncryptDocumentProperties(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("DbfSaveOptions_SetEncryptDocumentProperties"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DbfSaveOptions_SetEncryptDocumentProperties"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -525,7 +525,7 @@ type EbookSaveOptions struct {
 // Creates options for saving ebook file.
 func NewEbookSaveOptions() ( *EbookSaveOptions, error) {
 	ebooksaveoptions := &EbookSaveOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_EbookSaveOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_EbookSaveOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		ebooksaveoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(ebooksaveoptions, DeleteEbookSaveOptions)
@@ -562,7 +562,7 @@ func NewEbookSaveOptions_HtmlSaveOptions(src *HtmlSaveOptions) ( *EbookSaveOptio
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_EbookSaveOptions_HtmlSaveOptions"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_EbookSaveOptions_HtmlSaveOptions"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		ebooksaveoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(ebooksaveoptions, DeleteEbookSaveOptions)
@@ -579,7 +579,7 @@ func NewEbookSaveOptions_HtmlSaveOptions(src *HtmlSaveOptions) ( *EbookSaveOptio
 //   bool  
 func (instance *EbookSaveOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -593,7 +593,7 @@ func (instance *EbookSaveOptions) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *EbookSaveOptions) GetIgnoreInvisibleShapes()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetIgnoreInvisibleShapes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetIgnoreInvisibleShapes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -609,7 +609,7 @@ func (instance *EbookSaveOptions) GetIgnoreInvisibleShapes()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetIgnoreInvisibleShapes(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetIgnoreInvisibleShapes"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetIgnoreInvisibleShapes"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -623,7 +623,7 @@ func (instance *EbookSaveOptions) SetIgnoreInvisibleShapes(value bool)  error {
 //   string  
 func (instance *EbookSaveOptions) GetPageTitle()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_GetPageTitle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_GetPageTitle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -640,7 +640,7 @@ func (instance *EbookSaveOptions) GetPageTitle()  (string,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetPageTitle(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("EbookSaveOptions_SetPageTitle"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_SetPageTitle"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -654,7 +654,7 @@ func (instance *EbookSaveOptions) SetPageTitle(value string)  error {
 //   string  
 func (instance *EbookSaveOptions) GetAttachedFilesDirectory()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_GetAttachedFilesDirectory"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_GetAttachedFilesDirectory"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -671,7 +671,7 @@ func (instance *EbookSaveOptions) GetAttachedFilesDirectory()  (string,  error) 
 //   void  
 func (instance *EbookSaveOptions) SetAttachedFilesDirectory(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("EbookSaveOptions_SetAttachedFilesDirectory"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_SetAttachedFilesDirectory"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -685,7 +685,7 @@ func (instance *EbookSaveOptions) SetAttachedFilesDirectory(value string)  error
 //   string  
 func (instance *EbookSaveOptions) GetAttachedFilesUrlPrefix()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_GetAttachedFilesUrlPrefix"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_GetAttachedFilesUrlPrefix"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -702,7 +702,7 @@ func (instance *EbookSaveOptions) GetAttachedFilesUrlPrefix()  (string,  error) 
 //   void  
 func (instance *EbookSaveOptions) SetAttachedFilesUrlPrefix(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("EbookSaveOptions_SetAttachedFilesUrlPrefix"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_SetAttachedFilesUrlPrefix"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -717,7 +717,7 @@ func (instance *EbookSaveOptions) SetAttachedFilesUrlPrefix(value string)  error
 //   string  
 func (instance *EbookSaveOptions) GetDefaultFontName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_GetDefaultFontName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_GetDefaultFontName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -735,7 +735,7 @@ func (instance *EbookSaveOptions) GetDefaultFontName()  (string,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetDefaultFontName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("EbookSaveOptions_SetDefaultFontName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_SetDefaultFontName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -749,7 +749,7 @@ func (instance *EbookSaveOptions) SetDefaultFontName(value string)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetAddGenericFont()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetAddGenericFont"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetAddGenericFont"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -766,7 +766,7 @@ func (instance *EbookSaveOptions) GetAddGenericFont()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetAddGenericFont(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetAddGenericFont"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetAddGenericFont"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -779,7 +779,7 @@ func (instance *EbookSaveOptions) SetAddGenericFont(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetWorksheetScalable()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetWorksheetScalable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetWorksheetScalable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -795,7 +795,7 @@ func (instance *EbookSaveOptions) GetWorksheetScalable()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetWorksheetScalable(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetWorksheetScalable"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetWorksheetScalable"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -808,7 +808,7 @@ func (instance *EbookSaveOptions) SetWorksheetScalable(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) IsExportComments()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_IsExportComments"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_IsExportComments"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -824,7 +824,7 @@ func (instance *EbookSaveOptions) IsExportComments()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetIsExportComments(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetIsExportComments"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetIsExportComments"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -837,7 +837,7 @@ func (instance *EbookSaveOptions) SetIsExportComments(value bool)  error {
 //   int32  
 func (instance *EbookSaveOptions) GetExportCommentsType()  (PrintCommentsType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetExportCommentsType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetExportCommentsType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -856,7 +856,7 @@ func (instance *EbookSaveOptions) GetExportCommentsType()  (PrintCommentsType,  
 //   void  
 func (instance *EbookSaveOptions) SetExportCommentsType(value PrintCommentsType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetExportCommentsType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetExportCommentsType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -869,7 +869,7 @@ func (instance *EbookSaveOptions) SetExportCommentsType(value PrintCommentsType)
 //   bool  
 func (instance *EbookSaveOptions) GetDisableDownlevelRevealedComments()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetDisableDownlevelRevealedComments"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetDisableDownlevelRevealedComments"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -885,7 +885,7 @@ func (instance *EbookSaveOptions) GetDisableDownlevelRevealedComments()  (bool, 
 //   void  
 func (instance *EbookSaveOptions) SetDisableDownlevelRevealedComments(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetDisableDownlevelRevealedComments"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetDisableDownlevelRevealedComments"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -899,7 +899,7 @@ func (instance *EbookSaveOptions) SetDisableDownlevelRevealedComments(value bool
 //   bool  
 func (instance *EbookSaveOptions) IsExpImageToTempDir()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_IsExpImageToTempDir"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_IsExpImageToTempDir"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -916,7 +916,7 @@ func (instance *EbookSaveOptions) IsExpImageToTempDir()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetIsExpImageToTempDir(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetIsExpImageToTempDir"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetIsExpImageToTempDir"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -931,7 +931,7 @@ func (instance *EbookSaveOptions) SetIsExpImageToTempDir(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetImageScalable()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetImageScalable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetImageScalable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -949,7 +949,7 @@ func (instance *EbookSaveOptions) GetImageScalable()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetImageScalable(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetImageScalable"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetImageScalable"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -963,7 +963,7 @@ func (instance *EbookSaveOptions) SetImageScalable(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetWidthScalable()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetWidthScalable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetWidthScalable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -980,7 +980,7 @@ func (instance *EbookSaveOptions) GetWidthScalable()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetWidthScalable(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetWidthScalable"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetWidthScalable"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -994,7 +994,7 @@ func (instance *EbookSaveOptions) SetWidthScalable(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportSingleTab()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportSingleTab"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportSingleTab"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1011,7 +1011,7 @@ func (instance *EbookSaveOptions) GetExportSingleTab()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportSingleTab(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportSingleTab"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportSingleTab"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1024,7 +1024,7 @@ func (instance *EbookSaveOptions) SetExportSingleTab(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportImagesAsBase64()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportImagesAsBase64"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportImagesAsBase64"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1040,7 +1040,7 @@ func (instance *EbookSaveOptions) GetExportImagesAsBase64()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportImagesAsBase64(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportImagesAsBase64"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportImagesAsBase64"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1056,7 +1056,7 @@ func (instance *EbookSaveOptions) SetExportImagesAsBase64(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportActiveWorksheetOnly()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportActiveWorksheetOnly"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportActiveWorksheetOnly"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1075,7 +1075,7 @@ func (instance *EbookSaveOptions) GetExportActiveWorksheetOnly()  (bool,  error)
 //   void  
 func (instance *EbookSaveOptions) SetExportActiveWorksheetOnly(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportActiveWorksheetOnly"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportActiveWorksheetOnly"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1088,7 +1088,7 @@ func (instance *EbookSaveOptions) SetExportActiveWorksheetOnly(value bool)  erro
 //   bool  
 func (instance *EbookSaveOptions) GetExportPrintAreaOnly()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportPrintAreaOnly"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportPrintAreaOnly"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1104,7 +1104,7 @@ func (instance *EbookSaveOptions) GetExportPrintAreaOnly()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportPrintAreaOnly(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportPrintAreaOnly"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportPrintAreaOnly"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1119,7 +1119,7 @@ func (instance *EbookSaveOptions) SetExportPrintAreaOnly(value bool)  error {
 //   CellArea  
 func (instance *EbookSaveOptions) GetExportArea()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetExportArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EbookSaveOptions_GetExportArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1144,7 +1144,7 @@ func (instance *EbookSaveOptions) SetExportArea(value *CellArea)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EbookSaveOptions_SetExportArea"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("EbookSaveOptions_SetExportArea"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1158,7 +1158,7 @@ func (instance *EbookSaveOptions) SetExportArea(value *CellArea)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetParseHtmlTagInCell()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetParseHtmlTagInCell"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetParseHtmlTagInCell"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1175,7 +1175,7 @@ func (instance *EbookSaveOptions) GetParseHtmlTagInCell()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetParseHtmlTagInCell(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetParseHtmlTagInCell"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetParseHtmlTagInCell"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1190,7 +1190,7 @@ func (instance *EbookSaveOptions) SetParseHtmlTagInCell(value bool)  error {
 //   int32  
 func (instance *EbookSaveOptions) GetHtmlCrossStringType()  (HtmlCrossType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetHtmlCrossStringType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetHtmlCrossStringType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1211,7 +1211,7 @@ func (instance *EbookSaveOptions) GetHtmlCrossStringType()  (HtmlCrossType,  err
 //   void  
 func (instance *EbookSaveOptions) SetHtmlCrossStringType(value HtmlCrossType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetHtmlCrossStringType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetHtmlCrossStringType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1226,7 +1226,7 @@ func (instance *EbookSaveOptions) SetHtmlCrossStringType(value HtmlCrossType)  e
 //   int32  
 func (instance *EbookSaveOptions) GetHiddenColDisplayType()  (HtmlHiddenColDisplayType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetHiddenColDisplayType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetHiddenColDisplayType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1247,7 +1247,7 @@ func (instance *EbookSaveOptions) GetHiddenColDisplayType()  (HtmlHiddenColDispl
 //   void  
 func (instance *EbookSaveOptions) SetHiddenColDisplayType(value HtmlHiddenColDisplayType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetHiddenColDisplayType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetHiddenColDisplayType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1262,7 +1262,7 @@ func (instance *EbookSaveOptions) SetHiddenColDisplayType(value HtmlHiddenColDis
 //   int32  
 func (instance *EbookSaveOptions) GetHiddenRowDisplayType()  (HtmlHiddenRowDisplayType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetHiddenRowDisplayType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetHiddenRowDisplayType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1283,7 +1283,7 @@ func (instance *EbookSaveOptions) GetHiddenRowDisplayType()  (HtmlHiddenRowDispl
 //   void  
 func (instance *EbookSaveOptions) SetHiddenRowDisplayType(value HtmlHiddenRowDisplayType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetHiddenRowDisplayType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetHiddenRowDisplayType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1296,7 +1296,7 @@ func (instance *EbookSaveOptions) SetHiddenRowDisplayType(value HtmlHiddenRowDis
 //   int32  
 func (instance *EbookSaveOptions) GetEncoding()  (EncodingType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetEncoding"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetEncoding"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1315,7 +1315,7 @@ func (instance *EbookSaveOptions) GetEncoding()  (EncodingType,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetEncoding(value EncodingType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetEncoding"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetEncoding"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1328,7 +1328,7 @@ func (instance *EbookSaveOptions) SetEncoding(value EncodingType)  error {
 //   ImageOrPrintOptions  
 func (instance *EbookSaveOptions) GetImageOptions()  (*ImageOrPrintOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetImageOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EbookSaveOptions_GetImageOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1345,7 +1345,7 @@ func (instance *EbookSaveOptions) GetImageOptions()  (*ImageOrPrintOptions,  err
 //   bool  
 func (instance *EbookSaveOptions) GetSaveAsSingleFile()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetSaveAsSingleFile"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetSaveAsSingleFile"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1362,7 +1362,7 @@ func (instance *EbookSaveOptions) GetSaveAsSingleFile()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetSaveAsSingleFile(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetSaveAsSingleFile"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetSaveAsSingleFile"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1375,7 +1375,7 @@ func (instance *EbookSaveOptions) SetSaveAsSingleFile(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetShowAllSheets()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetShowAllSheets"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetShowAllSheets"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1391,7 +1391,7 @@ func (instance *EbookSaveOptions) GetShowAllSheets()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetShowAllSheets(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetShowAllSheets"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetShowAllSheets"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1404,7 +1404,7 @@ func (instance *EbookSaveOptions) SetShowAllSheets(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportPageHeaders()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportPageHeaders"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportPageHeaders"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1420,7 +1420,7 @@ func (instance *EbookSaveOptions) GetExportPageHeaders()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportPageHeaders(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportPageHeaders"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportPageHeaders"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1433,7 +1433,7 @@ func (instance *EbookSaveOptions) SetExportPageHeaders(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportPageFooters()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportPageFooters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportPageFooters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1449,7 +1449,7 @@ func (instance *EbookSaveOptions) GetExportPageFooters()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportPageFooters(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportPageFooters"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportPageFooters"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1462,7 +1462,7 @@ func (instance *EbookSaveOptions) SetExportPageFooters(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportHiddenWorksheet()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportHiddenWorksheet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportHiddenWorksheet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1478,7 +1478,7 @@ func (instance *EbookSaveOptions) GetExportHiddenWorksheet()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportHiddenWorksheet(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportHiddenWorksheet"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportHiddenWorksheet"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1493,7 +1493,7 @@ func (instance *EbookSaveOptions) SetExportHiddenWorksheet(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetPresentationPreference()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetPresentationPreference"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetPresentationPreference"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1511,7 +1511,7 @@ func (instance *EbookSaveOptions) GetPresentationPreference()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetPresentationPreference(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetPresentationPreference"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetPresentationPreference"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1524,7 +1524,7 @@ func (instance *EbookSaveOptions) SetPresentationPreference(value bool)  error {
 //   string  
 func (instance *EbookSaveOptions) GetCellCssPrefix()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_GetCellCssPrefix"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_GetCellCssPrefix"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1540,7 +1540,7 @@ func (instance *EbookSaveOptions) GetCellCssPrefix()  (string,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetCellCssPrefix(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("EbookSaveOptions_SetCellCssPrefix"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_SetCellCssPrefix"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1554,7 +1554,7 @@ func (instance *EbookSaveOptions) SetCellCssPrefix(value string)  error {
 //   string  
 func (instance *EbookSaveOptions) GetTableCssId()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_GetTableCssId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_GetTableCssId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -1571,7 +1571,7 @@ func (instance *EbookSaveOptions) GetTableCssId()  (string,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetTableCssId(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("EbookSaveOptions_SetTableCssId"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_SetTableCssId"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1585,7 +1585,7 @@ func (instance *EbookSaveOptions) SetTableCssId(value string)  error {
 //   bool  
 func (instance *EbookSaveOptions) IsFullPathLink()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_IsFullPathLink"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_IsFullPathLink"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1602,7 +1602,7 @@ func (instance *EbookSaveOptions) IsFullPathLink()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetIsFullPathLink(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetIsFullPathLink"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetIsFullPathLink"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1615,7 +1615,7 @@ func (instance *EbookSaveOptions) SetIsFullPathLink(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportWorksheetCSSSeparately()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportWorksheetCSSSeparately"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportWorksheetCSSSeparately"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1631,7 +1631,7 @@ func (instance *EbookSaveOptions) GetExportWorksheetCSSSeparately()  (bool,  err
 //   void  
 func (instance *EbookSaveOptions) SetExportWorksheetCSSSeparately(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportWorksheetCSSSeparately"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportWorksheetCSSSeparately"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1646,7 +1646,7 @@ func (instance *EbookSaveOptions) SetExportWorksheetCSSSeparately(value bool)  e
 //   bool  
 func (instance *EbookSaveOptions) GetExportSimilarBorderStyle()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportSimilarBorderStyle"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportSimilarBorderStyle"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1664,7 +1664,7 @@ func (instance *EbookSaveOptions) GetExportSimilarBorderStyle()  (bool,  error) 
 //   void  
 func (instance *EbookSaveOptions) SetExportSimilarBorderStyle(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportSimilarBorderStyle"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportSimilarBorderStyle"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1678,7 +1678,7 @@ func (instance *EbookSaveOptions) SetExportSimilarBorderStyle(value bool)  error
 //   int32  
 func (instance *EbookSaveOptions) GetMergeEmptyTdType()  (MergeEmptyTdType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetMergeEmptyTdType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetMergeEmptyTdType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -1698,7 +1698,7 @@ func (instance *EbookSaveOptions) GetMergeEmptyTdType()  (MergeEmptyTdType,  err
 //   void  
 func (instance *EbookSaveOptions) SetMergeEmptyTdType(value MergeEmptyTdType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetMergeEmptyTdType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetMergeEmptyTdType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1712,7 +1712,7 @@ func (instance *EbookSaveOptions) SetMergeEmptyTdType(value MergeEmptyTdType)  e
 //   bool  
 func (instance *EbookSaveOptions) GetExportCellCoordinate()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportCellCoordinate"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportCellCoordinate"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1729,7 +1729,7 @@ func (instance *EbookSaveOptions) GetExportCellCoordinate()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportCellCoordinate(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportCellCoordinate"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportCellCoordinate"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1743,7 +1743,7 @@ func (instance *EbookSaveOptions) SetExportCellCoordinate(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportExtraHeadings()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportExtraHeadings"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportExtraHeadings"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1760,7 +1760,7 @@ func (instance *EbookSaveOptions) GetExportExtraHeadings()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportExtraHeadings(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportExtraHeadings"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportExtraHeadings"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1773,7 +1773,7 @@ func (instance *EbookSaveOptions) SetExportExtraHeadings(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportRowColumnHeadings()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportRowColumnHeadings"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportRowColumnHeadings"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1789,7 +1789,7 @@ func (instance *EbookSaveOptions) GetExportRowColumnHeadings()  (bool,  error)  
 //   void  
 func (instance *EbookSaveOptions) SetExportRowColumnHeadings(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportRowColumnHeadings"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportRowColumnHeadings"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1803,7 +1803,7 @@ func (instance *EbookSaveOptions) SetExportRowColumnHeadings(value bool)  error 
 //   bool  
 func (instance *EbookSaveOptions) GetExportFormula()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1820,7 +1820,7 @@ func (instance *EbookSaveOptions) GetExportFormula()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportFormula(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportFormula"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportFormula"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1834,7 +1834,7 @@ func (instance *EbookSaveOptions) SetExportFormula(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetAddTooltipText()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetAddTooltipText"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetAddTooltipText"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1851,7 +1851,7 @@ func (instance *EbookSaveOptions) GetAddTooltipText()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetAddTooltipText(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetAddTooltipText"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetAddTooltipText"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1864,7 +1864,7 @@ func (instance *EbookSaveOptions) SetAddTooltipText(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportGridLines()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportGridLines"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportGridLines"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1880,7 +1880,7 @@ func (instance *EbookSaveOptions) GetExportGridLines()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportGridLines(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportGridLines"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportGridLines"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1894,7 +1894,7 @@ func (instance *EbookSaveOptions) SetExportGridLines(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportBogusRowData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportBogusRowData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportBogusRowData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1911,7 +1911,7 @@ func (instance *EbookSaveOptions) GetExportBogusRowData()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExportBogusRowData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportBogusRowData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportBogusRowData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1928,7 +1928,7 @@ func (instance *EbookSaveOptions) SetExportBogusRowData(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExcludeUnusedStyles()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExcludeUnusedStyles"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExcludeUnusedStyles"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1948,7 +1948,7 @@ func (instance *EbookSaveOptions) GetExcludeUnusedStyles()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetExcludeUnusedStyles(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExcludeUnusedStyles"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExcludeUnusedStyles"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1962,7 +1962,7 @@ func (instance *EbookSaveOptions) SetExcludeUnusedStyles(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetExportDocumentProperties()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportDocumentProperties"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportDocumentProperties"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1979,7 +1979,7 @@ func (instance *EbookSaveOptions) GetExportDocumentProperties()  (bool,  error) 
 //   void  
 func (instance *EbookSaveOptions) SetExportDocumentProperties(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportDocumentProperties"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportDocumentProperties"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -1993,7 +1993,7 @@ func (instance *EbookSaveOptions) SetExportDocumentProperties(value bool)  error
 //   bool  
 func (instance *EbookSaveOptions) GetExportWorksheetProperties()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportWorksheetProperties"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportWorksheetProperties"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2010,7 +2010,7 @@ func (instance *EbookSaveOptions) GetExportWorksheetProperties()  (bool,  error)
 //   void  
 func (instance *EbookSaveOptions) SetExportWorksheetProperties(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportWorksheetProperties"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportWorksheetProperties"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2024,7 +2024,7 @@ func (instance *EbookSaveOptions) SetExportWorksheetProperties(value bool)  erro
 //   bool  
 func (instance *EbookSaveOptions) GetExportWorkbookProperties()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportWorkbookProperties"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportWorkbookProperties"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2041,7 +2041,7 @@ func (instance *EbookSaveOptions) GetExportWorkbookProperties()  (bool,  error) 
 //   void  
 func (instance *EbookSaveOptions) SetExportWorkbookProperties(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportWorkbookProperties"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportWorkbookProperties"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2055,7 +2055,7 @@ func (instance *EbookSaveOptions) SetExportWorkbookProperties(value bool)  error
 //   bool  
 func (instance *EbookSaveOptions) GetExportFrameScriptsAndProperties()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportFrameScriptsAndProperties"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportFrameScriptsAndProperties"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2072,7 +2072,7 @@ func (instance *EbookSaveOptions) GetExportFrameScriptsAndProperties()  (bool,  
 //   void  
 func (instance *EbookSaveOptions) SetExportFrameScriptsAndProperties(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportFrameScriptsAndProperties"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportFrameScriptsAndProperties"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2085,7 +2085,7 @@ func (instance *EbookSaveOptions) SetExportFrameScriptsAndProperties(value bool)
 //   int32  
 func (instance *EbookSaveOptions) GetExportDataOptions()  (HtmlExportDataOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetExportDataOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetExportDataOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2104,7 +2104,7 @@ func (instance *EbookSaveOptions) GetExportDataOptions()  (HtmlExportDataOptions
 //   void  
 func (instance *EbookSaveOptions) SetExportDataOptions(value HtmlExportDataOptions)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetExportDataOptions"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetExportDataOptions"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2117,7 +2117,7 @@ func (instance *EbookSaveOptions) SetExportDataOptions(value HtmlExportDataOptio
 //   int32  
 func (instance *EbookSaveOptions) GetLinkTargetType()  (HtmlLinkTargetType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetLinkTargetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetLinkTargetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2136,7 +2136,7 @@ func (instance *EbookSaveOptions) GetLinkTargetType()  (HtmlLinkTargetType,  err
 //   void  
 func (instance *EbookSaveOptions) SetLinkTargetType(value HtmlLinkTargetType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetLinkTargetType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetLinkTargetType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2150,7 +2150,7 @@ func (instance *EbookSaveOptions) SetLinkTargetType(value HtmlLinkTargetType)  e
 //   bool  
 func (instance *EbookSaveOptions) IsIECompatible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_IsIECompatible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_IsIECompatible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2167,7 +2167,7 @@ func (instance *EbookSaveOptions) IsIECompatible()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetIsIECompatible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetIsIECompatible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetIsIECompatible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2183,7 +2183,7 @@ func (instance *EbookSaveOptions) SetIsIECompatible(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetFormatDataIgnoreColumnWidth()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetFormatDataIgnoreColumnWidth"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetFormatDataIgnoreColumnWidth"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2202,7 +2202,7 @@ func (instance *EbookSaveOptions) GetFormatDataIgnoreColumnWidth()  (bool,  erro
 //   void  
 func (instance *EbookSaveOptions) SetFormatDataIgnoreColumnWidth(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetFormatDataIgnoreColumnWidth"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetFormatDataIgnoreColumnWidth"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2215,7 +2215,7 @@ func (instance *EbookSaveOptions) SetFormatDataIgnoreColumnWidth(value bool)  er
 //   bool  
 func (instance *EbookSaveOptions) GetCalculateFormula()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetCalculateFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetCalculateFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2231,7 +2231,7 @@ func (instance *EbookSaveOptions) GetCalculateFormula()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetCalculateFormula(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetCalculateFormula"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetCalculateFormula"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2245,7 +2245,7 @@ func (instance *EbookSaveOptions) SetCalculateFormula(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) IsJsBrowserCompatible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_IsJsBrowserCompatible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_IsJsBrowserCompatible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2262,7 +2262,7 @@ func (instance *EbookSaveOptions) IsJsBrowserCompatible()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetIsJsBrowserCompatible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetIsJsBrowserCompatible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetIsJsBrowserCompatible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2276,7 +2276,7 @@ func (instance *EbookSaveOptions) SetIsJsBrowserCompatible(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) IsMobileCompatible()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_IsMobileCompatible"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_IsMobileCompatible"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2293,7 +2293,7 @@ func (instance *EbookSaveOptions) IsMobileCompatible()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetIsMobileCompatible(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetIsMobileCompatible"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetIsMobileCompatible"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2307,7 +2307,7 @@ func (instance *EbookSaveOptions) SetIsMobileCompatible(value bool)  error {
 //   string  
 func (instance *EbookSaveOptions) GetCssStyles()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_GetCssStyles"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_GetCssStyles"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2324,7 +2324,7 @@ func (instance *EbookSaveOptions) GetCssStyles()  (string,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetCssStyles(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("EbookSaveOptions_SetCssStyles"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_SetCssStyles"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2338,7 +2338,7 @@ func (instance *EbookSaveOptions) SetCssStyles(value string)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetHideOverflowWrappedText()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetHideOverflowWrappedText"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetHideOverflowWrappedText"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2355,7 +2355,7 @@ func (instance *EbookSaveOptions) GetHideOverflowWrappedText()  (bool,  error)  
 //   void  
 func (instance *EbookSaveOptions) SetHideOverflowWrappedText(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetHideOverflowWrappedText"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetHideOverflowWrappedText"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2369,7 +2369,7 @@ func (instance *EbookSaveOptions) SetHideOverflowWrappedText(value bool)  error 
 //   bool  
 func (instance *EbookSaveOptions) IsBorderCollapsed()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_IsBorderCollapsed"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_IsBorderCollapsed"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2386,7 +2386,7 @@ func (instance *EbookSaveOptions) IsBorderCollapsed()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetIsBorderCollapsed(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetIsBorderCollapsed"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetIsBorderCollapsed"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2401,7 +2401,7 @@ func (instance *EbookSaveOptions) SetIsBorderCollapsed(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetEncodeEntityAsCode()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetEncodeEntityAsCode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetEncodeEntityAsCode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2419,7 +2419,7 @@ func (instance *EbookSaveOptions) GetEncodeEntityAsCode()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetEncodeEntityAsCode(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetEncodeEntityAsCode"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetEncodeEntityAsCode"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2432,7 +2432,7 @@ func (instance *EbookSaveOptions) SetEncodeEntityAsCode(value bool)  error {
 //   int32  
 func (instance *EbookSaveOptions) GetOfficeMathOutputMode()  (HtmlOfficeMathOutputType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetOfficeMathOutputMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetOfficeMathOutputMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2451,7 +2451,7 @@ func (instance *EbookSaveOptions) GetOfficeMathOutputMode()  (HtmlOfficeMathOutp
 //   void  
 func (instance *EbookSaveOptions) SetOfficeMathOutputMode(value HtmlOfficeMathOutputType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetOfficeMathOutputMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetOfficeMathOutputMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2466,7 +2466,7 @@ func (instance *EbookSaveOptions) SetOfficeMathOutputMode(value HtmlOfficeMathOu
 //   string  
 func (instance *EbookSaveOptions) GetCellNameAttribute()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_GetCellNameAttribute"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_GetCellNameAttribute"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2484,7 +2484,7 @@ func (instance *EbookSaveOptions) GetCellNameAttribute()  (string,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetCellNameAttribute(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("EbookSaveOptions_SetCellNameAttribute"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_SetCellNameAttribute"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2498,7 +2498,7 @@ func (instance *EbookSaveOptions) SetCellNameAttribute(value string)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetDisableCss()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetDisableCss"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetDisableCss"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2515,7 +2515,7 @@ func (instance *EbookSaveOptions) GetDisableCss()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetDisableCss(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetDisableCss"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetDisableCss"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2529,7 +2529,7 @@ func (instance *EbookSaveOptions) SetDisableCss(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetEnableCssCustomProperties()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetEnableCssCustomProperties"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetEnableCssCustomProperties"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2546,7 +2546,7 @@ func (instance *EbookSaveOptions) GetEnableCssCustomProperties()  (bool,  error)
 //   void  
 func (instance *EbookSaveOptions) SetEnableCssCustomProperties(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetEnableCssCustomProperties"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetEnableCssCustomProperties"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2560,7 +2560,7 @@ func (instance *EbookSaveOptions) SetEnableCssCustomProperties(value bool)  erro
 //   int32  
 func (instance *EbookSaveOptions) GetHtmlVersion()  (HtmlVersion,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetHtmlVersion"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetHtmlVersion"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2580,7 +2580,7 @@ func (instance *EbookSaveOptions) GetHtmlVersion()  (HtmlVersion,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetHtmlVersion(value HtmlVersion)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetHtmlVersion"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetHtmlVersion"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2593,7 +2593,7 @@ func (instance *EbookSaveOptions) SetHtmlVersion(value HtmlVersion)  error {
 //   SheetSet  
 func (instance *EbookSaveOptions) GetSheetSet()  (*SheetSet,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetSheetSet"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EbookSaveOptions_GetSheetSet"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -2616,7 +2616,7 @@ func (instance *EbookSaveOptions) SetSheetSet(value *SheetSet)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("EbookSaveOptions_SetSheetSet"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("EbookSaveOptions_SetSheetSet"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2630,7 +2630,7 @@ func (instance *EbookSaveOptions) SetSheetSet(value *SheetSet)  error {
 //   int32  
 func (instance *EbookSaveOptions) GetLayoutMode()  (HtmlLayoutMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetLayoutMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetLayoutMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2650,7 +2650,7 @@ func (instance *EbookSaveOptions) GetLayoutMode()  (HtmlLayoutMode,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetLayoutMode(value HtmlLayoutMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetLayoutMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetLayoutMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2664,7 +2664,7 @@ func (instance *EbookSaveOptions) SetLayoutMode(value HtmlLayoutMode)  error {
 //   int32  
 func (instance *EbookSaveOptions) GetEmbeddedFontType()  (HtmlEmbeddedFontType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetEmbeddedFontType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetEmbeddedFontType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2684,7 +2684,7 @@ func (instance *EbookSaveOptions) GetEmbeddedFontType()  (HtmlEmbeddedFontType, 
 //   void  
 func (instance *EbookSaveOptions) SetEmbeddedFontType(value HtmlEmbeddedFontType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetEmbeddedFontType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetEmbeddedFontType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2698,7 +2698,7 @@ func (instance *EbookSaveOptions) SetEmbeddedFontType(value HtmlEmbeddedFontType
 //   bool  
 func (instance *EbookSaveOptions) GetExportNamedRangeAnchors()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetExportNamedRangeAnchors"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetExportNamedRangeAnchors"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2715,7 +2715,7 @@ func (instance *EbookSaveOptions) GetExportNamedRangeAnchors()  (bool,  error)  
 //   void  
 func (instance *EbookSaveOptions) SetExportNamedRangeAnchors(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetExportNamedRangeAnchors"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetExportNamedRangeAnchors"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2729,7 +2729,7 @@ func (instance *EbookSaveOptions) SetExportNamedRangeAnchors(value bool)  error 
 //   int32  
 func (instance *EbookSaveOptions) GetDataBarRenderMode()  (DataBarRenderMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetDataBarRenderMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetDataBarRenderMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2749,7 +2749,7 @@ func (instance *EbookSaveOptions) GetDataBarRenderMode()  (DataBarRenderMode,  e
 //   void  
 func (instance *EbookSaveOptions) SetDataBarRenderMode(value DataBarRenderMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetDataBarRenderMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetDataBarRenderMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2764,7 +2764,7 @@ func (instance *EbookSaveOptions) SetDataBarRenderMode(value DataBarRenderMode) 
 //   int32  
 func (instance *EbookSaveOptions) GetSpaceMode()  (HtmlSpaceMode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetSpaceMode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetSpaceMode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2785,7 +2785,7 @@ func (instance *EbookSaveOptions) GetSpaceMode()  (HtmlSpaceMode,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetSpaceMode(value HtmlSpaceMode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_SetSpaceMode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_SetSpaceMode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2798,7 +2798,7 @@ func (instance *EbookSaveOptions) SetSpaceMode(value HtmlSpaceMode)  error {
 //   int32  
 func (instance *EbookSaveOptions) GetSaveFormat()  (SaveFormat,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("EbookSaveOptions_GetSaveFormat"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("EbookSaveOptions_GetSaveFormat"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -2815,7 +2815,7 @@ func (instance *EbookSaveOptions) GetSaveFormat()  (SaveFormat,  error)  {
 //   bool  
 func (instance *EbookSaveOptions) GetClearData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetClearData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetClearData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2831,7 +2831,7 @@ func (instance *EbookSaveOptions) GetClearData()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetClearData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetClearData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetClearData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2844,7 +2844,7 @@ func (instance *EbookSaveOptions) SetClearData(value bool)  error {
 //   string  
 func (instance *EbookSaveOptions) GetCachedFileFolder()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_GetCachedFileFolder"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("EbookSaveOptions_GetCachedFileFolder"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -2860,7 +2860,7 @@ func (instance *EbookSaveOptions) GetCachedFileFolder()  (string,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetCachedFileFolder(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("EbookSaveOptions_SetCachedFileFolder"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("EbookSaveOptions_SetCachedFileFolder"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2873,7 +2873,7 @@ func (instance *EbookSaveOptions) SetCachedFileFolder(value string)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetValidateMergedAreas()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetValidateMergedAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetValidateMergedAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2889,7 +2889,7 @@ func (instance *EbookSaveOptions) GetValidateMergedAreas()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetValidateMergedAreas(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetValidateMergedAreas"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetValidateMergedAreas"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2902,7 +2902,7 @@ func (instance *EbookSaveOptions) SetValidateMergedAreas(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetMergeAreas()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetMergeAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetMergeAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2918,7 +2918,7 @@ func (instance *EbookSaveOptions) GetMergeAreas()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetMergeAreas(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetMergeAreas"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetMergeAreas"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2931,7 +2931,7 @@ func (instance *EbookSaveOptions) SetMergeAreas(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetCreateDirectory()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetCreateDirectory"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetCreateDirectory"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2947,7 +2947,7 @@ func (instance *EbookSaveOptions) GetCreateDirectory()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetCreateDirectory(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetCreateDirectory"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetCreateDirectory"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2960,7 +2960,7 @@ func (instance *EbookSaveOptions) SetCreateDirectory(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetSortNames()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetSortNames"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetSortNames"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -2976,7 +2976,7 @@ func (instance *EbookSaveOptions) GetSortNames()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetSortNames(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetSortNames"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetSortNames"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -2989,7 +2989,7 @@ func (instance *EbookSaveOptions) SetSortNames(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetSortExternalNames()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetSortExternalNames"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetSortExternalNames"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3005,7 +3005,7 @@ func (instance *EbookSaveOptions) GetSortExternalNames()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetSortExternalNames(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetSortExternalNames"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetSortExternalNames"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3018,7 +3018,7 @@ func (instance *EbookSaveOptions) SetSortExternalNames(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetRefreshChartCache()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetRefreshChartCache"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetRefreshChartCache"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3034,7 +3034,7 @@ func (instance *EbookSaveOptions) GetRefreshChartCache()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetRefreshChartCache(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetRefreshChartCache"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetRefreshChartCache"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3049,7 +3049,7 @@ func (instance *EbookSaveOptions) SetRefreshChartCache(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetCheckExcelRestriction()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetCheckExcelRestriction"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetCheckExcelRestriction"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3067,7 +3067,7 @@ func (instance *EbookSaveOptions) GetCheckExcelRestriction()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetCheckExcelRestriction(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetCheckExcelRestriction"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetCheckExcelRestriction"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3081,7 +3081,7 @@ func (instance *EbookSaveOptions) SetCheckExcelRestriction(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetUpdateSmartArt()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetUpdateSmartArt"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetUpdateSmartArt"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3098,7 +3098,7 @@ func (instance *EbookSaveOptions) GetUpdateSmartArt()  (bool,  error)  {
 //   void  
 func (instance *EbookSaveOptions) SetUpdateSmartArt(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetUpdateSmartArt"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetUpdateSmartArt"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3112,7 +3112,7 @@ func (instance *EbookSaveOptions) SetUpdateSmartArt(value bool)  error {
 //   bool  
 func (instance *EbookSaveOptions) GetEncryptDocumentProperties()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_GetEncryptDocumentProperties"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("EbookSaveOptions_GetEncryptDocumentProperties"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3129,7 +3129,7 @@ func (instance *EbookSaveOptions) GetEncryptDocumentProperties()  (bool,  error)
 //   void  
 func (instance *EbookSaveOptions) SetEncryptDocumentProperties(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("EbookSaveOptions_SetEncryptDocumentProperties"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("EbookSaveOptions_SetEncryptDocumentProperties"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3169,7 +3169,7 @@ type SqlScriptColumnTypeMap struct {
 // Default constructor.
 func NewSqlScriptColumnTypeMap() ( *SqlScriptColumnTypeMap, error) {
 	sqlscriptcolumntypemap := &SqlScriptColumnTypeMap{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_SqlScriptColumnTypeMap"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_SqlScriptColumnTypeMap"),)
 	if CGoReturnPtr.error_no == 0 {
 		sqlscriptcolumntypemap.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(sqlscriptcolumntypemap, DeleteSqlScriptColumnTypeMap)
@@ -3186,7 +3186,7 @@ func NewSqlScriptColumnTypeMap() ( *SqlScriptColumnTypeMap, error) {
 //   bool  
 func (instance *SqlScriptColumnTypeMap) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptColumnTypeMap_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptColumnTypeMap_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3200,7 +3200,7 @@ func (instance *SqlScriptColumnTypeMap) IsNull()  (bool,  error)  {
 //   string  
 func (instance *SqlScriptColumnTypeMap) GetStringType()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SqlScriptColumnTypeMap_GetStringType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SqlScriptColumnTypeMap_GetStringType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3214,7 +3214,7 @@ func (instance *SqlScriptColumnTypeMap) GetStringType()  (string,  error)  {
 //   string  
 func (instance *SqlScriptColumnTypeMap) GetNumberType()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SqlScriptColumnTypeMap_GetNumberType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SqlScriptColumnTypeMap_GetNumberType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3245,7 +3245,7 @@ type SqlScriptSaveOptions struct {
 // Creates options for saving sql file.
 func NewSqlScriptSaveOptions() ( *SqlScriptSaveOptions, error) {
 	sqlscriptsaveoptions := &SqlScriptSaveOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_SqlScriptSaveOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_SqlScriptSaveOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		sqlscriptsaveoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(sqlscriptsaveoptions, DeleteSqlScriptSaveOptions)
@@ -3266,7 +3266,7 @@ func NewSqlScriptSaveOptions_SaveOptions(src *SaveOptions) ( *SqlScriptSaveOptio
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_SqlScriptSaveOptions_SaveOptions"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_SqlScriptSaveOptions_SaveOptions"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		sqlscriptsaveoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(sqlscriptsaveoptions, DeleteSqlScriptSaveOptions)
@@ -3283,7 +3283,7 @@ func NewSqlScriptSaveOptions_SaveOptions(src *SaveOptions) ( *SqlScriptSaveOptio
 //   bool  
 func (instance *SqlScriptSaveOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3297,7 +3297,7 @@ func (instance *SqlScriptSaveOptions) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetCheckIfTableExists()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetCheckIfTableExists"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetCheckIfTableExists"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3313,7 +3313,7 @@ func (instance *SqlScriptSaveOptions) GetCheckIfTableExists()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetCheckIfTableExists(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetCheckIfTableExists"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetCheckIfTableExists"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3326,7 +3326,7 @@ func (instance *SqlScriptSaveOptions) SetCheckIfTableExists(value bool)  error {
 //   SqlScriptColumnTypeMap  
 func (instance *SqlScriptSaveOptions) GetColumnTypeMap()  (*SqlScriptColumnTypeMap,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SqlScriptSaveOptions_GetColumnTypeMap"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SqlScriptSaveOptions_GetColumnTypeMap"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3349,7 +3349,7 @@ func (instance *SqlScriptSaveOptions) SetColumnTypeMap(value *SqlScriptColumnTyp
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SqlScriptSaveOptions_SetColumnTypeMap"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("SqlScriptSaveOptions_SetColumnTypeMap"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3362,7 +3362,7 @@ func (instance *SqlScriptSaveOptions) SetColumnTypeMap(value *SqlScriptColumnTyp
 //   bool  
 func (instance *SqlScriptSaveOptions) GetCheckAllDataForColumnType()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetCheckAllDataForColumnType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetCheckAllDataForColumnType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3378,7 +3378,7 @@ func (instance *SqlScriptSaveOptions) GetCheckAllDataForColumnType()  (bool,  er
 //   void  
 func (instance *SqlScriptSaveOptions) SetCheckAllDataForColumnType(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetCheckAllDataForColumnType"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetCheckAllDataForColumnType"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3391,7 +3391,7 @@ func (instance *SqlScriptSaveOptions) SetCheckAllDataForColumnType(value bool)  
 //   bool  
 func (instance *SqlScriptSaveOptions) GetAddBlankLineBetweenRows()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetAddBlankLineBetweenRows"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetAddBlankLineBetweenRows"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3407,7 +3407,7 @@ func (instance *SqlScriptSaveOptions) GetAddBlankLineBetweenRows()  (bool,  erro
 //   void  
 func (instance *SqlScriptSaveOptions) SetAddBlankLineBetweenRows(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetAddBlankLineBetweenRows"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetAddBlankLineBetweenRows"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3449,7 +3449,7 @@ func (instance *SqlScriptSaveOptions) SetSeparator(value byte)  error {
 //   int32  
 func (instance *SqlScriptSaveOptions) GetOperatorType()  (SqlScriptOperatorType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SqlScriptSaveOptions_GetOperatorType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SqlScriptSaveOptions_GetOperatorType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3468,7 +3468,7 @@ func (instance *SqlScriptSaveOptions) GetOperatorType()  (SqlScriptOperatorType,
 //   void  
 func (instance *SqlScriptSaveOptions) SetOperatorType(value SqlScriptOperatorType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SqlScriptSaveOptions_SetOperatorType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SqlScriptSaveOptions_SetOperatorType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3481,7 +3481,7 @@ func (instance *SqlScriptSaveOptions) SetOperatorType(value SqlScriptOperatorTyp
 //   int32  
 func (instance *SqlScriptSaveOptions) GetPrimaryKey()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SqlScriptSaveOptions_GetPrimaryKey"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_GetPrimaryKey"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3497,7 +3497,7 @@ func (instance *SqlScriptSaveOptions) GetPrimaryKey()  (int32,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetPrimaryKey(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SqlScriptSaveOptions_SetPrimaryKey"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SqlScriptSaveOptions_SetPrimaryKey"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3510,7 +3510,7 @@ func (instance *SqlScriptSaveOptions) SetPrimaryKey(value int32)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetCreateTable()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetCreateTable"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetCreateTable"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3526,7 +3526,7 @@ func (instance *SqlScriptSaveOptions) GetCreateTable()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetCreateTable(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetCreateTable"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetCreateTable"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3539,7 +3539,7 @@ func (instance *SqlScriptSaveOptions) SetCreateTable(value bool)  error {
 //   string  
 func (instance *SqlScriptSaveOptions) GetIdName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SqlScriptSaveOptions_GetIdName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SqlScriptSaveOptions_GetIdName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3555,7 +3555,7 @@ func (instance *SqlScriptSaveOptions) GetIdName()  (string,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetIdName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("SqlScriptSaveOptions_SetIdName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SqlScriptSaveOptions_SetIdName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3568,7 +3568,7 @@ func (instance *SqlScriptSaveOptions) SetIdName(value string)  error {
 //   int32  
 func (instance *SqlScriptSaveOptions) GetStartId()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SqlScriptSaveOptions_GetStartId"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_GetStartId"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3584,7 +3584,7 @@ func (instance *SqlScriptSaveOptions) GetStartId()  (int32,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetStartId(value int32)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZE(C.CString("SqlScriptSaveOptions_SetStartId"), instance.ptr, C.int(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("SqlScriptSaveOptions_SetStartId"), instance.ptr, C.int(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3597,7 +3597,7 @@ func (instance *SqlScriptSaveOptions) SetStartId(value int32)  error {
 //   string  
 func (instance *SqlScriptSaveOptions) GetTableName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SqlScriptSaveOptions_GetTableName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SqlScriptSaveOptions_GetTableName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3613,7 +3613,7 @@ func (instance *SqlScriptSaveOptions) GetTableName()  (string,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetTableName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("SqlScriptSaveOptions_SetTableName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SqlScriptSaveOptions_SetTableName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3626,7 +3626,7 @@ func (instance *SqlScriptSaveOptions) SetTableName(value string)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetExportAsString()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetExportAsString"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetExportAsString"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3642,7 +3642,7 @@ func (instance *SqlScriptSaveOptions) GetExportAsString()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetExportAsString(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetExportAsString"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetExportAsString"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3655,7 +3655,7 @@ func (instance *SqlScriptSaveOptions) SetExportAsString(value bool)  error {
 //   []int32_t  
 func (instance *SqlScriptSaveOptions) GetSheetIndexes()  ([]int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("SqlScriptSaveOptions_GetSheetIndexes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("SqlScriptSaveOptions_GetSheetIndexes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3691,7 +3691,7 @@ func (instance *SqlScriptSaveOptions) SetSheetIndexes(value []int32)  error {
 //   CellArea  
 func (instance *SqlScriptSaveOptions) GetExportArea()  (*CellArea,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SqlScriptSaveOptions_GetExportArea"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SqlScriptSaveOptions_GetExportArea"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -3714,7 +3714,7 @@ func (instance *SqlScriptSaveOptions) SetExportArea(value *CellArea)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("SqlScriptSaveOptions_SetExportArea"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("SqlScriptSaveOptions_SetExportArea"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3727,7 +3727,7 @@ func (instance *SqlScriptSaveOptions) SetExportArea(value *CellArea)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetHasHeaderRow()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetHasHeaderRow"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetHasHeaderRow"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3743,7 +3743,7 @@ func (instance *SqlScriptSaveOptions) GetHasHeaderRow()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetHasHeaderRow(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetHasHeaderRow"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetHasHeaderRow"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3756,7 +3756,7 @@ func (instance *SqlScriptSaveOptions) SetHasHeaderRow(value bool)  error {
 //   int32  
 func (instance *SqlScriptSaveOptions) GetSaveFormat()  (SaveFormat,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("SqlScriptSaveOptions_GetSaveFormat"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("SqlScriptSaveOptions_GetSaveFormat"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -3773,7 +3773,7 @@ func (instance *SqlScriptSaveOptions) GetSaveFormat()  (SaveFormat,  error)  {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetClearData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetClearData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetClearData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3789,7 +3789,7 @@ func (instance *SqlScriptSaveOptions) GetClearData()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetClearData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetClearData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetClearData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3802,7 +3802,7 @@ func (instance *SqlScriptSaveOptions) SetClearData(value bool)  error {
 //   string  
 func (instance *SqlScriptSaveOptions) GetCachedFileFolder()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SqlScriptSaveOptions_GetCachedFileFolder"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("SqlScriptSaveOptions_GetCachedFileFolder"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -3818,7 +3818,7 @@ func (instance *SqlScriptSaveOptions) GetCachedFileFolder()  (string,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetCachedFileFolder(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("SqlScriptSaveOptions_SetCachedFileFolder"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("SqlScriptSaveOptions_SetCachedFileFolder"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3831,7 +3831,7 @@ func (instance *SqlScriptSaveOptions) SetCachedFileFolder(value string)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetValidateMergedAreas()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetValidateMergedAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetValidateMergedAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3847,7 +3847,7 @@ func (instance *SqlScriptSaveOptions) GetValidateMergedAreas()  (bool,  error)  
 //   void  
 func (instance *SqlScriptSaveOptions) SetValidateMergedAreas(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetValidateMergedAreas"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetValidateMergedAreas"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3860,7 +3860,7 @@ func (instance *SqlScriptSaveOptions) SetValidateMergedAreas(value bool)  error 
 //   bool  
 func (instance *SqlScriptSaveOptions) GetMergeAreas()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetMergeAreas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetMergeAreas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3876,7 +3876,7 @@ func (instance *SqlScriptSaveOptions) GetMergeAreas()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetMergeAreas(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetMergeAreas"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetMergeAreas"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3889,7 +3889,7 @@ func (instance *SqlScriptSaveOptions) SetMergeAreas(value bool)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetCreateDirectory()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetCreateDirectory"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetCreateDirectory"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3905,7 +3905,7 @@ func (instance *SqlScriptSaveOptions) GetCreateDirectory()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetCreateDirectory(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetCreateDirectory"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetCreateDirectory"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3918,7 +3918,7 @@ func (instance *SqlScriptSaveOptions) SetCreateDirectory(value bool)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetSortNames()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetSortNames"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetSortNames"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3934,7 +3934,7 @@ func (instance *SqlScriptSaveOptions) GetSortNames()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetSortNames(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetSortNames"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetSortNames"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3947,7 +3947,7 @@ func (instance *SqlScriptSaveOptions) SetSortNames(value bool)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetSortExternalNames()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetSortExternalNames"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetSortExternalNames"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3963,7 +3963,7 @@ func (instance *SqlScriptSaveOptions) GetSortExternalNames()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetSortExternalNames(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetSortExternalNames"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetSortExternalNames"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -3976,7 +3976,7 @@ func (instance *SqlScriptSaveOptions) SetSortExternalNames(value bool)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetRefreshChartCache()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetRefreshChartCache"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetRefreshChartCache"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -3992,7 +3992,7 @@ func (instance *SqlScriptSaveOptions) GetRefreshChartCache()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetRefreshChartCache(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetRefreshChartCache"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetRefreshChartCache"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4007,7 +4007,7 @@ func (instance *SqlScriptSaveOptions) SetRefreshChartCache(value bool)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetCheckExcelRestriction()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetCheckExcelRestriction"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetCheckExcelRestriction"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4025,7 +4025,7 @@ func (instance *SqlScriptSaveOptions) GetCheckExcelRestriction()  (bool,  error)
 //   void  
 func (instance *SqlScriptSaveOptions) SetCheckExcelRestriction(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetCheckExcelRestriction"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetCheckExcelRestriction"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4039,7 +4039,7 @@ func (instance *SqlScriptSaveOptions) SetCheckExcelRestriction(value bool)  erro
 //   bool  
 func (instance *SqlScriptSaveOptions) GetUpdateSmartArt()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetUpdateSmartArt"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetUpdateSmartArt"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4056,7 +4056,7 @@ func (instance *SqlScriptSaveOptions) GetUpdateSmartArt()  (bool,  error)  {
 //   void  
 func (instance *SqlScriptSaveOptions) SetUpdateSmartArt(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetUpdateSmartArt"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetUpdateSmartArt"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -4070,7 +4070,7 @@ func (instance *SqlScriptSaveOptions) SetUpdateSmartArt(value bool)  error {
 //   bool  
 func (instance *SqlScriptSaveOptions) GetEncryptDocumentProperties()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_GetEncryptDocumentProperties"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("SqlScriptSaveOptions_GetEncryptDocumentProperties"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -4087,7 +4087,7 @@ func (instance *SqlScriptSaveOptions) GetEncryptDocumentProperties()  (bool,  er
 //   void  
 func (instance *SqlScriptSaveOptions) SetEncryptDocumentProperties(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("SqlScriptSaveOptions_SetEncryptDocumentProperties"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("SqlScriptSaveOptions_SetEncryptDocumentProperties"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err

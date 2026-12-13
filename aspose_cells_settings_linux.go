@@ -31,7 +31,7 @@ type PivotGlobalizationSettings struct {
 // Default constructor.
 func NewPivotGlobalizationSettings() ( *PivotGlobalizationSettings, error) {
 	pivotglobalizationsettings := &PivotGlobalizationSettings{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PivotGlobalizationSettings"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PivotGlobalizationSettings"),)
 	if CGoReturnPtr.error_no == 0 {
 		pivotglobalizationsettings.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(pivotglobalizationsettings, DeletePivotGlobalizationSettings)
@@ -48,7 +48,7 @@ func NewPivotGlobalizationSettings() ( *PivotGlobalizationSettings, error) {
 //   bool  
 func (instance *PivotGlobalizationSettings) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PivotGlobalizationSettings_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PivotGlobalizationSettings_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -63,7 +63,7 @@ func (instance *PivotGlobalizationSettings) IsNull()  (bool,  error)  {
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfTotal()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfTotal"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfTotal"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -77,7 +77,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfTotal()  (string,  error)  
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfGrandTotal()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfGrandTotal"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfGrandTotal"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -91,7 +91,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfGrandTotal()  (string,  err
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfMultipleItems()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfMultipleItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfMultipleItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -105,7 +105,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfMultipleItems()  (string,  
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfAll()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfAll"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfAll"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -135,7 +135,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfProtectedName(protectedname
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfColumnLabels()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfColumnLabels"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfColumnLabels"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -149,7 +149,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfColumnLabels()  (string,  e
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfRowLabels()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfRowLabels"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfRowLabels"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -163,7 +163,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfRowLabels()  (string,  erro
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfEmptyData()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfEmptyData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfEmptyData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -177,7 +177,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfEmptyData()  (string,  erro
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfDataFieldHeader()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfDataFieldHeader"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfDataFieldHeader"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -191,7 +191,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfDataFieldHeader()  (string,
 //   []string  
 func (instance *PivotGlobalizationSettings) GetShortTextOf12Months()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotGlobalizationSettings_GetShortTextOf12Months"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotGlobalizationSettings_GetShortTextOf12Months"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -213,7 +213,7 @@ func (instance *PivotGlobalizationSettings) GetShortTextOf12Months()  ([]string,
 //   []string  
 func (instance *PivotGlobalizationSettings) GetTextOf24Hours()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotGlobalizationSettings_GetTextOf24Hours"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotGlobalizationSettings_GetTextOf24Hours"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -234,7 +234,7 @@ func (instance *PivotGlobalizationSettings) GetTextOf24Hours()  ([]string,  erro
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfOr()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfOr"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfOr"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -250,7 +250,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfOr()  (string,  error)  {
 //   string  
 func (instance *PivotGlobalizationSettings) GetFormatOfDayGroup()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetFormatOfDayGroup"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetFormatOfDayGroup"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -264,7 +264,7 @@ func (instance *PivotGlobalizationSettings) GetFormatOfDayGroup()  (string,  err
 //   []string  
 func (instance *PivotGlobalizationSettings) GetTextOf4Quaters()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotGlobalizationSettings_GetTextOf4Quaters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotGlobalizationSettings_GetTextOf4Quaters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -285,7 +285,7 @@ func (instance *PivotGlobalizationSettings) GetTextOf4Quaters()  ([]string,  err
 //   []string  
 func (instance *PivotGlobalizationSettings) GetTextOf4Quarters()  ([]string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZY(C.CString("PivotGlobalizationSettings_GetTextOf4Quarters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZX(C.CString("PivotGlobalizationSettings_GetTextOf4Quarters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -306,7 +306,7 @@ func (instance *PivotGlobalizationSettings) GetTextOf4Quarters()  ([]string,  er
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfYears()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfYears"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfYears"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -320,7 +320,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfYears()  (string,  error)  
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfQuarters()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfQuarters"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfQuarters"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -334,7 +334,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfQuarters()  (string,  error
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfMonths()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfMonths"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfMonths"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -348,7 +348,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfMonths()  (string,  error) 
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfDays()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfDays"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfDays"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -362,7 +362,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfDays()  (string,  error)  {
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfHours()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfHours"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfHours"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -376,7 +376,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfHours()  (string,  error)  
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfMinutes()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfMinutes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfMinutes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -390,7 +390,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfMinutes()  (string,  error)
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfSeconds()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfSeconds"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfSeconds"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -404,7 +404,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfSeconds()  (string,  error)
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfRange()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfRange"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfRange"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -418,7 +418,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfRange()  (string,  error)  
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfAllPeriods()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PivotGlobalizationSettings_GetTextOfAllPeriods"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PivotGlobalizationSettings_GetTextOfAllPeriods"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -434,7 +434,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfAllPeriods()  (string,  err
 //   string  
 func (instance *PivotGlobalizationSettings) GetTextOfSubTotal(subtotaltype PivotFieldSubtotalType)  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZAM(C.CString("PivotGlobalizationSettings_GetTextOfSubTotal"), instance.ptr, C.int( int32(subtotaltype)))
+	CGoReturnPtr := C.CellsGoFunctoinZZAN(C.CString("PivotGlobalizationSettings_GetTextOfSubTotal"), instance.ptr, C.int( int32(subtotaltype)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -452,7 +452,7 @@ func (instance *PivotGlobalizationSettings) GetTextOfSubTotal(subtotaltype Pivot
 //   string  
 func (instance *PivotGlobalizationSettings) GetNameOfDataField(function ConsolidationFunction, name string)  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZPE(C.CString("PivotGlobalizationSettings_GetNameOfDataField"), instance.ptr, C.int( int32(function)), C.CString(name))
+	CGoReturnPtr := C.CellsGoFunctoinZZPF(C.CString("PivotGlobalizationSettings_GetNameOfDataField"), instance.ptr, C.int( int32(function)), C.CString(name))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err

@@ -55,7 +55,7 @@ type NumbersLoadOptions struct {
 // Constructor.
 func NewNumbersLoadOptions() ( *NumbersLoadOptions, error) {
 	numbersloadoptions := &NumbersLoadOptions{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_NumbersLoadOptions"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_NumbersLoadOptions"),)
 	if CGoReturnPtr.error_no == 0 {
 		numbersloadoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(numbersloadoptions, DeleteNumbersLoadOptions)
@@ -76,7 +76,7 @@ func NewNumbersLoadOptions_LoadOptions(src *LoadOptions) ( *NumbersLoadOptions, 
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_NumbersLoadOptions_LoadOptions"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_NumbersLoadOptions_LoadOptions"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		numbersloadoptions.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(numbersloadoptions, DeleteNumbersLoadOptions)
@@ -93,7 +93,7 @@ func NewNumbersLoadOptions_LoadOptions(src *LoadOptions) ( *NumbersLoadOptions, 
 //   bool  
 func (instance *NumbersLoadOptions) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -107,7 +107,7 @@ func (instance *NumbersLoadOptions) IsNull()  (bool,  error)  {
 //   bool  
 func (instance *NumbersLoadOptions) GetPreserveTableName()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetPreserveTableName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetPreserveTableName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -123,7 +123,7 @@ func (instance *NumbersLoadOptions) GetPreserveTableName()  (bool,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetPreserveTableName(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetPreserveTableName"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetPreserveTableName"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -136,7 +136,7 @@ func (instance *NumbersLoadOptions) SetPreserveTableName(value bool)  error {
 //   int32  
 func (instance *NumbersLoadOptions) GetLoadTableType()  (LoadNumbersTableType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_GetLoadTableType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetLoadTableType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -155,7 +155,7 @@ func (instance *NumbersLoadOptions) GetLoadTableType()  (LoadNumbersTableType,  
 //   void  
 func (instance *NumbersLoadOptions) SetLoadTableType(value LoadNumbersTableType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NumbersLoadOptions_SetLoadTableType"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_SetLoadTableType"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -168,7 +168,7 @@ func (instance *NumbersLoadOptions) SetLoadTableType(value LoadNumbersTableType)
 //   int32  
 func (instance *NumbersLoadOptions) GetLoadFormat()  (LoadFormat,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_GetLoadFormat"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetLoadFormat"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -185,7 +185,7 @@ func (instance *NumbersLoadOptions) GetLoadFormat()  (LoadFormat,  error)  {
 //   string  
 func (instance *NumbersLoadOptions) GetPassword()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("NumbersLoadOptions_GetPassword"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NumbersLoadOptions_GetPassword"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -201,7 +201,7 @@ func (instance *NumbersLoadOptions) GetPassword()  (string,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetPassword(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("NumbersLoadOptions_SetPassword"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("NumbersLoadOptions_SetPassword"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -214,7 +214,7 @@ func (instance *NumbersLoadOptions) SetPassword(value string)  error {
 //   bool  
 func (instance *NumbersLoadOptions) GetParsingFormulaOnOpen()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetParsingFormulaOnOpen"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetParsingFormulaOnOpen"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -230,7 +230,7 @@ func (instance *NumbersLoadOptions) GetParsingFormulaOnOpen()  (bool,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetParsingFormulaOnOpen(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetParsingFormulaOnOpen"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetParsingFormulaOnOpen"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -244,7 +244,7 @@ func (instance *NumbersLoadOptions) SetParsingFormulaOnOpen(value bool)  error {
 //   bool  
 func (instance *NumbersLoadOptions) GetParsingPivotCachedRecords()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetParsingPivotCachedRecords"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetParsingPivotCachedRecords"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -261,7 +261,7 @@ func (instance *NumbersLoadOptions) GetParsingPivotCachedRecords()  (bool,  erro
 //   void  
 func (instance *NumbersLoadOptions) SetParsingPivotCachedRecords(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetParsingPivotCachedRecords"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetParsingPivotCachedRecords"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -276,7 +276,7 @@ func (instance *NumbersLoadOptions) SetParsingPivotCachedRecords(value bool)  er
 //   void  
 func (instance *NumbersLoadOptions) SetPaperSize(type_ PaperSizeType)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NumbersLoadOptions_SetPaperSize"), instance.ptr, C.int( int32(type_)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_SetPaperSize"), instance.ptr, C.int( int32(type_)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -289,7 +289,7 @@ func (instance *NumbersLoadOptions) SetPaperSize(type_ PaperSizeType)  error {
 //   int32  
 func (instance *NumbersLoadOptions) GetLanguageCode()  (CountryCode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_GetLanguageCode"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetLanguageCode"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -308,7 +308,7 @@ func (instance *NumbersLoadOptions) GetLanguageCode()  (CountryCode,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetLanguageCode(value CountryCode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NumbersLoadOptions_SetLanguageCode"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_SetLanguageCode"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -321,7 +321,7 @@ func (instance *NumbersLoadOptions) SetLanguageCode(value CountryCode)  error {
 //   int32  
 func (instance *NumbersLoadOptions) GetRegion()  (CountryCode,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_GetRegion"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetRegion"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -340,7 +340,7 @@ func (instance *NumbersLoadOptions) GetRegion()  (CountryCode,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetRegion(value CountryCode)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NumbersLoadOptions_SetRegion"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_SetRegion"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -353,7 +353,7 @@ func (instance *NumbersLoadOptions) SetRegion(value CountryCode)  error {
 //   DefaultStyleSettings  
 func (instance *NumbersLoadOptions) GetDefaultStyleSettings()  (*DefaultStyleSettings,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetDefaultStyleSettings"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NumbersLoadOptions_GetDefaultStyleSettings"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -369,7 +369,7 @@ func (instance *NumbersLoadOptions) GetDefaultStyleSettings()  (*DefaultStyleSet
 //   AbstractInterruptMonitor  
 func (instance *NumbersLoadOptions) GetInterruptMonitor()  (*AbstractInterruptMonitor,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetInterruptMonitor"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NumbersLoadOptions_GetInterruptMonitor"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -392,7 +392,7 @@ func (instance *NumbersLoadOptions) SetInterruptMonitor(value *AbstractInterrupt
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NumbersLoadOptions_SetInterruptMonitor"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("NumbersLoadOptions_SetInterruptMonitor"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -405,7 +405,7 @@ func (instance *NumbersLoadOptions) SetInterruptMonitor(value *AbstractInterrupt
 //   bool  
 func (instance *NumbersLoadOptions) GetIgnoreNotPrinted()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetIgnoreNotPrinted"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetIgnoreNotPrinted"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -421,7 +421,7 @@ func (instance *NumbersLoadOptions) GetIgnoreNotPrinted()  (bool,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetIgnoreNotPrinted(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetIgnoreNotPrinted"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetIgnoreNotPrinted"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -434,7 +434,7 @@ func (instance *NumbersLoadOptions) SetIgnoreNotPrinted(value bool)  error {
 //   bool  
 func (instance *NumbersLoadOptions) GetCheckDataValid()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetCheckDataValid"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetCheckDataValid"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -450,7 +450,7 @@ func (instance *NumbersLoadOptions) GetCheckDataValid()  (bool,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetCheckDataValid(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetCheckDataValid"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetCheckDataValid"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -469,7 +469,7 @@ func (instance *NumbersLoadOptions) SetCheckDataValid(value bool)  error {
 //   bool  
 func (instance *NumbersLoadOptions) GetCheckExcelRestriction()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetCheckExcelRestriction"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetCheckExcelRestriction"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -491,7 +491,7 @@ func (instance *NumbersLoadOptions) GetCheckExcelRestriction()  (bool,  error)  
 //   void  
 func (instance *NumbersLoadOptions) SetCheckExcelRestriction(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetCheckExcelRestriction"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetCheckExcelRestriction"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -504,7 +504,7 @@ func (instance *NumbersLoadOptions) SetCheckExcelRestriction(value bool)  error 
 //   bool  
 func (instance *NumbersLoadOptions) GetKeepUnparsedData()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetKeepUnparsedData"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetKeepUnparsedData"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -520,7 +520,7 @@ func (instance *NumbersLoadOptions) GetKeepUnparsedData()  (bool,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetKeepUnparsedData(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetKeepUnparsedData"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetKeepUnparsedData"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -533,7 +533,7 @@ func (instance *NumbersLoadOptions) SetKeepUnparsedData(value bool)  error {
 //   LoadFilter  
 func (instance *NumbersLoadOptions) GetLoadFilter()  (*LoadFilter,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetLoadFilter"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NumbersLoadOptions_GetLoadFilter"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -556,7 +556,7 @@ func (instance *NumbersLoadOptions) SetLoadFilter(value *LoadFilter)  error {
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NumbersLoadOptions_SetLoadFilter"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("NumbersLoadOptions_SetLoadFilter"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -569,7 +569,7 @@ func (instance *NumbersLoadOptions) SetLoadFilter(value *LoadFilter)  error {
 //   int32  
 func (instance *NumbersLoadOptions) GetMemorySetting()  (MemorySetting,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_GetMemorySetting"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetMemorySetting"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -588,7 +588,7 @@ func (instance *NumbersLoadOptions) GetMemorySetting()  (MemorySetting,  error) 
 //   void  
 func (instance *NumbersLoadOptions) SetMemorySetting(value MemorySetting)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("NumbersLoadOptions_SetMemorySetting"), instance.ptr, C.int( int32(value)))
+	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("NumbersLoadOptions_SetMemorySetting"), instance.ptr, C.int( int32(value)))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -601,7 +601,7 @@ func (instance *NumbersLoadOptions) SetMemorySetting(value MemorySetting)  error
 //   AutoFitterOptions  
 func (instance *NumbersLoadOptions) GetAutoFitterOptions()  (*AutoFitterOptions,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetAutoFitterOptions"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NumbersLoadOptions_GetAutoFitterOptions"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -624,7 +624,7 @@ func (instance *NumbersLoadOptions) SetAutoFitterOptions(value *AutoFitterOption
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NumbersLoadOptions_SetAutoFitterOptions"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("NumbersLoadOptions_SetAutoFitterOptions"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -637,7 +637,7 @@ func (instance *NumbersLoadOptions) SetAutoFitterOptions(value *AutoFitterOption
 //   bool  
 func (instance *NumbersLoadOptions) GetAutoFilter()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetAutoFilter"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetAutoFilter"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -653,7 +653,7 @@ func (instance *NumbersLoadOptions) GetAutoFilter()  (bool,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetAutoFilter(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetAutoFilter"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetAutoFilter"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -667,7 +667,7 @@ func (instance *NumbersLoadOptions) SetAutoFilter(value bool)  error {
 //   IndividualFontConfigs  
 func (instance *NumbersLoadOptions) GetFontConfigs()  (*IndividualFontConfigs,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("NumbersLoadOptions_GetFontConfigs"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NumbersLoadOptions_GetFontConfigs"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -691,7 +691,7 @@ func (instance *NumbersLoadOptions) SetFontConfigs(value *IndividualFontConfigs)
 	  value_ptr =value.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("NumbersLoadOptions_SetFontConfigs"), instance.ptr, value_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZH(C.CString("NumbersLoadOptions_SetFontConfigs"), instance.ptr, value_ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -704,7 +704,7 @@ func (instance *NumbersLoadOptions) SetFontConfigs(value *IndividualFontConfigs)
 //   bool  
 func (instance *NumbersLoadOptions) GetIgnoreUselessShapes()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetIgnoreUselessShapes"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetIgnoreUselessShapes"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -720,7 +720,7 @@ func (instance *NumbersLoadOptions) GetIgnoreUselessShapes()  (bool,  error)  {
 //   void  
 func (instance *NumbersLoadOptions) SetIgnoreUselessShapes(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetIgnoreUselessShapes"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetIgnoreUselessShapes"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -735,7 +735,7 @@ func (instance *NumbersLoadOptions) SetIgnoreUselessShapes(value bool)  error {
 //   bool  
 func (instance *NumbersLoadOptions) GetPreservePaddingSpacesInFormula()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_GetPreservePaddingSpacesInFormula"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("NumbersLoadOptions_GetPreservePaddingSpacesInFormula"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -753,7 +753,7 @@ func (instance *NumbersLoadOptions) GetPreservePaddingSpacesInFormula()  (bool, 
 //   void  
 func (instance *NumbersLoadOptions) SetPreservePaddingSpacesInFormula(value bool)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("NumbersLoadOptions_SetPreservePaddingSpacesInFormula"), instance.ptr, C.bool(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("NumbersLoadOptions_SetPreservePaddingSpacesInFormula"), instance.ptr, C.bool(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err

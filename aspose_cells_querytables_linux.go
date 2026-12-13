@@ -93,7 +93,7 @@ type DataMashup struct {
 //   bool  
 func (instance *DataMashup) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("DataMashup_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("DataMashup_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -107,7 +107,7 @@ func (instance *DataMashup) IsNull()  (bool,  error)  {
 //   PowerQueryFormulaCollection  
 func (instance *DataMashup) GetPowerQueryFormulas()  (*PowerQueryFormulaCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("DataMashup_GetPowerQueryFormulas"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("DataMashup_GetPowerQueryFormulas"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -143,7 +143,7 @@ type PowerQueryFormula struct {
 //   bool  
 func (instance *PowerQueryFormula) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PowerQueryFormula_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PowerQueryFormula_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -157,7 +157,7 @@ func (instance *PowerQueryFormula) IsNull()  (bool,  error)  {
 //   string  
 func (instance *PowerQueryFormula) GetGroupName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormula_GetGroupName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormula_GetGroupName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -171,7 +171,7 @@ func (instance *PowerQueryFormula) GetGroupName()  (string,  error)  {
 //   string  
 func (instance *PowerQueryFormula) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormula_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormula_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -187,7 +187,7 @@ func (instance *PowerQueryFormula) GetName()  (string,  error)  {
 //   void  
 func (instance *PowerQueryFormula) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormula_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormula_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -200,7 +200,7 @@ func (instance *PowerQueryFormula) SetName(value string)  error {
 //   string  
 func (instance *PowerQueryFormula) GetDescription()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormula_GetDescription"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormula_GetDescription"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -216,7 +216,7 @@ func (instance *PowerQueryFormula) GetDescription()  (string,  error)  {
 //   void  
 func (instance *PowerQueryFormula) SetDescription(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormula_SetDescription"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormula_SetDescription"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -229,7 +229,7 @@ func (instance *PowerQueryFormula) SetDescription(value string)  error {
 //   PowerQueryFormulaItemCollection  
 func (instance *PowerQueryFormula) GetPowerQueryFormulaItems()  (*PowerQueryFormulaItemCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PowerQueryFormula_GetPowerQueryFormulaItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PowerQueryFormula_GetPowerQueryFormulaItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -245,7 +245,7 @@ func (instance *PowerQueryFormula) GetPowerQueryFormulaItems()  (*PowerQueryForm
 //   int32  
 func (instance *PowerQueryFormula) GetType()  (PowerQueryFormulaType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PowerQueryFormula_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PowerQueryFormula_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -262,7 +262,7 @@ func (instance *PowerQueryFormula) GetType()  (PowerQueryFormulaType,  error)  {
 //   string  
 func (instance *PowerQueryFormula) GetFormulaDefinition()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormula_GetFormulaDefinition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormula_GetFormulaDefinition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -296,7 +296,7 @@ type PowerQueryFormulaCollection struct {
 //   bool  
 func (instance *PowerQueryFormulaCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PowerQueryFormulaCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PowerQueryFormulaCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -348,7 +348,7 @@ func (instance *PowerQueryFormulaCollection) Get_String(name string)  (*PowerQue
 //   void  
 func (instance *PowerQueryFormulaCollection) RemoveBy(name string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormulaCollection_RemoveBy"), instance.ptr, C.CString(name))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaCollection_RemoveBy"), instance.ptr, C.CString(name))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -361,7 +361,7 @@ func (instance *PowerQueryFormulaCollection) RemoveBy(name string)  error {
 //   int32  
 func (instance *PowerQueryFormulaCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PowerQueryFormulaCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PowerQueryFormulaCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -399,7 +399,7 @@ func NewPowerQueryFormulaFunction(src *PowerQueryFormula) ( *PowerQueryFormulaFu
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_PowerQueryFormulaFunction"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_PowerQueryFormulaFunction"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		powerqueryformulafunction.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(powerqueryformulafunction, DeletePowerQueryFormulaFunction)
@@ -416,7 +416,7 @@ func NewPowerQueryFormulaFunction(src *PowerQueryFormula) ( *PowerQueryFormulaFu
 //   bool  
 func (instance *PowerQueryFormulaFunction) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PowerQueryFormulaFunction_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PowerQueryFormulaFunction_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -430,7 +430,7 @@ func (instance *PowerQueryFormulaFunction) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PowerQueryFormulaFunction) GetType()  (PowerQueryFormulaType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PowerQueryFormulaFunction_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PowerQueryFormulaFunction_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -447,7 +447,7 @@ func (instance *PowerQueryFormulaFunction) GetType()  (PowerQueryFormulaType,  e
 //   string  
 func (instance *PowerQueryFormulaFunction) GetF()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaFunction_GetF"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaFunction_GetF"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -463,7 +463,7 @@ func (instance *PowerQueryFormulaFunction) GetF()  (string,  error)  {
 //   void  
 func (instance *PowerQueryFormulaFunction) SetF(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormulaFunction_SetF"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaFunction_SetF"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -476,7 +476,7 @@ func (instance *PowerQueryFormulaFunction) SetF(value string)  error {
 //   string  
 func (instance *PowerQueryFormulaFunction) GetGroupName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaFunction_GetGroupName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaFunction_GetGroupName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -490,7 +490,7 @@ func (instance *PowerQueryFormulaFunction) GetGroupName()  (string,  error)  {
 //   string  
 func (instance *PowerQueryFormulaFunction) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaFunction_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaFunction_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -506,7 +506,7 @@ func (instance *PowerQueryFormulaFunction) GetName()  (string,  error)  {
 //   void  
 func (instance *PowerQueryFormulaFunction) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormulaFunction_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaFunction_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -519,7 +519,7 @@ func (instance *PowerQueryFormulaFunction) SetName(value string)  error {
 //   string  
 func (instance *PowerQueryFormulaFunction) GetDescription()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaFunction_GetDescription"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaFunction_GetDescription"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -535,7 +535,7 @@ func (instance *PowerQueryFormulaFunction) GetDescription()  (string,  error)  {
 //   void  
 func (instance *PowerQueryFormulaFunction) SetDescription(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormulaFunction_SetDescription"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaFunction_SetDescription"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -548,7 +548,7 @@ func (instance *PowerQueryFormulaFunction) SetDescription(value string)  error {
 //   PowerQueryFormulaItemCollection  
 func (instance *PowerQueryFormulaFunction) GetPowerQueryFormulaItems()  (*PowerQueryFormulaItemCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PowerQueryFormulaFunction_GetPowerQueryFormulaItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PowerQueryFormulaFunction_GetPowerQueryFormulaItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -564,7 +564,7 @@ func (instance *PowerQueryFormulaFunction) GetPowerQueryFormulaItems()  (*PowerQ
 //   string  
 func (instance *PowerQueryFormulaFunction) GetFormulaDefinition()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaFunction_GetFormulaDefinition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaFunction_GetFormulaDefinition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -603,7 +603,7 @@ type PowerQueryFormulaItem struct {
 //   bool  
 func (instance *PowerQueryFormulaItem) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PowerQueryFormulaItem_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PowerQueryFormulaItem_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -617,7 +617,7 @@ func (instance *PowerQueryFormulaItem) IsNull()  (bool,  error)  {
 //   string  
 func (instance *PowerQueryFormulaItem) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaItem_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaItem_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -631,7 +631,7 @@ func (instance *PowerQueryFormulaItem) GetName()  (string,  error)  {
 //   string  
 func (instance *PowerQueryFormulaItem) GetValue()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaItem_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaItem_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -647,7 +647,7 @@ func (instance *PowerQueryFormulaItem) GetValue()  (string,  error)  {
 //   void  
 func (instance *PowerQueryFormulaItem) SetValue(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormulaItem_SetValue"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaItem_SetValue"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -660,7 +660,7 @@ func (instance *PowerQueryFormulaItem) SetValue(value string)  error {
 //   string  
 func (instance *PowerQueryFormulaItem) GetTextValue()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaItem_GetTextValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaItem_GetTextValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -674,7 +674,7 @@ func (instance *PowerQueryFormulaItem) GetTextValue()  (string,  error)  {
 //   int32  
 func (instance *PowerQueryFormulaItem) GetItemType()  (PowerQueryFormulaItemType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PowerQueryFormulaItem_GetItemType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PowerQueryFormulaItem_GetItemType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -711,7 +711,7 @@ type PowerQueryFormulaItemCollection struct {
 //   bool  
 func (instance *PowerQueryFormulaItemCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PowerQueryFormulaItemCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PowerQueryFormulaItemCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -761,7 +761,7 @@ func (instance *PowerQueryFormulaItemCollection) Get_String(name string)  (*Powe
 //   int32  
 func (instance *PowerQueryFormulaItemCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PowerQueryFormulaItemCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PowerQueryFormulaItemCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -799,7 +799,7 @@ func NewPowerQueryFormulaParameter(src *PowerQueryFormula) ( *PowerQueryFormulaP
 	  src_ptr =src.ptr
 	}
 
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("New_PowerQueryFormulaParameter"),src_ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("New_PowerQueryFormulaParameter"),src_ptr)
 	if CGoReturnPtr.error_no == 0 {
 		powerqueryformulaparameter.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(powerqueryformulaparameter, DeletePowerQueryFormulaParameter)
@@ -816,7 +816,7 @@ func NewPowerQueryFormulaParameter(src *PowerQueryFormula) ( *PowerQueryFormulaP
 //   bool  
 func (instance *PowerQueryFormulaParameter) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PowerQueryFormulaParameter_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PowerQueryFormulaParameter_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -830,7 +830,7 @@ func (instance *PowerQueryFormulaParameter) IsNull()  (bool,  error)  {
 //   int32  
 func (instance *PowerQueryFormulaParameter) GetType()  (PowerQueryFormulaType,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZK(C.CString("PowerQueryFormulaParameter_GetType"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PowerQueryFormulaParameter_GetType"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
@@ -847,7 +847,7 @@ func (instance *PowerQueryFormulaParameter) GetType()  (PowerQueryFormulaType,  
 //   string  
 func (instance *PowerQueryFormulaParameter) GetValue()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaParameter_GetValue"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaParameter_GetValue"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -863,7 +863,7 @@ func (instance *PowerQueryFormulaParameter) GetValue()  (string,  error)  {
 //   void  
 func (instance *PowerQueryFormulaParameter) SetValue(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormulaParameter_SetValue"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaParameter_SetValue"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -876,7 +876,7 @@ func (instance *PowerQueryFormulaParameter) SetValue(value string)  error {
 //   string  
 func (instance *PowerQueryFormulaParameter) GetFormulaDefinition()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaParameter_GetFormulaDefinition"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaParameter_GetFormulaDefinition"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -890,7 +890,7 @@ func (instance *PowerQueryFormulaParameter) GetFormulaDefinition()  (string,  er
 //   string  
 func (instance *PowerQueryFormulaParameter) GetGroupName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaParameter_GetGroupName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaParameter_GetGroupName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -904,7 +904,7 @@ func (instance *PowerQueryFormulaParameter) GetGroupName()  (string,  error)  {
 //   string  
 func (instance *PowerQueryFormulaParameter) GetName()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaParameter_GetName"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaParameter_GetName"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -920,7 +920,7 @@ func (instance *PowerQueryFormulaParameter) GetName()  (string,  error)  {
 //   void  
 func (instance *PowerQueryFormulaParameter) SetName(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormulaParameter_SetName"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaParameter_SetName"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -933,7 +933,7 @@ func (instance *PowerQueryFormulaParameter) SetName(value string)  error {
 //   string  
 func (instance *PowerQueryFormulaParameter) GetDescription()  (string,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaParameter_GetDescription"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZL(C.CString("PowerQueryFormulaParameter_GetDescription"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  "", err
@@ -949,7 +949,7 @@ func (instance *PowerQueryFormulaParameter) GetDescription()  (string,  error)  
 //   void  
 func (instance *PowerQueryFormulaParameter) SetDescription(value string)  error {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZN(C.CString("PowerQueryFormulaParameter_SetDescription"), instance.ptr, C.CString(value))
+	CGoReturnPtr := C.CellsGoFunctoinZZZM(C.CString("PowerQueryFormulaParameter_SetDescription"), instance.ptr, C.CString(value))
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  err
@@ -962,7 +962,7 @@ func (instance *PowerQueryFormulaParameter) SetDescription(value string)  error 
 //   PowerQueryFormulaItemCollection  
 func (instance *PowerQueryFormulaParameter) GetPowerQueryFormulaItems()  (*PowerQueryFormulaItemCollection,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZJ(C.CString("PowerQueryFormulaParameter_GetPowerQueryFormulaItems"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZI(C.CString("PowerQueryFormulaParameter_GetPowerQueryFormulaItems"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  nil, err
@@ -1000,7 +1000,7 @@ type PowerQueryFormulaParameterCollection struct {
 // Default constructor.
 func NewPowerQueryFormulaParameterCollection() ( *PowerQueryFormulaParameterCollection, error) {
 	powerqueryformulaparametercollection := &PowerQueryFormulaParameterCollection{}
-	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("New_PowerQueryFormulaParameterCollection"),)
+	CGoReturnPtr := C.CellsGoFunctoinZZAA(C.CString("New_PowerQueryFormulaParameterCollection"),)
 	if CGoReturnPtr.error_no == 0 {
 		powerqueryformulaparametercollection.ptr = CGoReturnPtr.return_value
 		runtime.SetFinalizer(powerqueryformulaparametercollection, DeletePowerQueryFormulaParameterCollection)
@@ -1017,7 +1017,7 @@ func NewPowerQueryFormulaParameterCollection() ( *PowerQueryFormulaParameterColl
 //   bool  
 func (instance *PowerQueryFormulaParameterCollection) IsNull()  (bool,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZB(C.CString("PowerQueryFormulaParameterCollection_IsNull"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZA(C.CString("PowerQueryFormulaParameterCollection_IsNull"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  true, err
@@ -1067,7 +1067,7 @@ func (instance *PowerQueryFormulaParameterCollection) Get_String(name string)  (
 //   int32  
 func (instance *PowerQueryFormulaParameterCollection) GetCount()  (int32,  error)  {
 	
-	CGoReturnPtr := C.CellsGoFunctoinZZZD(C.CString("PowerQueryFormulaParameterCollection_GetCount"), instance.ptr)
+	CGoReturnPtr := C.CellsGoFunctoinZZZC(C.CString("PowerQueryFormulaParameterCollection_GetCount"), instance.ptr)
 	if CGoReturnPtr.error_no != 0 {
 		err := errors.New(C.GoString(CGoReturnPtr.error_message))	
 		return  0, err
