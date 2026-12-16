@@ -18,10 +18,10 @@ import (
 	"unsafe"
 )
 
-var Version string = "v26.11.0"
+var Version string = "v26.12.0"
 
 func ShowVersion() {
-	println("---Version: v26.11.0---")
+	println("---Version: v26.12.0---")
 }
 
 var GlobalVar bool = false
