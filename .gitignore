@@ -24,3 +24,5 @@ _testmain.go
 *.prof
 Data/
 samples/go.sum
+lib/win_x86/Aspose.Cells.dll
+lib/linux_x86_64/libAspose.Cells.so

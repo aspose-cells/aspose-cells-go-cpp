@@ -1,4 +1,4 @@
-![](https://img.shields.io/badge/aspose.cells%20for%20Go%20via%20C++-v26.11.0-green?style=for-the-badge&logo=go) [![License](https://img.shields.io/github/license/aspose-cells/aspose-cells-go-cpp?style=for-the-badge&logo=rocket&logoColor=white)](https://github.com/aspose-cells/aspose-cells-go-cpp/blob/master/LICENSE?style=for-the-badge) [![Product Page](https://img.shields.io/badge/Product-0288d1?style=for-the-badge&logo=Google-Chrome&logoColor=white)](https://products.aspose.com/cells/go-cpp/) [![Documentation](https://img.shields.io/badge/Documentation-388e3c?style=for-the-badge&logo=Hugo&logoColor=white)](https://docs.aspose.com/cells/go-cpp/) [![API Ref](https://img.shields.io/badge/Reference-f39c12?style=for-the-badge&logo=html5&logoColor=white)](https://reference.aspose.com/cells/go-cpp/) [![Examples](https://img.shields.io/badge/Examples-1565c0?style=for-the-badge&logo=Github&logoColor=white)](https://github.com/aspose-cells/aspose-cells-go-cpp/tree/main/samples) [![Blog](https://img.shields.io/badge/Blog-d32f2f?style=for-the-badge&logo=WordPress&logoColor=white)](https://blog.aspose.com/categories/aspose.cells-product-family/) [![Support](https://img.shields.io/badge/Support-7b1fa2?style=for-the-badge&logo=Discourse&logoColor=white)](https://forum.aspose.com/c/cells/9) ![GitHub commits since latest release (by date)](https://img.shields.io/github/commits-since/aspose-cells/aspose-cells-go-cpp/v26.11.0?style=for-the-badge)
+![](https://img.shields.io/badge/aspose.cells%20for%20Go%20via%20C++-v26.12.0-green?style=for-the-badge&logo=go) [![License](https://img.shields.io/github/license/aspose-cells/aspose-cells-go-cpp?style=for-the-badge&logo=rocket&logoColor=white)](https://github.com/aspose-cells/aspose-cells-go-cpp/blob/master/LICENSE?style=for-the-badge) [![Product Page](https://img.shields.io/badge/Product-0288d1?style=for-the-badge&logo=Google-Chrome&logoColor=white)](https://products.aspose.com/cells/go-cpp/) [![Documentation](https://img.shields.io/badge/Documentation-388e3c?style=for-the-badge&logo=Hugo&logoColor=white)](https://docs.aspose.com/cells/go-cpp/) [![API Ref](https://img.shields.io/badge/Reference-f39c12?style=for-the-badge&logo=html5&logoColor=white)](https://reference.aspose.com/cells/go-cpp/) [![Examples](https://img.shields.io/badge/Examples-1565c0?style=for-the-badge&logo=Github&logoColor=white)](https://github.com/aspose-cells/aspose-cells-go-cpp/tree/main/samples) [![Blog](https://img.shields.io/badge/Blog-d32f2f?style=for-the-badge&logo=WordPress&logoColor=white)](https://blog.aspose.com/categories/aspose.cells-product-family/) [![Support](https://img.shields.io/badge/Support-7b1fa2?style=for-the-badge&logo=Discourse&logoColor=white)](https://forum.aspose.com/c/cells/9) ![GitHub commits since latest release (by date)](https://img.shields.io/github/commits-since/aspose-cells/aspose-cells-go-cpp/v26.12.0?style=for-the-badge)
 
 # Aspose.Cells for Go via C++
 
@@ -61,31 +61,6 @@ go mod tidy
 
 If Aspose.Cells for Go via C++ is not installed in the development environment, Go will automatically install the package in the `$GOPATH` subdirectory.
 
-1. Set your PATH to point to the shared libraries in Aspose.Cells for Go via C++ in your current command shell. Replace your_version with the version of Aspose.Cells for Go via C++ you are running.
-
-```cmd
-
-set PATH=%PATH%;%GOPATH%\github.com\aspose-cells\aspose-cells-go-cpp\v25@v26.11.0\lib\win_x86_64\
-
-```
-
-Or in your powershell
-
-```powershell
-
-$env:Path = $env:Path+ ";${env:GOPATH}\github.com\aspose-cells\aspose-cells-go-cpp\v25@v26.11.0\lib\win_x86_64\"
-
-```
-
-Or in your linux bash
-
-```bash
-export PATH=$PATH:$GOPATH/github.com/aspose-cells/aspose-cells-go-cpp/v26@v26.11.0/lib/linux_x86_64/
-
-```
-
-You may also copy the DLL files from the above path to the same place as your project executable.
-
 1. Run your created application.
 
 ```bash
@@ -93,6 +68,21 @@ You may also copy the DLL files from the above path to the same place as your pr
 go run main.go
 
 ```
+
+On the first run, Aspose.Cells automatically downloads the native libraries for your platform from GitHub Releases and installs them into the user cache directory (for example `%LOCALAPPDATA%\aspose\cells-go\<version>\windows_amd64` on Windows or `~/.cache/aspose/cells-go/<version>/linux_amd64` on Linux). No manual `PATH` configuration is required, and subsequent runs reuse the cached libraries.
+
+If your environment cannot reach GitHub, or you want to use local copies of the native libraries, you can customize the library lookup with the following environment variables:
+
+| Environment Variable | Description |
+| :------------------- | :---------- |
+| `ASPOSE_CELLS_LIB_DIR` | Directory containing `Aspose.Cells.dll` and `Aspose.Cells.CWrapper.dll` on Windows, or `libAspose.Cells.so` and `libAspose.Cells.CWrapper.so` on Linux. When set, the automatic download is skipped. |
+| `ASPOSE_CELLS_CACHE_DIR` | Base directory for the library cache. Defaults to the user cache directory (`aspose/cells-go`). |
+| `ASPOSE_CELLS_DOWNLOAD_URL` | Custom download URL for the library archive, for example a mirror. |
+| `ASPOSE_CELLS_ARCHIVE_SHA256` | Expected SHA-256 of the downloaded archive, overriding the built-in checksum. |
+
+You may also copy the native library files next to your project executable, or into a `lib\win_x86_64` (Windows) / `lib/linux_x86_64` (Linux) directory under your working directory, and they will be loaded from there without downloading.
+
+> **Note:** The native libraries are no longer shipped inside the Go package. Do not set `PATH` to a `lib` folder under `$GOPATH` as in older versions; library discovery and download are handled automatically by the package.
 
 ## Introduction
 
@@ -189,7 +179,7 @@ go install github.com/aspose-cells/aspose-cells-go-cpp/v26@latest
 
 ```go
 
-go get github.com/aspose-cells/aspose-cells-go-cpp/v26@v26.11.0
+go get github.com/aspose-cells/aspose-cells-go-cpp/v26@v26.12.0
 
 ```
 

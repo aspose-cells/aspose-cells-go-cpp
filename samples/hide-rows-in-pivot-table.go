@@ -1,6 +1,7 @@
 package main
 
 func HideRowsInPivotTable() {
+	println("Begin to HideRowsInPivotTable.")
 	workbook, worksheet, cells := create_table_data()
 	pivotTables, _ := worksheet.GetPivotTables()
 	pivotTable, _ := pivotTables.Add_String_String("=Sheet1!A1:F6", "A12")

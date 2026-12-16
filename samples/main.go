@@ -17,10 +17,15 @@ func create_folder(folder string) {
 	}
 }
 func create_table_data() (*Workbook, *Worksheet, *Cells) {
+
 	workbook, _ := NewWorkbook()
+	println("NewWorkbook")
 	worksheets, _ := workbook.GetWorksheets()
+	println("GetWorksheets")
 	worksheet, _ := worksheets.Get_Int(0)
+	println("worksheets Get_Int")
 	cells, _ := worksheet.GetCells()
+	println("worksheet GetCells")
 	set_cell_string_value(cells, "A1", "Employee")
 	set_cell_string_value(cells, "B1", "Quarter")
 	set_cell_string_value(cells, "C1", "Product")
@@ -57,12 +62,13 @@ func create_table_data() (*Workbook, *Worksheet, *Cells) {
 	set_cell_string_value(cells, "E4", "Korea")
 	set_cell_string_value(cells, "E5", "India")
 	set_cell_string_value(cells, "E6", "France")
-
+	println("set_cell_string_value ")
 	set_cell_int_value(cells, "F2", 2000)
 	set_cell_int_value(cells, "F3", 500)
 	set_cell_int_value(cells, "F4", 1200)
 	set_cell_int_value(cells, "F5", 1500)
 	set_cell_int_value(cells, "F6", 500)
+	println("set_cell_int_value ")
 	return workbook, worksheet, cells
 }
 
@@ -95,7 +101,7 @@ func main() {
 	if err != nil {
 		println(err)
 	}
-	GetVersion()
+	ShowVersion()
 	AddCustomProperty()
 	AddDataToExcel()
 	AddHyperlinkToImage()
@@ -128,9 +134,10 @@ func main() {
 	SetStyle()
 	SearchCellValue()
 	ShowCellsHelper()
-	ReplaceCellValue()
+	ReplaceCellValue(create_table_data())
 	Unlock()
 	GenerateReport()
-	// PerformanceTesting()
-	Cleanup()
+	// PerformanceTesting()	
+	workbook , _, _ := create_table_data()
+	workbook.Save_String("Data/Output/Book1.pdf")
 }

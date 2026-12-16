@@ -11,27 +11,12 @@
 #include <string.h>
 #endif
 
-#define ASPOSE_CELLS_LIBRARY
-
-#ifdef _WIN32
-	#ifdef ASPOSE_CELLS_LIBRARY
-		#define ASPOSE_CELLS_API __declspec(dllexport)
-		#define ASPOSE_CELLS_API2
-	#else
-		#define ASPOSE_CELLS_API __declspec(dllimport)
-		#define ASPOSE_CELLS_API2
-	#endif
-	#define ASPOSE_CELLS_API3
-#else
-	#ifdef ASPOSE_CELLS_LIBRARY
-		#define ASPOSE_CELLS_API
-		#define ASPOSE_CELLS_API2 __attribute__ ((visibility("default")))
-	#else
-		#define ASPOSE_CELLS_API
-		#define ASPOSE_CELLS_API2
-	#endif
-	#define ASPOSE_CELLS_API3 __attribute__ ((visibility("default")))
-#endif
+/* This copy of the header is used by the Go binding together with the local
+   forwarding stubs in aspose_stub.c. The native libraries are loaded at
+   runtime, so no dllexport/dllimport attributes are needed here. */
+#define ASPOSE_CELLS_API
+#define ASPOSE_CELLS_API2
+#define ASPOSE_CELLS_API3
 
 #ifndef ASPOSE_CELLS_CGO
 #define ASPOSE_CELLS_CGO
